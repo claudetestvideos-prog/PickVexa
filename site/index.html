@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PickVexa: best odds at every licensed sportsbook</title>
+<meta name="description" content="Compare odds at every licensed sportsbook in your state and find the best price on every bet. 21+.">
+<meta name="theme-color" content="#07060b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="config.js"></script>
+<script src="vendor/supabase-2.120.0.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday consumer app with a trading-desk feel, after the layout Drew pointed to
+   IDEA a dark trading terminal for sports prices: one bright panel of live prices on a near-black floor
+   PICTURE the price board panel: savings figure, chip controls, and the game cards inside it
+   COLOUR near-black #07060b ground, ink #f4f2fa, violet #8b5cf6 leads, lilac #c4b5fd supports, green #4ade80 only for money saved
+   TYPE Urbanist (display) + Inter
+   LAYOUT sticky nav; centred hero with one button; board panel full content width; three numbered how-it-works cards; footer. Phone: everything stacks, chips scroll */
+:root{color-scheme:dark;--bg:#07060b;--panel:#0f0d17;--surf:#17142280;--card:#141120;--ink:#f4f2fa;--mute:#a19bb5;--line:#2a2540;--green:#8b5cf6;--lilac:#c4b5fd;--green2:#1f1736;--hi:#8b5cf6;--hiInk:#fff;--money:#4ade80}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+button,select{font:inherit;color:inherit}
+a{color:inherit}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:12px}
+.logo{display:flex;align-items:center;gap:8px;font:800 22px/1 Urbanist,sans-serif;letter-spacing:-.01em;margin-right:auto}
+.logo svg{flex:none}
+.ctl select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px;font-size:16px;max-width:190px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--card)}
+.seg button{border:0;background:none;min-height:34px;padding:0 10px;border-radius:7px;cursor:pointer;font-weight:600;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--line);color:var(--ink)}
+.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:#fff;border-radius:10px;min-height:44px;padding:0 20px;font-weight:700;text-decoration:none;border:0;cursor:pointer;box-shadow:0 0 0 1px #a78bfa55,0 8px 30px -10px #8b5cf6}
+.cta:hover{background:#7c3aed}
+.top .cta{min-height:40px;padding:0 14px;font-size:14px}
+.hero{text-align:center;padding-block:clamp(44px,8vw,96px) clamp(32px,5vw,56px);background:radial-gradient(60% 70% at 50% 0%,#8b5cf622,transparent 70%)}
+h1{font:800 clamp(38px,6vw,64px)/1.05 Urbanist,sans-serif;letter-spacing:-.02em;margin:0 auto 14px;max-width:15ch}
+.sub{color:var(--mute);margin:0 auto 26px;max-width:58ch;font-size:17px}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:clamp(48px,7vw,88px)}
+.bhead{padding:22px 22px 6px}
+.bhead h2{font:700 clamp(24px,3vw,32px)/1.15 Urbanist,sans-serif;margin:0}
+.bhead h2 em{font-style:normal;color:var(--money)}
+.bhead p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.bar2{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;padding:14px 22px 18px;border-bottom:1px solid var(--line)}
+.grp{display:flex;align-items:center;gap:8px;max-width:100%;flex-wrap:wrap}
+.grp>span{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;flex:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabs button,.chip{flex:none;white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:38px;padding:0 12px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink)}
+.tabs button[aria-pressed=true],.chip[aria-pressed=true]{border-color:var(--green);background:var(--green2);color:var(--lilac)}
+.count{color:var(--mute);font-size:14px;margin-left:auto}
+#list{padding:18px 22px 22px}
+.notice{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.notice b{display:block;font-size:18px;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px 12px;cursor:pointer;text-align:left;width:100%;display:block;transition:border-color .15s,background .15s}
+.card:hover,.card:focus-visible{border-color:var(--green);background:#1a1529;outline:none}
+.when{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:8px;gap:8px}
+.tag{font-size:11px;font-weight:700;color:var(--lilac);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px}
+.lean{background:var(--green2);color:var(--lilac);font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap;border:1px solid #8b5cf655}
+.team{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:6px 0}
+.tn{font-weight:700;font-size:17px;line-height:1.2}
+.tn small{font-weight:500;color:var(--mute);font-size:13px;margin-left:4px}
+.price{text-align:right;white-space:nowrap}
+.price b{font:800 20px/1 Urbanist,sans-serif;background:var(--hi);color:var(--hiInk);padding:4px 8px;border-radius:6px;display:inline-block}
+.price div{font-size:13px;color:var(--mute);margin-top:4px}
+.wp{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:8px 0 4px;background:var(--line);gap:2px}
+.wp i{display:block;height:100%}
+.wpl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);gap:8px}
+.wpl b{color:var(--ink)}
+.foot{display:flex;gap:6px 16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:10px;padding-top:9px;font-size:14px;color:var(--mute)}
+.foot b{color:var(--ink);font-weight:600}
+.how h2{font:800 clamp(30px,4vw,44px)/1.1 Urbanist,sans-serif;letter-spacing:-.02em;text-align:center;margin:0 auto 28px;max-width:20ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-bottom:clamp(48px,7vw,88px)}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.num{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--lilac);margin-bottom:14px}
+.step h3{font:700 21px/1.2 Urbanist,sans-serif;margin:0 0 6px}
+.step p{color:var(--mute);margin:0 0 16px;font-size:15px}
+.mini{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.mini>div:first-child{font-size:13px;color:var(--mute);margin-bottom:8px}
+.mrow{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;align-items:center;gap:10px;font-size:14px;padding:4px 0}
+.mrow i{display:block;height:22px;border-radius:5px;background:#2a2540}
+.mrow.top i{background:var(--green)}
+.mrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mrow.top b{color:var(--money)}
+.shade[hidden]{display:none}
+.shade{position:fixed;inset:0;background:rgba(4,3,8,.7);z-index:30;display:flex;justify-content:flex-end}
+.sheet{background:var(--panel);border-left:1px solid var(--line);width:min(620px,100%);height:100%;overflow-y:auto;padding:20px max(20px,env(safe-area-inset-right,0px)) 40px 20px;padding-top:calc(20px + env(safe-area-inset-top,0px))}
+.shhead{display:flex;align-items:flex-start;gap:12px}
+.shhead h2{font:800 32px/1.08 Urbanist,sans-serif;margin:0;flex:1;letter-spacing:-.01em}
+.x{border:1px solid var(--line);background:var(--card);border-radius:10px;width:44px;height:44px;font-size:22px;cursor:pointer;flex:none}
+.model{background:var(--green2);border:1px solid #8b5cf644;border-radius:12px;padding:14px 16px;margin:14px 0 6px}
+.model .big{font:800 26px/1.1 Urbanist,sans-serif}
+.model p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.sheet h3{font:700 20px/1.2 Urbanist,sans-serif;margin:26px 0 4px}
+.expl{font-size:15px;margin:8px 0 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th{font-size:13px;color:var(--mute);font-weight:600;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.best span{background:var(--hi);color:var(--hiInk);font-weight:700;padding:2px 6px;border-radius:4px}
+.save{font-size:14px;color:var(--money);font-weight:600;margin-top:6px}
+.warn{font-size:13px;color:var(--mute);margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+footer{border-top:1px solid var(--line);padding-block:24px 44px;font-size:13px;color:var(--mute)}
+footer p{margin:0 0 6px;max-width:80ch}
+.top .wrap{max-width:none}
+.menu{display:none;border:1px solid var(--line);background:var(--card);border-radius:10px;width:42px;height:42px;place-items:center;cursor:pointer;color:var(--ink);flex:none}
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr)}
+.side{position:sticky;top:calc(65px + env(safe-area-inset-top,0px));height:calc(100vh - 65px - env(safe-area-inset-top,0px));overflow-y:auto;border-right:1px solid var(--line);background:var(--bg);scrollbar-width:thin}
+.sidein{padding:16px 12px 24px max(12px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:2px}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;border:1px solid transparent}
+.nav svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover{color:var(--ink);background:var(--card)}
+.nav[aria-current=page]{color:var(--lilac);background:var(--green2);border-color:#8b5cf666}
+.nav .pro,.nav .soon{margin-left:auto}
+.pro{font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-radius:5px;padding:2px 6px;letter-spacing:.02em}
+.soon{font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.sep{height:1px;background:var(--line);margin:12px 12px}
+.sidenote{font-size:12px;color:var(--mute);padding:8px 12px 0}
+.col{min-width:0}
+.scrim{position:fixed;inset:0;background:rgba(4,3,8,.6);z-index:24}
+.page[hidden]{display:none}
+.page.pad{padding-block:clamp(28px,4vw,48px) 56px}
+.phead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.phead h1{font-size:clamp(32px,4vw,44px);margin:0;max-width:none}
+a.chip{display:inline-flex;align-items:center;text-decoration:none}
+.lede{color:var(--mute);max-width:64ch;margin:0 0 20px;font-size:16px}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.field{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);font-weight:600}
+.field input{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;min-height:42px;padding:0 12px;font-size:16px;width:9em}
+.field input:focus{outline:2px solid var(--green);outline-offset:1px}
+.vlist{display:flex;flex-direction:column;gap:12px}
+.vcard{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;width:100%;padding:0;color:var(--ink)}
+.vcard:hover{border-color:var(--green)}
+.vleft{padding:18px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line);background:linear-gradient(135deg,#8b5cf61a,transparent)}
+.vbig{font:800 30px/1 Urbanist,sans-serif;color:var(--money)}
+.vsmall{font-size:13px;color:var(--mute);margin-top:6px}
+.vright{padding:14px 16px}
+.vmeta{font-size:13px;color:var(--mute)}
+.vgame{font-weight:700;font-size:16px;margin:2px 0}
+.vmk{color:var(--lilac);font-weight:700;font-size:14px}
+.vbet{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;flex-wrap:wrap}
+.vbet b{font-size:16px}
+.vbet .price{display:flex;align-items:center;gap:8px}
+.vbet .price div{margin:0}
+.calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.calc h3{font:700 20px/1.2 Urbanist,sans-serif;margin:0}
+.calc .field{justify-content:space-between}
+.out{border-top:1px solid var(--line);padding-top:12px;font-size:15px;display:grid;gap:4px}
+.out b{color:var(--money)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.term h3{font:700 19px/1.2 Urbanist,sans-serif;margin:0 0 6px}
+.term p{margin:0;color:var(--mute);font-size:15px}
+.term .ex{margin-top:10px;font-size:14px;color:var(--ink);border-left:2px solid var(--green);padding-left:10px}
+.soonbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);max-width:760px}
+.soonbox ul{margin:12px 0 0;padding-left:20px;color:var(--mute)}
+.soonbox li{margin:6px 0}
+.mock{margin-top:18px;border:1px dashed #8b5cf688;border-radius:14px;padding:16px;display:grid;gap:8px}
+.mock div{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute)}
+.mock b{color:var(--ink)}
+@media(max-width:999px){.menu{display:grid}.shell{display:block}.side{position:fixed;top:0;bottom:0;left:0;height:auto;width:min(290px,86vw);z-index:25;transform:translateX(-102%);transition:transform .2s ease;padding-top:env(safe-area-inset-top,0px)}.side.open{transform:none}}
+@media(max-width:600px){.vcard{grid-template-columns:1fr}.vleft{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:baseline;gap:10px;padding:12px 16px}.vsmall{margin:0}}
+.gate{position:fixed;inset:0;z-index:50;background:radial-gradient(70% 50% at 50% 0%,#8b5cf62e,transparent 70%),var(--bg);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + clamp(28px,6vw,64px)) max(5vw,16px,env(safe-area-inset-right,0px)) 48px max(5vw,16px,env(safe-area-inset-left,0px))}
+.gate[hidden]{display:none}
+.gin{max-width:980px;margin:0 auto}
+.gate .logo{justify-content:center;margin:0 0 28px}
+.gate h1{font:800 clamp(34px,5vw,52px)/1.05 Urbanist,sans-serif;letter-spacing:-.02em;text-align:center;margin:0 auto 12px;max-width:16ch}
+.gate .gsub{color:var(--mute);text-align:center;max-width:56ch;margin:0 auto 24px}
+.gsearch{display:block;width:min(420px,100%);margin:0 auto 22px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:48px;padding:0 16px;font-size:16px}
+.gsearch:focus{outline:2px solid var(--green);outline-offset:1px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}
+@media(max-width:600px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ggrid .gst{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 12px}}
+.gst{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;font-weight:600;font-size:15px}
+.gst:hover,.gst:focus-visible{border-color:var(--green);background:var(--green2);outline:none}
+.gst small{font-size:12px;font-weight:600;color:var(--lilac);white-space:nowrap}
+.gst.off small{color:var(--mute)}
+.gempty{text-align:center;color:var(--mute);padding:20px}
+.gfoot{text-align:center;color:var(--mute);font-size:13px;margin-top:26px;max-width:64ch;margin-left:auto;margin-right:auto}
+.chg{background:none;border:0;color:var(--lilac);font-weight:600;cursor:pointer;padding:0;font-size:12px;text-decoration:underline}
+.land{min-height:100vh}
+[hidden]{display:none!important}
+.lnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.lnav .wrap{display:flex;align-items:center;gap:10px 22px;padding-block:12px;flex-wrap:wrap}
+.lnav .logo{margin-right:auto}
+.lnav nav{display:flex;gap:22px}
+.lnav nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
+.lnav nav a:hover{color:var(--ink)}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-height:40px;padding:0 14px;font-weight:600;cursor:pointer;font-size:14px}
+.ghost:hover{border-color:var(--green)}
+.lhero{padding-block:clamp(48px,8vw,104px) clamp(32px,5vw,64px);background:radial-gradient(55% 60% at 50% 0%,#8b5cf630,transparent 70%)}
+.lhero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.lhero h1{text-align:left;margin:0 0 16px;max-width:14ch}
+.lhero .sub{text-align:left;margin:0 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.trust{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--mute)}
+.trust span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--money);margin-right:8px;vertical-align:1px}
+.today{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 30px 80px -40px #8b5cf6aa}
+.today h2{font:700 18px/1.2 Urbanist,sans-serif;margin:0 0 4px}
+.today>p{margin:0 0 16px;font-size:13px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font:800 clamp(24px,3vw,30px)/1 Urbanist,sans-serif}
+.stat span{font-size:12px;color:var(--mute)}
+.stat.g b{color:var(--money)}
+.peek{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.peek .r{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.peek .r b{font-weight:700}
+.peek .bk{display:flex;gap:6px;flex-wrap:wrap}
+.peek .bk span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--mute);font-variant-numeric:tabular-nums}
+.peek .bk span.best{background:var(--hi);color:#fff;border-color:var(--hi);font-weight:700}
+.lock{margin-top:12px;font-size:13px;color:var(--lilac);display:flex;align-items:center;gap:8px}
+.strip{border-block:1px solid var(--line);padding-block:18px}
+.strip .wrap{display:flex;gap:10px 26px;align-items:center;flex-wrap:wrap;justify-content:center;color:var(--mute);font-weight:700;font-size:15px}
+.strip .wrap small{font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;width:100%;text-align:center}
+.lsec{padding-block:clamp(48px,7vw,88px)}
+.lsec h2.t{font:800 clamp(30px,4vw,44px)/1.1 Urbanist,sans-serif;letter-spacing:-.02em;text-align:center;margin:0 auto 10px;max-width:22ch}
+.lsec p.t{color:var(--mute);text-align:center;max-width:58ch;margin:0 auto 32px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.tcard .ic{width:40px;height:40px;border-radius:10px;background:var(--green2);border:1px solid #8b5cf655;display:grid;place-items:center;color:var(--lilac)}
+.tcard .ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tcard h3{font:700 20px/1.2 Urbanist,sans-serif;margin:4px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tcard p{margin:0;color:var(--mute);font-size:15px}
+.hsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hstep{border-top:2px solid var(--green);padding-top:16px}
+.hstep .num{margin-bottom:10px}
+.hstep h3{font:700 20px/1.2 Urbanist,sans-serif;margin:0 0 6px}
+.hstep p{margin:0;color:var(--mute)}
+.sports{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.sports span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--lilac);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq details p{margin:0 0 16px;color:var(--mute)}
+.final{text-align:center;background:linear-gradient(180deg,transparent,#8b5cf61f);border-top:1px solid var(--line)}
+.final .ctas{justify-content:center}
+.lfoot{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;color:var(--mute)}
+.lfoot .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+.amodal{position:fixed;inset:0;z-index:60;background:rgba(4,3,8,.72);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.amodal[hidden]{display:none}
+.abox{background:var(--panel);border:1px solid var(--line);border-radius:20px;width:min(440px,100%);padding:26px 24px;position:relative;box-shadow:0 40px 100px -40px #000}
+.abox h2{font:800 28px/1.1 Urbanist,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.abox>p{color:var(--mute);margin:0 0 18px;font-size:15px}
+.abox .x{position:absolute;top:14px;right:14px}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#1f1f1f;font-weight:600;font-size:15px;cursor:pointer}
+.gbtn:hover{background:#f1f1f4}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:16px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.af{display:grid;gap:12px}
+.af label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mute)}
+.af input[type=email],.af input[type=text]{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:48px;padding:0 14px;font-size:16px;width:100%}
+.af input:focus{outline:2px solid var(--green);outline-offset:1px}
+.af .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--ink)}
+.af .chk input{width:18px;height:18px;margin-top:2px;accent-color:#8b5cf6;flex:none}
+.af .cta{width:100%;min-height:48px;font-size:16px}
+.aerr{color:#ff8a9a;font-size:14px;min-height:0}
+.aswap{text-align:center;font-size:14px;color:var(--mute);margin-top:16px}
+.aswap button{background:none;border:0;color:var(--lilac);font-weight:700;cursor:pointer;font-size:14px;padding:0}
+.abox>p.anote{font-size:12px;color:var(--mute);margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.asent h3{margin:6px 0 4px;font:700 20px/1.2 Urbanist,sans-serif}.asent p{color:var(--mute);margin:0 0 10px}
+.ginfo{font-size:13px;color:var(--lilac);background:var(--green2);border:1px solid #8b5cf655;border-radius:10px;padding:10px 12px;margin-top:10px}
+.acct{position:relative}
+.av{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;border:0;cursor:pointer;font-size:16px}
+.amenu{position:absolute;right:0;top:48px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;min-width:230px;z-index:30;box-shadow:0 20px 60px -20px #000}
+.amenu[hidden]{display:none}
+.amenu .who{padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:6px;font-size:14px;overflow-wrap:anywhere}
+.amenu .who small{display:block;color:var(--mute);font-size:12px}
+.amenu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:10px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600}
+.amenu button:hover{background:var(--card)}
+@media(max-width:900px){.lhero .wrap{grid-template-columns:1fr}.lhero h1{max-width:18ch}.lnav nav{display:none}.hsteps{grid-template-columns:1fr}}
+@media(max-width:600px){.stats{gap:6px}.stat{padding:10px 8px}.lnav .ghost{padding:0 10px}.lnav .cta{padding:0 12px;font-size:14px}}
+@media(max-width:600px){.top .cta{display:none}.ctl select{max-width:150px}.logo{font-size:20px}.bhead,.bar2,#list{padding-left:14px;padding-right:14px}.count{width:100%;margin-left:0}.sheet{padding-left:16px;padding-right:16px}table{font-size:14px}th,td{padding:7px 4px}.grp{width:100%}}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:in .18s ease-out}@keyframes in{from{transform:translateX(30px);opacity:.4}}}
+</style>
+
+<div class="land" id="landing" hidden>
+ <header class="lnav pad"><div class="wrap">
+  <a class="logo" href="#home" style="text-decoration:none;color:inherit"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#8b5cf6"/><path d="M6 17l4.5-5 3.5 3 6-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>PickVexa</a>
+  <nav aria-label="Page"><a href="#" data-scroll="ltools">Tools</a><a href="#" data-scroll="lhow">How it works</a><a href="#" data-scroll="lfaq">FAQ</a></nav>
+  <span class="lout"><button class="ghost" data-auth="login">Log in</button></span>
+  <button class="cta" data-auth="signup" id="navCta">Sign up free</button>
+ </div></header>
+
+ <section class="lhero pad"><div class="wrap">
+  <div>
+   <h1>Every sportsbook.<br>One screen.<br>The best price.</h1>
+   <p class="sub">PickVexa compares the licensed sportsbooks in your state, live, across 7 sports. See who pays the most on every bet and where our model sees value, in seconds.</p>
+   <div class="ctas"><button class="cta" data-auth="signup" id="heroCta">Create your free account</button><button class="ghost lout" data-auth="login">Log in</button></div>
+   <div class="trust"><span>Licensed books only</span><span>7 sports, updated daily</span><span>Every tool free</span></div>
+  </div>
+  <div class="today" aria-live="polite">
+   <h2>Today on PickVexa</h2><p id="ltodaySub">Loading today's prices…</p>
+   <div class="stats"><div class="stat"><b id="lsGames">–</b><span>games priced</span></div><div class="stat"><b id="lsBooks">13</b><span>sportsbooks compared</span></div><div class="stat g"><b id="lsValue">–</b><span>value bets found</span></div></div>
+   <div class="peek" id="lpeek"></div>
+   <div class="lock" id="llock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sign up to see every game, price and pick</div>
+  </div>
+ </div></section>
+
+ <div class="strip pad"><div class="wrap"><small>Prices compared from</small><span>DraftKings</span><span>FanDuel</span><span>BetMGM</span><span>Caesars</span><span>Fanatics</span><span>theScore Bet</span><span>BetRivers</span><span>Hard Rock Bet</span><span>+5 more</span></div></div>
+
+ <section class="lsec pad" id="ltools"><div class="wrap">
+  <h2 class="t">Everything you need to bet smarter</h2>
+  <p class="t">Your account unlocks the whole toolkit. Every tool is free.</p>
+  <div class="tgrid" id="ltgrid"></div>
+ </div></section>
+
+ <section class="lsec pad" id="lhow" style="padding-top:0"><div class="wrap">
+  <h2 class="t">Up and running in a minute</h2>
+  <p class="t">No credit card, no app to install.</p>
+  <div class="hsteps">
+   <div class="hstep"><div class="num">1</div><h3>Create your account</h3><p>Sign up with your email or your Google account.</p></div>
+   <div class="hstep"><div class="num">2</div><h3>Pick your state</h3><p>We only show sportsbooks licensed where you bet, so every price is one you can actually take.</p></div>
+   <div class="hstep"><div class="num">3</div><h3>Take the best price</h3><p>Open any game to see every book side by side, with the best price highlighted and our model's take.</p></div>
+  </div>
+  <div class="sports"><span>NFL</span><span>NBA</span><span>College football</span><span>College basketball</span><span>NHL</span><span>MLB</span><span>Premier League</span></div>
+ </div></section>
+
+ <section class="lsec pad" id="lfaq" style="padding-top:0"><div class="wrap">
+  <h2 class="t">Questions</h2><p class="t">Short answers to what people ask first.</p>
+  <div class="faq">
+   <details><summary>Is PickVexa free?</summary><p>Yes. Every tool on PickVexa is free to use, including Sure Bets and the Smart Money Radar.</p></details>
+   <details><summary>Is PickVexa a sportsbook?</summary><p>No. We never take bets or hold money. We show you where the best price is, and you place the bet at that sportsbook yourself.</p></details>
+   <details><summary>Which states does it work in?</summary><p>Every state where online sports betting is legal. When you sign up you pick your state, and we only show sportsbooks licensed there. You can change it any time.</p></details>
+   <details><summary>How do you decide what's a good bet?</summary><p>Every price implies a chance of winning. We compare it with our own estimate, a blend of our prediction model and the market's fair odds, and flag bets where the price is clearly better than it should be. It's a second opinion, not a guarantee.</p></details>
+   <details><summary>How do you use my email?</summary><p>To sign you in and keep your settings. We don't sell it or share it with sportsbooks.</p></details>
+  </div>
+ </div></section>
+
+ <section class="lsec pad final"><div class="wrap">
+  <h2 class="t">Stop leaving money on the table</h2>
+  <p class="t">The same bet pays different amounts at different books. See the best one every time.</p>
+  <div class="ctas"><button class="cta" data-auth="signup" id="finalCta">Create your free account</button></div>
+ </div></section>
+
+ <footer class="lfoot pad"><div class="wrap"><span>© 2026 PickVexa. We compare prices; we don't take bets.</span><span>21+. Gambling problem? Call 1-800-GAMBLER.</span></div></footer>
+</div>
+
+<div class="amodal" id="amodal" role="dialog" aria-modal="true" aria-labelledby="aT" hidden><div class="abox">
+ <button class="x" id="aClose" aria-label="Close">×</button>
+ <h2 id="aT">Create your account</h2>
+ <p id="aSub">Free, with every tool included.</p>
+ <button class="gbtn" id="gBtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+ <div class="ginfo" id="gInfo" hidden>Google sign-in switches on when PickVexa launches. In this preview, please continue with your email below.</div>
+ <div class="or">or use your email</div>
+ <form class="af" id="aForm" novalidate>
+  <label id="nameRow">Name <input type="text" id="aName" autocomplete="name" placeholder="Your name"></label>
+  <label>Email <input type="email" id="aEmail" autocomplete="email" placeholder="you@example.com" required></label>
+  <label class="chk" id="ageRow"><input type="checkbox" id="aAge"><span>I'm 21 or older and agree to bet responsibly.</span></label>
+  <div class="aerr" id="aErr" role="alert"></div>
+  <button class="cta" type="submit" id="aGo">Create account</button>
+ </form>
+ <div class="aswap" id="aSwap"></div>
+ <div class="asent" id="aSent" hidden><h3>Check your email</h3><p>We sent a sign-in link to <b id="aSentTo"></b>. Open it on this device to finish. No password needed.</p><button type="button" class="chg" id="aResend">Use a different email</button></div>
+ <p class="anote" id="aNote">Preview: accounts are kept on this device only and nothing is sent anywhere. At launch we'll email you a secure sign-in link, so there's no password to remember.</p>
+</div></div>
+
+<div class="gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageT" hidden><div class="gin" style="max-width:460px;text-align:center">
+  <h1 id="ageT">One quick check</h1>
+  <p class="gsub">PickVexa is for adults who can legally bet on sports. Please confirm you are 21 or older.</p>
+  <p><button class="cta" id="ageYes" type="button">I'm 21 or older</button></p>
+  <p><button class="chg" id="ageNo" type="button">I'm not, log me out</button></p>
+  <p class="gfoot">Gambling problem? Call 1-800-GAMBLER.</p>
+</div></div>
+
+<header class="top pad"><div class="wrap">
+  <button class="menu" id="menu" aria-label="Open sections menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#8b5cf6"/><path d="M6 17l4.5-5 3.5 3 6-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>PickVexa</div>
+  <label class="ctl"><select id="state" aria-label="Your state"></select></label>
+  <a class="cta" href="#prices" data-go="board">Today's prices</a>
+  <div class="acct"><button class="av" id="av" aria-label="Account menu">?</button><div class="amenu" id="amenu" hidden><div class="who" id="amWho"></div><button id="amHome">Home page</button><button id="amState">Change state</button><button id="amOut">Log out</button></div></div>
+</div></header>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT" hidden><div class="gin">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#8b5cf6"/><path d="M6 17l4.5-5 3.5 3 6-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>PickVexa</div>
+  <h1 id="gateT">Where are you betting from?</h1>
+  <p class="gsub">Sportsbooks are licensed state by state, so we only show the ones you can legally use where you are. You can change this any time from the top bar.</p>
+  <input class="gsearch" id="gq" type="search" placeholder="Search states" aria-label="Search states" autocomplete="off">
+  <div class="ggrid" id="ggrid"></div>
+  <p class="gfoot">Pick the state you are physically in when you bet: sportsbook apps check your location. 21+. Gambling problem? Call 1-800-GAMBLER.</p>
+</div></div>
+
+<div class="shell">
+<nav class="side" id="side" aria-label="Sections"><div class="sidein" id="sidein"></div></nav>
+<div class="scrim" id="scrim" hidden></div>
+<div class="col">
+<main>
+ <div class="page" data-page="prices">
+  <section class="hero pad"><div class="wrap">
+    <h1 id="title">Get the best price on every bet</h1>
+    <p class="sub" id="sub"></p>
+    <button class="cta" data-go="board">Compare today's odds</button>
+  </div></section>
+
+  <div class="pad"><div class="wrap">
+    <section class="board" id="board">
+      <div class="bhead"><h2 id="saveHead">Shopping around pays</h2><p id="saveSub"></p></div>
+      <div class="bar2">
+        <div class="grp"><span>Sport</span><div class="tabs" id="tabs" role="group" aria-label="Sport"></div></div>
+        <div class="grp"><span>Show</span><button class="chip" id="exch" aria-pressed="false">Prediction markets</button><button class="chip" id="leanOnly" aria-pressed="false">Model leans only</button></div>
+        <div class="grp"><span>Odds</span><div class="seg" role="group" aria-label="Odds format"><button id="fmtA" aria-pressed="true">+150</button><button id="fmtD" aria-pressed="false">2.50</button></div></div>
+        <span class="count" id="count"></span>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <section class="how">
+      <h2>Three things that make a better bet</h2>
+      <div class="steps" id="steps">
+        <div class="step"><div class="num">1</div><h3>Bet where it's legal</h3><p>Pick your state and we only show sportsbooks licensed there. Prediction markets stay off unless you turn them on.</p><div class="mini" id="mini1"></div></div>
+        <div class="step"><div class="num">2</div><h3>Take the best price</h3><p>The same bet pays different amounts at different books. We put every price side by side and highlight the best one.</p><div class="mini" id="mini2"></div></div>
+        <div class="step"><div class="num">3</div><h3>Know your chances</h3><p>Every price implies a chance of winning. We compare it with our own estimate and flag the gaps worth a look.</p><div class="mini" id="mini3"></div></div>
+      </div>
+    </section>
+  </div></div>
+ </div>
+
+ <div class="page pad" data-page="value" hidden><div class="wrap">
+  <div class="phead"><h1>Value Finder</h1><a class="chip" href="#learn">Learn</a></div>
+  <p class="lede">Every bet, across all 7 sports, where the best price at a book you can use beats our estimated chance by at least 8%. Longshots over +400 are left out, because that is where our model is least reliable. The stake is a quarter-Kelly suggestion for your bankroll.</p>
+  <div class="tools"><label class="field">Bankroll <span>$</span><input id="bankroll" type="number" inputmode="decimal" min="0" step="50" value="1000"></label><span class="count" id="vcount"></span></div>
+  <div id="vlist"></div>
+ </div></div>
+
+ <div class="page pad" data-page="sure-bets" hidden><div class="wrap">
+  <div class="phead"><h1>Sure Bets</h1><span class="pro" data-pro hidden>Pro</span><a class="chip" href="#learn">Learn</a></div>
+  <p class="lede">A sure bet is when two books disagree so much that backing both sides locks in a profit whatever happens. We only use books you can bet at in your state.</p>
+  <div class="tools"><label class="field">Total stake <span>$</span><input id="arbStake" type="number" inputmode="decimal" min="0" step="10" value="100"></label><span class="count" id="acount"></span></div>
+  <div id="alist"></div>
+ </div></div>
+
+ <div class="page pad" data-page="calculators" hidden><div class="wrap">
+  <div class="phead"><h1>Calculators</h1><a class="chip" href="#learn">Learn</a></div>
+  <p class="lede">Quick math for any bet. Nothing is saved or sent anywhere.</p>
+  <div class="calcs">
+   <div class="calc"><h3>Odds converter</h3>
+    <label class="field">American odds <input id="cAm" type="text" inputmode="numeric" value="+150"></label>
+    <div class="out" id="cAmOut"></div></div>
+   <div class="calc"><h3>Payout</h3>
+    <label class="field">Stake <span>$</span><input id="pStake" type="number" inputmode="decimal" value="100"></label>
+    <label class="field">American odds <input id="pOdds" type="text" inputmode="numeric" value="-110"></label>
+    <div class="out" id="pOut"></div></div>
+   <div class="calc"><h3>Fair odds (no vig)</h3>
+    <label class="field">Side A odds <input id="vA" type="text" inputmode="numeric" value="-110"></label>
+    <label class="field">Side B odds <input id="vB" type="text" inputmode="numeric" value="-110"></label>
+    <div class="out" id="vOut"></div></div>
+  </div>
+ </div></div>
+
+ <div class="page pad" data-page="learn" hidden><div class="wrap">
+  <div class="phead"><h1>Learn</h1></div>
+  <p class="lede">The handful of ideas that make every other page make sense.</p>
+  <div class="gloss" id="gloss"></div>
+ </div></div>
+
+ <div class="page pad" data-page="soon" hidden><div class="wrap" id="soon"></div></div>
+</main>
+
+<footer class="pad"><div class="wrap">
+  <p>Which licensed sportsbooks operate in each state is approximate as of December 2026; check before relying on it. Predictions come from our model, which covers NFL, NBA, college football and basketball, NHL and the Premier League, and has not beaten the betting market in testing yet.</p>
+  <p>21+. Gambling problem? Call 1-800-GAMBLER.</p>
+</div></footer>
+</div>
+</div>
+<div id="shade" class="shade" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" id="sheet"></div></div>
+
+<script>
+{
+// Licensed sportsbooks and the states they take bets in online (approximate, Dec 2026; check before launch)
+const BOOKSTATES={
+'DraftKings':'AZ CO CT IL IN IA KS KY LA ME MD MA MI MO NH NJ NY NC OH OR PA TN VT VA WV WY',
+'FanDuel':'AZ CO CT DC IL IN IA KS KY LA MD MA MI MO NJ NY NC OH PA TN VT VA WV WY',
+'BetMGM':'AZ CO DC IL IN IA KS KY LA MD MA MI MO NV NJ NY NC OH PA TN VA WV WY',
+'Caesars':'AZ CO IL IN IA KS KY LA ME MD MA MI MO NV NJ NY NC OH PA TN VA WV WY',
+'Fanatics':'AZ CO CT DC IL IN IA KS KY LA MD MA MI MO NJ NY NC OH PA TN VT VA WV WY',
+'theScore Bet':'AZ CO IL IN IA KS KY LA MD MA MI MO NJ NY NC OH PA TN VA WV',
+'BetRivers':'AZ CO DE IL IN IA LA MD MI NJ NY NC OH PA VA WV',
+'betPARX':'MD MI NJ OH PA',
+'Bally Bet':'AZ IN NY OH VA',
+'Hard Rock Bet':'AZ CO IL IN IA MI NJ TN VA',
+'Hard Rock Bet (OH)':'OH',
+'Hard Rock Bet (FL)':'FL',
+'Circa Sports':'CO IL IA KY NV'};
+for(const k in BOOKSTATES)BOOKSTATES[k]=new Set(BOOKSTATES[k].split(' '));
+// Federally regulated prediction markets open to US users (legal status disputed in some states; prices before fees)
+const US_EXCH=new Set(['Kalshi','Polymarket (US)','Novig','ProphetX','BetOpenly']);
+const SAMPLE_BOOKS=['DraftKings','FanDuel','BetMGM','Caesars','theScore Bet','Fanatics'];
+const RET='Only in-person betting at casinos here, no apps we compare.', NO='Sports betting isn’t legal here yet.';
+const STATES={AL:['Alabama',NO],AK:['Alaska',NO],AZ:['Arizona'],AR:['Arkansas','Only local apps (Betly, Bet Saracen, Oaklawn) operate here.'],CA:['California',NO],CO:['Colorado'],CT:['Connecticut'],DE:['Delaware'],DC:['District of Columbia'],FL:['Florida'],GA:['Georgia',NO],HI:['Hawaii',NO],ID:['Idaho',NO],IL:['Illinois'],IN:['Indiana'],IA:['Iowa'],KS:['Kansas'],KY:['Kentucky'],LA:['Louisiana'],ME:['Maine'],MD:['Maryland'],MA:['Massachusetts'],MI:['Michigan'],MN:['Minnesota',NO],MS:['Mississippi',RET],MO:['Missouri'],MT:['Montana','Only the state lottery’s app operates here.'],NE:['Nebraska',RET],NV:['Nevada'],NH:['New Hampshire'],NJ:['New Jersey'],NM:['New Mexico',RET],NY:['New York'],NC:['North Carolina'],ND:['North Dakota',RET],OH:['Ohio'],OK:['Oklahoma',NO],OR:['Oregon'],PA:['Pennsylvania'],RI:['Rhode Island','Only Sportsbook Rhode Island operates here.'],SC:['South Carolina',NO],SD:['South Dakota',RET],TN:['Tennessee'],TX:['Texas',NO],UT:['Utah',NO],VT:['Vermont'],VA:['Virginia'],WA:['Washington',RET],WV:['West Virginia'],WI:['Wisconsin',RET],WY:['Wyoming']};
+
+const EPL={ARS:'Arsenal',AVL:'Aston Villa',BHA:'Brighton',BOU:'Bournemouth',BRE:'Brentford',CHE:'Chelsea',COV:'Coventry',CRY:'Crystal Palace',EVE:'Everton',FUL:'Fulham',HUL:'Hull',IPS:'Ipswich',LEE:'Leeds',LIV:'Liverpool',MCI:'Manchester City',MUN:'Manchester United',NEW:'Newcastle',NFO:'Nottingham',SUN:'Sunderland',TOT:'Tottenham',WOL:'Wolverhampton',WHU:'West Ham',BUR:'Burnley',LEI:'Leicester',SOU:'Southampton',SHU:'Sheffield'};
+const TEAMS={NHL:{ANA:'Ducks',BOS:'Bruins',BUF:'Sabres',CAR:'Hurricanes',CBJ:'Blue Jackets',CGY:'Flames',CHI:'Blackhawks',COL:'Avalanche',DAL:'Stars',DET:'Red Wings',EDM:'Oilers',FLA:'Panthers',LAK:'Kings',MIN:'Wild',MTL:'Canadiens',NJD:'Devils',NSH:'Predators',NYI:'Islanders',NYR:'Rangers',OTT:'Senators',PHI:'Flyers',PIT:'Penguins',SEA:'Kraken',SJS:'Sharks',STL:'Blues',TBL:'Lightning',TOR:'Maple Leafs',UTA:'Mammoth',VAN:'Canucks',VGK:'Golden Knights',WPG:'Jets',WSH:'Capitals'},
+NFL:{ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panthers',CHI:'Bears',CIN:'Bengals',CLE:'Browns',DAL:'Cowboys',DEN:'Broncos',DET:'Lions',GB:'Packers',HOU:'Texans',IND:'Colts',JAX:'Jaguars',KC:'Chiefs',LA:'Rams',LAC:'Chargers',LV:'Raiders',MIA:'Dolphins',MIN:'Vikings',NE:'Patriots',NO:'Saints',NYG:'Giants',NYJ:'Jets',PHI:'Eagles',PIT:'Steelers',SEA:'Seahawks',SF:'49ers',TB:'Buccaneers',TEN:'Titans',WAS:'Commanders'},
+NBA:{ATL:'Hawks',BKN:'Nets',BOS:'Celtics',CHA:'Hornets',CHI:'Bulls',CLE:'Cavaliers',DAL:'Mavericks',DEN:'Nuggets',DET:'Pistons',GS:'Warriors',HOU:'Rockets',IND:'Pacers',LAC:'Clippers',LAL:'Lakers',MEM:'Grizzlies',MIA:'Heat',MIL:'Bucks',MIN:'Timberwolves',NO:'Pelicans',NY:'Knicks',OKC:'Thunder',ORL:'Magic',PHI:'76ers',PHX:'Suns',POR:'Trail Blazers',SA:'Spurs',SAC:'Kings',TOR:'Raptors',UTAH:'Jazz',WSH:'Wizards'}};
+
+// From model/predictions.json (generated 2026-12-04). spread > 0 means home favoured.
+const G={NFL:[["Sun Dec 6","DET","ATL",29.1,21.9,.289,-7.2,51,-4.5,54.5],["Sun Dec 6","JAX","CHI",26.1,23.1,.409,-3,49.3,3,44.5],["Sun Dec 6","CIN","CLE",25.6,18.5,.294,-7.1,44.1,-7,42.5],["Sun Dec 6","GB","NO",22.8,19.8,.407,-3.1,42.6,-5.5,43.5],["Sun Dec 6","SF","NYG",27.7,22.2,.335,-5.5,49.9,-6.5,46.5],["Sun Dec 6","LAC","TB",17.8,25,.709,7.2,42.8,6,41.5],["Sun Dec 6","WAS","TEN",26.9,21.2,.331,-5.7,48,-3.5,43.5],["Sun Dec 6","PHI","ARI",23.5,19.9,.39,-3.6,43.3,-4.5,38.5],["Sun Dec 6","MIA","DEN",16.4,23.7,.712,7.3,40.1,16.5,36.5],["Sun Dec 6","CAR","MIN",20,23,.591,3,42.9,7,44.5],["Sun Dec 6","BUF","NE",26.9,21.8,.348,-5.1,48.6,-8.5,44.5],["Sun Dec 6","HOU","PIT",21.8,21.5,.489,-.3,43.3,-2.5,37.5],["Mon Dec 7","DAL","SEA",24.2,28.1,.618,3.9,52.2,6.5,51.5],["Thu Dec 10","MIN","NE",19.9,19.2,.479,-.7,39,-6,39.5],["Sun Dec 13","TB","BAL",24.2,21.1,.407,-3.1,45.3,1.5,43.5],["Sun Dec 13","NO","CAR",22.7,25.8,.595,3.1,48.5,6.5,44.5],["Sun Dec 13","KC","CIN",22.5,22.1,.488,-.4,44.6,-1.5,48.5],["Sun Dec 13","ATL","CLE",20,21.2,.537,1.2,41.1,1.5,40.5],["Sun Dec 13","TEN","DET",21.2,32.4,.806,11.2,53.7,12.5,55.5],["Sun Dec 13","CHI","MIA",26.6,17.6,.244,-9,44.2,-15.5,44.5],["Sun Dec 13","DEN","NYJ",24.6,19.6,.35,-5,44.1,-3.5,42.5],["Sun Dec 13","IND","PHI",21.2,23.2,.56,2,44.3,3.5,42.5],["Sun Dec 13","HOU","WAS",24.2,21.4,.415,-2.8,45.5,-2.5,46.5],["Sun Dec 13","LAC","LV",22.8,26.6,.616,3.8,49.4,3,42.5],["Sun Dec 13","NYG","SEA",18.7,22.4,.612,3.7,41,7,41.5],["Sun Dec 13","LA","SF",22.6,24.9,.575,2.4,47.5,3.5,46.5],["Sun Dec 13","BUF","GB",26.3,20.4,.324,-5.9,46.7,-3,46.5],["Mon Dec 14","PIT","JAX",18.9,24.9,.679,6,43.7,7,42.5]],
+NBA:[["Fri Dec 4, 7:00 PM ET","PHI","ATL",111,114.7,.605,3.7,225.6],["Fri Dec 4, 9:30 PM ET","SA","DAL",116,109,.307,-7,225],["Sat Dec 5, 7:30 PM ET","BOS","DET",105,104.3,.481,-.7,209.3],["Sat Dec 5, 10:00 PM ET","MEM","POR",112.2,115.4,.59,3.2,227.5],["Sun Dec 6, 3:30 PM ET","PHX","HOU",108.2,119.3,.786,11.1,227.5],["Sun Dec 6, 5:00 PM ET","MIL","UTAH",111.6,115.7,.616,4.1,227.3],["Sun Dec 6, 6:00 PM ET","WSH","NY",102.9,114.4,.794,11.5,217.3],["Sun Dec 6, 6:00 PM ET","ORL","CLE",113.5,115.6,.56,2.1,229],["Sun Dec 6, 7:00 PM ET","LAL","OKC",112.4,111.5,.475,-.9,223.9],["Sun Dec 6, 7:00 PM ET","LAC","MIN",102.4,116.7,.847,14.3,219.1],["Sun Dec 6, 9:00 PM ET","SAC","DEN",109.1,120.4,.791,11.3,229.5],["Mon Dec 7, 7:00 PM ET","MIA","IND",119.2,115.3,.389,-3.9,234.5],["Mon Dec 7, 7:30 PM ET","CHA","TOR",101.8,111.4,.754,9.6,213.1],["Mon Dec 7, 8:00 PM ET","BKN","CHI",117.8,123.7,.663,5.9,241.5],["Mon Dec 7, 8:00 PM ET","GS","NO",116.7,112.8,.391,-3.9,229.4]]};
+const LEAN=.08, W=.35; // W: weight on our model vs the market line (model lost to the market in backtest, so we lean on the market)
+const SIG={NFL:13,NBA:14,NCAAF:15,NCAAB:11}, SIGT={NFL:13,NBA:18,NCAAF:14,NCAAB:15};
+
+const erf=x=>{const t=1/(1+.3275911*Math.abs(x));const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
+const Phi=z=>.5*(1+erf(z/Math.SQRT2));
+const half=x=>Math.round(x*2)/2||0;
+let seed=1;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const toAm=d=>d>=2?Math.round((d-1)*100):-Math.round(100/(d-1));
+const snap=d=>{let a=toAm(d);a=Math.round(a/5)*5;if(a>-100&&a<100)a=a<0?-100:100;return a>0?1+a/100:1+100/-a};
+const bookPair=(p,spread)=>{const m=.045;const q=Math.min(.97,Math.max(.03,p+(rnd()-.5)*spread));return[snap(1/(q+m/2)),snap(1/(1-q+m/2))]};
+
+// Build sample odds per game, per book (shape mirrors the odds comparison tool output)
+const GAMES={};
+for(const lg of ['NFL','NBA']){GAMES[lg]=G[lg].map((r,i)=>{
+  const [when,away,home,ap,hp,hw,sp,tot,ms0,mt0]=r;
+  seed=(i+1)*(lg=='NFL'?7919:104729);
+  const ms=ms0!=null?ms0:half(sp+(rnd()-.5)*5), mt=mt0!=null?mt0:half(tot+(rnd()-.5)*9);
+  const pH=Phi(ms/SIG[lg]), odds={};
+  const kind={};
+  for(const b of SAMPLE_BOOKS){
+    kind[b]='sportsbook';
+    const [mh,ma]=bookPair(pH,.035),[sh,sa]=bookPair(.5,.045),[to,tu]=bookPair(.5,.045);
+    odds[b]={ml:[ma,mh],sp:[sa,sh],tot:[to,tu]};
+    if(rnd()<.06)odds[b].tot=null;
+  }
+  const hPt=-ms, bsp=ms+W*(sp-ms), btot=mt+W*(tot-mt), bhw=W*hw+(1-W)*pH;
+  const model={ml:[1-bhw,bhw],sp:[1-Phi((bsp+hPt)/SIG[lg]),Phi((bsp+hPt)/SIG[lg])],tot:[1-Phi((mt-btot)/SIGT[lg]),Phi((mt-btot)/SIGT[lg])]};
+  return {lg,when,away,home,ap,hp,hw,sp,tot,ms,mt,odds,kind,model,id:lg+i,hasModel:true,live:false};
+})}
+
+
+// Sports in the switcher. key = The Odds API sport key the odds tool uses. sp/tot = what spread and total are called.
+const SPORTS=[
+ {id:'NFL',label:'NFL',key:'americanfootball_nfl',sp:'Spread',tot:'Total points',unit:'points'},
+ {id:'NBA',label:'NBA',key:'basketball_nba',sp:'Spread',tot:'Total points',unit:'points'},
+ {id:'NCAAF',label:'College football',key:'americanfootball_ncaaf',sp:'Spread',tot:'Total points',unit:'points'},
+ {id:'NCAAB',label:'College basketball',key:'basketball_ncaab',sp:'Spread',tot:'Total points',unit:'points'},
+ {id:'NHL',label:'NHL',key:'icehockey_nhl',sp:'Puck line',tot:'Total goals',unit:'goals'},
+ {id:'MLB',label:'MLB',key:'baseball_mlb',sp:'Run line',tot:'Total runs',unit:'runs',off:'MLB is in its off-season. Games and odds return with spring training in late February.'},
+ {id:'SOC',label:'Soccer',key:'soccer_epl, soccer_usa_mls, soccer_uefa_champs_league',sp:'Spread',tot:'Total goals',unit:'goals'}];
+const SP=Object.fromEntries(SPORTS.map(s=>[s.id,s]));
+for(const s of SPORTS)GAMES[s.id]=GAMES[s.id]||[];
+const SAMPLE=new Set(['NBA']); // sports still on made-up odds; cleared when live data arrives
+
+// Live odds: app/live.json, built from the odds comparison tool by build_live.py
+// Shape: {generated, sports:{NFL:{generated,games:[...]}, ...}}; an old file with top-level games counts as NFL.
+const abbr=(lg,full)=>{const T=TEAMS[lg];return T&&Object.keys(T).find(k=>full.endsWith(' '+T[k]))||full};
+const LIVE={};
+// Model predictions: predictions.json from the model thread (leagues NFL NBA CFB CBB NHL EPL), else the inline copy in G
+const MODEL_LG={NFL:'NFL',NBA:'NBA',CFB:'NCAAF',CBB:'NCAAB',NHL:'NHL',EPL:'SOC'};
+const MODEL={};
+for(const lg in G)MODEL[lg]={};
+for(const lg in G)G[lg].forEach(r=>{const k=r[1]+'@'+r[2];if(!MODEL[lg][k])MODEL[lg][k]={ap:r[3],hp:r[4],hw:r[5],aw:1-r[5],sp:r[6],tot:r[7],dist:'normal'}});
+function useModel(d){for(const k in d.leagues||{}){const lg=MODEL_LG[k];if(!lg)continue;const L=d.leagues[k],m={};
+  for(const x of L.games||[]){const v={ap:x.away_pts,hp:x.home_pts,hw:x.home_win,aw:x.away_win!=null?x.away_win:1-x.home_win,dr:x.draw,sp:x.spread,tot:x.total,dist:L.dist||'normal'};const ks=[x.away+'@'+x.home];if(x.away_name&&x.home_name&&lg!='NHL')ks.push(nm(x.away_name)+'@'+nm(x.home_name));for(const k of ks)if(!m[k])m[k]=v}
+  MODEL[lg]=m}}
+// Odds feed name -> model key
+const mkey=(lg,full)=>{if(lg=='SOC'){const k=Object.keys(EPL).find(k=>full.startsWith(EPL[k]));return k||full}return abbr(lg,full)};
+const findModel=(lg,away,home)=>{const M=MODEL[lg]||{};return M[mkey(lg,away)+'@'+mkey(lg,home)]||M[nm(away)+'@'+nm(home)]};
+// Normalise team names so 'Kansas St' matches 'Kansas State', 'San José' matches 'San Jose', 'Mt. St. Mary's' matches 'Mount St. Mary's'
+function nm(t){t=String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[.'’]/g,'').split(/\s+/).filter(Boolean);return t.map((w,i)=>w=='mt'?'mount':w=='st'?(i==0||t[i-1]=='mount'||t[i-1]=='mt'?'saint':'state'):w).join(' ')}
+function useLive(lg,d){
+  const sig=SIG[lg]||13,sigt=SIGT[lg]||13;
+  GAMES[lg]=(d.games||[]).filter(x=>x.ml).map((x,i)=>{
+    const away=lg=='SOC'?x.away:abbr(lg,x.away),home=lg=='SOC'?x.home:abbr(lg,x.home),m=findModel(lg,x.away,x.home),odds={},kind={},draw=!!x.ml.draw;
+    const put=(mk,i2,list)=>{for(const [p,t,k] of list||[]){if(k!='sportsbook'&&k!='exchange')continue;kind[t]=k;(odds[t]=odds[t]||{ml:null,sp:null,tot:null});(odds[t][mk]=odds[t][mk]||[0,0,0])[i2]=p}};
+    put('ml',0,x.ml.away);put('ml',1,x.ml.home);if(draw)put('ml',2,x.ml.draw);
+    if(x.sp){put('sp',0,x.sp.away);put('sp',1,x.sp.home)}
+    if(x.tot){put('tot',0,x.tot.over);put('tot',1,x.tot.under)}
+    for(const t in odds)for(const mk of ['ml','sp','tot']){const o=odds[t][mk];if(o&&!(o[0]&&o[1]&&(mk!='ml'||!draw||o[2])))odds[t][mk]=null}
+    const ms=x.sp?-x.sp.point_home:null,mt=x.tot?x.tot.point:null;
+    const fM=x.ml.fair,fS=x.sp?x.sp.fair:[.5,.5],fT=x.tot?x.tot.fair:[.5,.5];
+    const when=new Date(x.start).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+    const g={lg,when,away,home,ms,mt,odds,kind,draw,id:lg+'-L'+i,live:true,hasModel:!!m&&(!draw||m.dr!=null)};
+    if(g.hasModel){const {ap,hp,hw,aw,dr,sp,tot,dist}=m,bl=(a,b)=>W*a+(1-W)*b;
+      const ml=draw?[bl(aw,fM[0]),bl(hw,fM[1]),bl(dr,fM[2])]:[bl(1-hw,fM[0]),bl(hw,fM[1])];
+      let spP=fS,totP=fT; // goal-based sports (NHL, soccer): model only feeds the moneyline
+      if(dist=='normal'){const pSp=ms==null?.5:Phi((sp-ms)/sig),pOv=mt==null?.5:1-Phi((mt-tot)/sigt);spP=[bl(1-pSp,fS[0]),bl(pSp,fS[1])];totP=[bl(pOv,fT[0]),bl(1-pOv,fT[1])]}
+      Object.assign(g,{ap,hp,hw,aw:draw?aw:1-hw,dr,sp,tot,model:{ml,sp:spP,tot:totP}})}
+    else Object.assign(g,{hw:fM[1]/(fM[0]+fM[1]),model:{ml:fM,sp:fS,tot:fT}});
+    return g});
+  LIVE[lg]=d.generated;SAMPLE.delete(lg);
+}
+
+// State
+const st={sport:'NFL',fmt:'am',state:'',leanOnly:false,exch:false};
+try{const s=JSON.parse(localStorage.getItem('oddswise')||'{}');Object.assign(st,s)}catch(e){}
+if(!SP[st.sport])st.sport='NFL';
+const save=()=>{try{localStorage.setItem('oddswise',JSON.stringify({fmt:st.fmt,state:st.state,sport:st.sport,exch:st.exch}))}catch(e){}};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>{if(st.fmt=='dec')return d.toFixed(2);const a=toAm(d);return a>0?'+'+a:String(a)};
+const pct=p=>Math.round(p*100)+'%';
+const okBook=(t,k)=>k=='exchange'?st.exch&&US_EXCH.has(t):k=='sportsbook'&&!!BOOKSTATES[t]&&BOOKSTATES[t].has(st.state);
+const stateBooks=()=>Object.keys(BOOKSTATES).filter(t=>BOOKSTATES[t].has(st.state));
+const books=g=>Object.keys(g.odds).filter(t=>okBook(t,g.kind[t])).sort((a,b)=>(g.kind[a]>g.kind[b])-(g.kind[a]<g.kind[b])||a.localeCompare(b));
+const sgn=x=>x>0?'+'+x:x==0?'PK':String(x);
+const name=(lg,t)=>(TEAMS[lg]||{})[t]||'';
+const full=(lg,t)=>name(lg,t)||t;
+
+// Best price for a market side among books in the user's state
+function best(g,mk,side){let bd=0,who=[],worst=99;for(const b of books(g)){const o=g.odds[b][mk];if(!o||!o[side])continue;const d=o[side];if(d>bd+1e-9){bd=d;who=[b]}else if(Math.abs(d-bd)<1e-9)who.push(b);worst=Math.min(worst,d)}return{d:bd,who,worst}}
+function leans(g){if(!g.hasModel)return[];const out=[];for(const mk of ['ml','sp','tot'])for(const s of [0,1]){const b=best(g,mk,s);if(!b.d||b.d>5)continue;const ev=g.model[mk][s]*b.d-1; // skip longshots over +400, where the model is least reliable
+    if(ev>LEAN)out.push({mk,s,ev,b})}return out.sort((a,b)=>b.ev-a.ev)}
+const sideName=(g,mk,s)=>mk=='tot'?(s?'Under ':'Over ')+g.mt:mk=='sp'?(s?g.home+' '+sgn(-g.ms):g.away+' '+sgn(g.ms)):(s?g.home:g.away)+' to win';
+
+function renderStateSelect(){const el=document.getElementById('state');el.innerHTML=(STATES[st.state]?'':'<option value="" selected>Pick state</option>')+Object.entries(STATES).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([k,v])=>`<option value="${k}"${k==st.state?' selected':''}>${esc(v[0])}</option>`).join('')}
+function renderTabs(){document.getElementById('tabs').innerHTML=SPORTS.map(s=>`<button data-sport="${s.id}" aria-pressed="${s.id==st.sport}">${esc(s.label)}</button>`).join('')}
+
+function render(){if(!STATES[st.state])return;renderBoard();if(typeof renderCur=='function')renderCur()}
+function renderBoard(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sport==st.sport));
+  document.getElementById('fmtA').setAttribute('aria-pressed',st.fmt=='am');document.getElementById('fmtD').setAttribute('aria-pressed',st.fmt=='dec');
+  document.getElementById('leanOnly').setAttribute('aria-pressed',st.leanOnly);
+  document.getElementById('exch').setAttribute('aria-pressed',st.exch);
+  const S=SP[st.sport],bk=stateBooks(),sn=STATES[st.state][0],list=document.getElementById('list'),live=LIVE[st.sport];
+  const upd=live?` Live odds updated ${new Date(live).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})}.`:SAMPLE.has(st.sport)?' Sample odds for now.':'';
+  const cnt=document.getElementById('count');
+  if(!bk.length&&!st.exch){list.innerHTML=`<div class="notice"><b>Nothing to compare in ${esc(sn)} yet</b>${esc(STATES[st.state][1]||'')} You can turn on prediction markets above, or pick a state where betting is live, such as New Jersey.</div>`;cnt.textContent='';renderExtras(S,[],live);return}
+  const all=GAMES[st.sport].filter(g=>books(g).length);
+  renderExtras(S,all,live);
+  let gs=st.leanOnly?all.filter(g=>leans(g).length):all;
+  cnt.textContent=st.leanOnly&&all.length?`${gs.length} of ${all.length} games have a model lean`:'';
+  if(!all.length){list.innerHTML=`<div class="notice"><b>No ${esc(S.label)} games to show yet</b>${esc(S.off||`Odds for ${S.label} aren’t connected yet. They’ll appear here once the odds tool covers this sport.`)}</div>`;return}
+  list.innerHTML=gs.length?'<div class="grid">'+gs.map(card).join('')+'</div>':`<div class="notice"><b>No model leans right now</b>${G[st.sport]?'Every price is close to what we expect.':`Our model doesn’t cover ${esc(S.label)} yet, so there are no leans.`} Turn off the filter to see all games.</div>`;
+}
+
+// Board headline and the three how-it-works mini charts, from the current sport's games
+function renderExtras(S,all,live){
+  const bk=stateBooks();
+  document.getElementById('sub').textContent=bk.length?`We compare the ${bk.length} licensed sportsbook${bk.length>1?'s':''} you can use in ${STATES[st.state][0]} across 7 sports, live, and flag where our model sees value.`:`No licensed sportsbooks we track operate in ${STATES[st.state][0]} yet. Pick another state to compare live prices across 7 sports.`;
+  let top=null;
+  for(const g of all)for(const mk of ['ml','sp','tot'])for(const s of [0,1]){const b=best(g,mk,s);if(b.d&&b.d<=3&&b.who.length&&b.worst<99){const sv=(b.d-b.worst)*100;if(!top||sv>top.sv)top={g,mk,s,b,sv}}}
+  const h=document.getElementById('saveHead'),p=document.getElementById('saveSub');
+  if(top&&top.sv>=1){h.innerHTML=`Shopping saves up to <em>$${Math.round(top.sv)}</em> per $100 on today’s ${esc(/^NCAA|SOC/.test(S.id)?S.label.toLowerCase():S.label)} games`;p.textContent=`${all.length} games · ${live?'live odds updated '+new Date(live).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'}):'sample odds'} · best price highlighted in purple`}
+  else{h.textContent=`Every ${S.label} price, side by side`;p.textContent='Pick a sport to see live prices.'}
+  const m1=document.getElementById('mini1'),m2=document.getElementById('mini2'),m3=document.getElementById('mini3');
+  const n=Object.keys(STATES).filter(k=>Object.values(BOOKSTATES).some(v=>v.has(k))).length;
+  m1.innerHTML=`<div>Licensed books we track, by state</div>`+['NJ','NY','OH','NV','CA'].map(k=>{const c=Object.keys(BOOKSTATES).filter(t=>BOOKSTATES[t].has(k)).length;return`<div class="mrow${k==st.state?' top':''}"><span>${esc(STATES[k][0])}</span><i style="width:${Math.max(3,c/13*100)}%"></i><b>${c}</b></div>`}).join('')+`<div style="font-size:13px;color:var(--mute);margin-top:6px">${n} states and DC have at least one.</div>`;
+  if(top){const g=top.g,o=Object.keys(g.odds).filter(t=>okBook(t,g.kind[t])&&g.odds[t][top.mk]).map(t=>[t,g.odds[t][top.mk][top.s]]).sort((a,b)=>b[1]-a[1]);const rows=[o[0],o[Math.floor(o.length/2)],o[o.length-1]].filter((x,i,a)=>x&&a.indexOf(x)==i);const mx=rows[0][1]-1;
+    m2.innerHTML=`<div>Winnings on a $100 bet: ${esc(sideName(g,top.mk,top.s))}</div>`+rows.map((r,i)=>`<div class="mrow${i==0?' top':''}"><span>${esc(r[0])}</span><i style="width:${(r[1]-1)/mx*100}%"></i><b>$${Math.round((r[1]-1)*100)}</b></div>`).join('')}
+  else m2.innerHTML='';
+  const lg=all.filter(g=>g.hasModel).map(g=>leans(g)[0]?{g,l:leans(g)[0]}:null).filter(Boolean)[0];
+  if(lg){const {g,l}=lg,pi=1/l.b.d,pm=g.model[l.mk][l.s];m3.innerHTML=`<div>${esc(sideName(g,l.mk,l.s))} at ${fmt(l.b.d)}</div><div class="mrow"><span>Price implies</span><i style="width:${pi*100}%"></i><b>${pct(pi)}</b></div><div class="mrow top"><span>Our chance</span><i style="width:${pm*100}%"></i><b>${pct(pm)}</b></div>`}
+  else m3.innerHTML=`<div>Model leans appear when our chance beats the price by a clear margin. None in ${esc(S.label)} right now.</div>`;
+}
+function card(g){
+  const S=SP[g.lg],L=leans(g), a=best(g,'ml',0), h=best(g,'ml',1), sh=best(g,'sp',1), to=best(g,'tot',0);
+  const row=t=>{const n=name(g.lg,t);return`<div class="tn">${esc(t)}${n?` <small>${esc(n)}</small>`:''}</div>`};
+  const pr=b=>b.d?`<div class="price"><b>${fmt(b.d)}</b><div>${esc(b.who[0])}${b.who.length>1?' +'+(b.who.length-1):''}</div></div>`:'<div class="price"><div>No price</div></div>';
+  const pa=g.hasModel?g.aw:g.model.ml[0],ph=g.hasModel?g.hw:g.model.ml[1],pd=g.draw?(g.hasModel?g.dr:g.model.ml[2]):0;
+  return `<button class="card" data-id="${esc(g.id)}"><div class="when"><span>${esc(g.when)}</span>${L.length?`<span class="lean">Model lean: ${esc(sideName(g,L[0].mk,L[0].s))}</span>`:''}</div>
+  <div class="team">${row(g.away)}${pr(a)}</div><div class="team">${row(g.home)}${pr(h)}</div>
+  <div class="wp" aria-hidden="true"><i style="width:${pa*100}%;background:#4a4366"></i>${g.draw?`<i style="width:${pd*100}%;background:var(--line)"></i>`:''}<i style="width:${ph*100}%;background:var(--green)"></i></div>
+  <div class="wpl"><span>${g.hasModel?'Model':'Market'}: <b>${esc(g.away)} ${pct(pa)}</b></span>${g.draw?`<span>Draw ${pct(pd)}</span>`:''}<span><b>${esc(g.home)} ${pct(ph)}</b></span></div>
+  <div class="foot">${g.ms!=null?`<span>${esc(S.sp)} <b>${esc(g.home)} ${sgn(-g.ms)}</b> ${sh.d?fmt(sh.d):''}</span>`:''}${g.mt!=null?`<span>Total <b>${g.mt}</b> ${to.d?'O '+fmt(to.d):''}</span>`:''}</div></button>`;
+}
+
+function openGame(id){
+  const g=Object.values(GAMES).flat().find(x=>x.id==id);if(!g)return;
+  const S=SP[g.lg],bk=books(g),fav=g.hw>=.5?g.home:g.away,fp=Math.max(g.hw,1-g.hw);
+  const MK={ml:['Moneyline',g.draw?'Pick the winner, or a draw. Draws are common in soccer.':'Pick the winner.'],sp:[S.sp,`Win by more than the line, or lose by less (in ${S.unit}).`],tot:[S.tot,`Combined ${S.unit} over or under the line.`]};
+  let h=`<div class="shhead"><h2 id="shT">${esc(full(g.lg,g.away))} at ${esc(full(g.lg,g.home))}</h2><button class="x" id="close" aria-label="Close">×</button></div>
+  <div style="color:var(--mute);font-size:14px;margin-top:4px">${esc(S.label)} · ${esc(g.when)}</div>
+  ${g.hasModel?`<div class="model"><div class="big">${esc(g.away)} ${sc(g.ap)} – ${esc(g.home)} ${sc(g.hp)}</div><p>Our model’s projected score. It gives ${esc(fav)} a ${pct(fp)} chance to win${g.draw?` and a ${pct(g.dr)} chance of a draw`:''}.${g.ms!=null?` Market line: ${esc(g.home)} ${sgn(-g.ms)}, total ${g.mt}.`:''}</p></div>`:`<div class="model"><p>Our model doesn’t cover this game yet. Chances shown are the market’s, with the bookmaker margin removed.</p></div>`}`;
+  for(const mk of ['ml','sp','tot']){
+    if(mk=='sp'&&g.ms==null||mk=='tot'&&g.mt==null)continue;
+    const labs=mk=='tot'?['Over '+g.mt,'Under '+g.mt]:mk=='sp'?[g.away+' '+sgn(g.ms),g.home+' '+sgn(-g.ms)]:g.draw?[g.away,g.home,'Draw']:[g.away,g.home];
+    const n=labs.length,bs=labs.map((_,s)=>best(g,mk,s));
+    h+=`<h3>${esc(MK[mk][0])}</h3><div style="font-size:14px;color:var(--mute)">${esc(MK[mk][1])}</div><div class="scroll"><table><thead><tr><th>Sportsbook</th>${labs.map(l=>`<th>${esc(l)}</th>`).join('')}</tr></thead><tbody>`+
+    bk.map(b=>{const o=g.odds[b][mk];if(!o)return`<tr><td>${bname(g,b)}</td><td colspan="${n}" style="color:var(--mute)">Not offered</td></tr>`;return`<tr><td>${bname(g,b)}</td>${labs.map((_,s)=>`<td class="${Math.abs(o[s]-bs[s].d)<1e-9?'best':''}"><span>${fmt(o[s])}</span></td>`).join('')}</tr>`}).join('')+
+    `<tr><td style="color:var(--mute)">${g.hasModel?'Our chance':'Market chance'}</td>${labs.map((_,s)=>`<td>${g.model[mk][s]!=null?pct(g.model[mk][s]):''}</td>`).join('')}</tr></tbody></table></div>`;
+    let pick=0;labs.forEach((_,s)=>{if(bs[s].d&&g.model[mk][s]*bs[s].d>g.model[mk][pick]*bs[pick].d)pick=s});
+    const bb=bs[pick],p=g.model[mk][pick],ev=p*bb.d-1;if(!bb.d)continue;
+    h+=`<p class="expl">Best on <b>${esc(labs[pick])}</b> is <b>${fmt(bb.d)}</b> at ${esc(bb.who.join(' and '))}${bb.who.some(b=>g.kind[b]=='exchange')?' (prediction market, before fees)':''}: a $100 bet wins $${Math.round((bb.d-1)*100)}. That price needs a ${pct(1/bb.d)} chance to break even; ${g.hasModel?`we estimate ${pct(p)}${ev>LEAN?', so it’s a <b>model lean</b>.':ev>0?', a slight edge at most.':', so no edge.'}`:`the market says ${pct(p)}.`}</p>`;
+    const sv=Math.round((bb.d-bb.worst)*100);if(sv>0&&bk.length>1)h+=`<div class="save">Shopping saves you $${sv} per $100 versus the worst book here.</div>`;
+  }
+  h+=`<p class="warn">${g.live?'Live odds from The Odds API; prices can move before you bet.':'Sample odds for testing the design.'}${g.hasModel?' Our model has not beaten closing betting lines in its backtests, so “Our chance” blends the model (35%) with the market line (65%). Treat leans as a second opinion, not a sure thing.':''} 21+. 1-800-GAMBLER.</p>`;
+  const sh=document.getElementById('sheet');sh.innerHTML=h;document.getElementById('shade').hidden=false;document.getElementById('close').onclick=closeSheet;document.getElementById('close').focus();
+}
+const sc=x=>x<10?x.toFixed(1):Math.round(x);
+const bname=(g,b)=>esc(b)+(g.kind[b]=='exchange'?' <small class="tag">market</small>':'');
+const closeSheet=()=>{document.getElementById('shade').hidden=true};
+
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.sport=b.dataset.sport;save();render()};
+document.getElementById('fmtA').onclick=()=>{st.fmt='am';save();render()};
+document.getElementById('fmtD').onclick=()=>{st.fmt='dec';save();render()};
+document.getElementById('exch').onclick=()=>{st.exch=!st.exch;save();render()};
+document.getElementById('leanOnly').onclick=()=>{st.leanOnly=!st.leanOnly;render()};
+document.getElementById('state').onchange=e=>{if(!STATES[e.target.value])return;st.state=e.target.value;save();cloudSave({state:st.state});render();renderSide()};
+document.getElementById('list').onclick=e=>{const c=e.target.closest('.card');if(c)openGame(c.dataset.id)};
+document.getElementById('shade').onclick=e=>{if(e.target.id=='shade')closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeSheet();setDrawer(false);if(typeof closeAuth=='function')closeAuth()}});
+// ---- Sections sidebar and pages ----
+const IC={prices:'<path d="M4 7h16M4 12h10M4 17h6"/>',value:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/>',stale:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','sure-bets':'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',bonus:'<path d="M4 10h16v10H4zM12 10v10M3 7h18v3H3zM12 7c-1-3-5-3-5 0M12 7c1-3 5-3 5 0"/>',tracker:'<path d="M5 20v-8M10 20V6M15 20v-9M20 20V9"/>',calculators:'<path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>',learn:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/>'};
+// Paid tier switch: false = everything free and no Pro badges (Drew, 2026-12-09). Set true to show Pro badges again.
+const PAYWALL=false;
+const NAV=[{id:'prices',label:'Best Prices'},{id:'value',label:'Value Finder'},{id:'radar',label:'Smart Money Radar',pro:1,soon:1},{id:'stale',label:'Stale Lines',pro:1,soon:1},{id:'sure-bets',label:'Sure Bets',pro:1},{id:'bonus',label:'Bonus Converter',soon:1},{id:'tracker',label:'Bet Tracker',soon:1},{id:'calculators',label:'Calculators'},{sep:1},{id:'learn',label:'Learn'}];
+const SOON={
+ radar:{t:'Smart Money Radar',d:'Spots bets where the sharpest books and exchanges have already moved and a book you can use still shows the old price.',b:['Checks prices every hour on game days and compares the leaders with the slow books','A Radar strength score from 1 to 5: how many leaders agree, how big the move is, how long the old price has sat','Exchange money on each side where we can see it'],m:[['Leaders moved','Over 47.5 from -105 to -120'],['Still old at','BetMGM -105, 38 min'],['Radar strength','4 of 5']]},
+ stale:{t:'Stale Lines',d:'Any price that sits far from the rest of the market and hasn’t updated in a while, with a timer showing how long it has been stale.',b:['Works from today’s prices plus each book’s last update time','Filters to books legal in your state','Alerts as soon as a stale price appears'],m:[['Book','Caesars'],['Price vs market','+145 vs +128 fair'],['Stale for','22 min']]},
+ bonus:{t:'Bonus Converter',d:'Turn a free bet into guaranteed cash. Enter the bonus amount and its book, and we find the bet pair that locks in the most.',b:['Usually converts 60 to 75% of a free bet into cash','Only uses books legal in your state','Shows exactly what to bet at each book'],m:[['Free bet','$100 at FanDuel'],['Bet','Underdog +400 at FanDuel, $100 free bet'],['Hedge','Favorite -380 at DraftKings, $79'],['Locked in','$71 whatever happens']]},
+ tracker:{t:'Bet Tracker',d:'Log your bets and see what’s really working, graded by closing line value: did you beat the final price?',b:['Profit by book, sport and bet type','Closing line value, the best honest sign of skill','Also keeps our own Value Finder and Radar honest over time'],m:[['Bets logged','42'],['Profit','+$186'],['Beat the closing line','61% of bets']]}};
+let page='prices';
+function renderSide(){document.getElementById('sidein').innerHTML=NAV.map(n=>n.sep?'<div class="sep"></div>':`<a class="nav" href="#${n.id}"${n.id==page?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[n.id]}</svg><span>${esc(n.label)}</span>${n.pro&&PAYWALL?'<span class="pro">Pro</span>':n.soon?'<span class="soon">Soon</span>':''}</a>`).join('')+`<p class="sidenote">Betting from ${esc((STATES[st.state]||['no state'])[0])}. <button class="chg" id="chg">Change</button></p>`}
+function setDrawer(o){const sd=document.getElementById('side');sd.classList.toggle('open',o);document.getElementById('scrim').hidden=!o;document.getElementById('menu').setAttribute('aria-expanded',o)}
+function route(){if(!acct||location.hash=='#home'){showLanding(true);return}showLanding(false);let id=location.hash.slice(1)||'prices';if(id=='board')id='prices';if(!NAV.some(n=>n.id==id))id='prices';const prev=page;page=id;
+ const pid=SOON[id]?'soon':id;document.querySelectorAll('.page').forEach(p=>p.hidden=p.dataset.page!=pid);
+ if(SOON[id])renderSoon(id);renderSide();setDrawer(false);renderCur();if(prev!=id)window.scrollTo(0,0)}
+function renderSoon(id){const x=SOON[id],n=NAV.find(n=>n.id==id);document.getElementById('soon').innerHTML=`<div class="phead"><h1>${esc(x.t)}</h1>${n.pro&&PAYWALL?'<span class="pro">Pro</span>':''}<span class="soon">Coming soon</span></div><p class="lede">${esc(x.d)}</p><div class="soonbox"><b>What it will do</b><ul>${x.b.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><div class="mock">${x.m.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}<div style="font-size:12px">Example layout, not live data.</div></div></div>`}
+function renderCur(){if(!STATES[st.state])return;if(page=='value')renderValue();else if(page=='sure-bets')renderSure()}
+const allGames=()=>SPORTS.flatMap(s=>GAMES[s.id]||[]).filter(g=>books(g).length);
+const mkName=(g,mk)=>mk=='ml'?'Moneyline':mk=='sp'?SP[g.lg].sp:SP[g.lg].tot;
+const num=(id,d)=>{const v=parseFloat(document.getElementById(id).value);return isFinite(v)&&v>=0?v:d};
+function renderValue(){
+ const bank=num('bankroll',1000),rows=[];
+ for(const g of allGames())for(const l of leans(g)){const p=g.model[l.mk][l.s],d=l.b.d,k=Math.max(0,(p*d-1)/(d-1));rows.push({g,l,p,d,stake:Math.round(bank*k/4)})}
+ rows.sort((a,b)=>b.l.ev-a.l.ev);
+ document.getElementById('vcount').textContent=`${rows.length} bet${rows.length==1?'':'s'} in ${STATES[st.state][0]}`;
+ document.getElementById('vlist').innerHTML=rows.length?'<div class="vlist">'+rows.map(r=>`<button class="vcard" data-id="${esc(r.g.id)}"><div class="vleft"><div class="vbig">+${(r.l.ev*100).toFixed(1)}%</div><div class="vsmall">edge · stake $${r.stake}</div></div><div class="vright"><div class="vmeta">${esc(SP[r.g.lg].label)} · ${esc(r.g.when)}</div><div class="vgame">${esc(full(r.g.lg,r.g.away))} at ${esc(full(r.g.lg,r.g.home))}</div><div class="vmk">${esc(mkName(r.g,r.l.mk))}</div><div class="vbet"><b>${esc(sideName(r.g,r.l.mk,r.l.s))}</b><span class="price"><b>${fmt(r.d)}</b><div>${esc(r.l.b.who[0])}</div></span><span class="vmeta" style="width:100%">Our chance ${pct(r.p)} · price implies ${pct(1/r.d)}</span></div></div></button>`).join('')+'</div>':`<div class="notice"><b>No value bets right now</b>Every price at the books you can use is close to our estimate. Prices move all day, so check back later.</div>`;
+}
+function renderSure(){
+ const T=num('arbStake',100),hits=[],near=[];
+ for(const g of allGames())for(const mk of ['ml','sp','tot']){if(mk=='sp'&&g.ms==null||mk=='tot'&&g.mt==null)continue;const n=mk=='ml'&&g.draw?3:2,bs=[...Array(n)].map((_,s)=>best(g,mk,s));if(bs.some(b=>!b.d))continue;
+  const m=bs.reduce((a,b)=>a+1/b.d,0),labs=mk=='ml'?(g.draw?[g.away,g.home,'Draw']:[g.away+' to win',g.home+' to win']):[sideName(g,mk,0),sideName(g,mk,1)];
+  (m<1?hits:near).push({g,mk,bs,m,labs})}
+ hits.sort((a,b)=>a.m-b.m);near.sort((a,b)=>a.m-b.m);
+ const card=(x,win)=>`<button class="vcard" data-id="${esc(x.g.id)}"><div class="vleft"><div class="vbig"${win?'':' style="color:var(--mute)"'}>${win?'+':''}${((1/x.m-1)*100).toFixed(2)}%</div><div class="vsmall">${win?`locks in $${(T/x.m-T).toFixed(2)}`:'short of a sure bet'}</div></div><div class="vright"><div class="vmeta">${esc(SP[x.g.lg].label)} · ${esc(x.g.when)}</div><div class="vgame">${esc(full(x.g.lg,x.g.away))} at ${esc(full(x.g.lg,x.g.home))}</div><div class="vmk">${esc(mkName(x.g,x.mk))}</div>${x.bs.map((b,i)=>`<div class="vbet"><b>${esc(x.labs[i])}</b><span class="price"><b>${fmt(b.d)}</b><div>${esc(b.who[0])}${x.g.kind[b.who[0]]=='exchange'?' (before fees)':''}</div></span>${win?`<span class="vmeta" style="width:100%">Bet $${(T/b.d/x.m).toFixed(2)}</span>`:''}</div>`).join('')}</div></button>`;
+ document.getElementById('acount').textContent=hits.length?`${hits.length} found`:'';
+ document.getElementById('alist').innerHTML=(hits.length?'<div class="vlist">'+hits.map(x=>card(x,1)).join('')+'</div>':`<div class="notice"><b>No sure bets in ${esc(STATES[st.state][0])} right now</b>They are rare between licensed books and usually last only minutes. ${st.exch?'':'Turning on prediction markets on the Best Prices page finds more, though their prices are before fees.'}</div>`)+(near.length?`<h3 style="font:700 20px Urbanist,sans-serif;margin:28px 0 12px">Closest right now</h3><div class="vlist">${near.slice(0,3).map(x=>card(x,0)).join('')}</div>`:'');
+}
+// Calculators
+const pAm=v=>{v=String(v).trim();if(!v)return null;const n=parseFloat(v);if(!isFinite(n))return null;if(v.includes('.')&&n>1&&n<1000&&!/^[+-]/.test(v))return n;if(Math.abs(n)<100)return null;return n>0?1+n/100:1+100/-n};
+const amS=d=>{const a=toAm(d);return a>0?'+'+a:String(a)};
+function calc(){
+ const a=pAm(document.getElementById('cAm').value),o1=document.getElementById('cAmOut');
+ o1.innerHTML=a?`<div>Decimal <b>${a.toFixed(2)}</b></div><div>American <b>${amS(a)}</b></div><div>Implied chance <b>${pct(1/a)}</b></div><div>$100 wins <b>$${((a-1)*100).toFixed(2)}</b></div>`:'<div>Enter odds like +150, -110 or 2.50.</div>';
+ const s=parseFloat(document.getElementById('pStake').value),p=pAm(document.getElementById('pOdds').value),o2=document.getElementById('pOut');
+ o2.innerHTML=p&&s>0?`<div>Profit if it wins <b>$${(s*(p-1)).toFixed(2)}</b></div><div>Total back <b>$${(s*p).toFixed(2)}</b></div>`:'<div>Enter a stake and odds.</div>';
+ const A=pAm(document.getElementById('vA').value),B=pAm(document.getElementById('vB').value),o3=document.getElementById('vOut');
+ if(A&&B){const ia=1/A,ib=1/B,t=ia+ib;o3.innerHTML=`<div>Bookmaker margin <b>${((t-1)*100).toFixed(1)}%</b></div><div>Side A fair <b>${pct(ia/t)} · ${amS(t/ia)}</b></div><div>Side B fair <b>${pct(ib/t)} · ${amS(t/ib)}</b></div>`}else o3.innerHTML='<div>Enter both sides’ odds.</div>';
+}
+const GLOSS=[['Moneyline','Pick who wins. Negative odds show how much you risk to win $100; positive odds show how much $100 wins.','-150 means bet $150 to win $100. +130 means $100 wins $130.'],['Spread','The favorite must win by more than the line; the underdog can lose by less and still win your bet.','Chiefs -6.5: they must win by 7 or more.'],['Total (over/under)','Bet on the combined score, not who wins.','Over 44.5 wins if the teams score 45 or more together.'],['Implied chance','Every price hides a probability. If that chance is lower than the real one, the bet is good value.','-110 implies 52.4%. +200 implies 33.3%.'],['The vig','The book’s cut, built into the prices. Both sides of a bet add up to more than 100%.','-110 on both sides adds up to 104.8%, a 4.8% margin.'],['Line shopping','Taking the best price across books. It is the simplest edge in betting and the reason this app exists.','+150 instead of +130 is $20 more on every $100 win.'],['Edge','How much a price beats the real chance of winning. Positive edge bets win money over many bets, not every time.','A 50% bet at +110 has a 5% edge.'],['Kelly stake','A sizing rule: bet more when your edge is bigger. We suggest a quarter of it to keep swings small.','5% edge at even money: full Kelly is 5% of bankroll, quarter Kelly 1.25%.'],['Sure bet','When two books disagree enough that betting both sides locks in profit. Rare, small and short-lived.','+110 at one book and +105 at another on the two sides of the same bet.'],['Prediction markets','Exchanges like Kalshi where people trade on outcomes. Often sharp prices, but fees apply and their legal status is disputed in some states.','Off by default; turn them on from Best Prices.'],['Bet responsibly','Set a budget, never chase losses, and take breaks. Betting should stay fun.','21+. Gambling problem? Call 1-800-GAMBLER.']];
+document.getElementById('gloss').innerHTML=GLOSS.map(([t,p,e])=>`<div class="term"><h3>${esc(t)}</h3><p>${esc(p)}</p><div class="ex">${esc(e)}</div></div>`).join('');
+['cAm','pStake','pOdds','vA','vB'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+document.getElementById('bankroll').addEventListener('input',renderValue);
+document.getElementById('arbStake').addEventListener('input',renderSure);
+document.getElementById('vlist').onclick=document.getElementById('alist').onclick=e=>{const c=e.target.closest('.vcard');if(c)openGame(c.dataset.id)};
+document.getElementById('menu').onclick=()=>setDrawer(!document.getElementById('side').classList.contains('open'));
+document.getElementById('sidein').addEventListener('click',e=>{if(e.target.id=='chg'){setDrawer(false);openGate()}});
+document.getElementById('scrim').onclick=()=>setDrawer(false);
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(page!='prices')location.hash='prices';setTimeout(()=>document.getElementById('board').scrollIntoView({behavior:'smooth'}),30)}));
+window.addEventListener('hashchange',route);
+// ---- State gate: nothing shows until a state is picked; remembered per browser ----
+const bookCount=k=>Object.keys(BOOKSTATES).filter(t=>BOOKSTATES[t].has(k)).length;
+function renderGate(){const q=document.getElementById('gq').value.trim().toLowerCase();
+ const rows=Object.entries(STATES).sort((a,b)=>a[1][0].localeCompare(b[1][0])).filter(([k,v])=>!q||v[0].toLowerCase().includes(q)||k.toLowerCase()==q);
+ document.getElementById('ggrid').innerHTML=rows.length?rows.map(([k,v])=>{const n=bookCount(k);return`<button class="gst${n?'':' off'}" data-st="${k}"><span>${esc(v[0])}</span><small>${n?`${n} sportsbook${n>1?'s':''}`:v[1]==NO?'Not legal yet':'None we track'}</small></button>`}).join(''):'<div class="gempty">No state matches that search.</div>'}
+function openGate(){const g=document.getElementById('gate');g.hidden=false;document.querySelector('.shell').inert=true;document.querySelector('.top').inert=true;document.getElementById('gq').value='';renderGate();setTimeout(()=>{try{document.getElementById('gq').focus({preventScroll:true})}catch(e){}},50)}
+function pickState(k){st.state=k;save();cloudSave({state:k});document.getElementById('gate').hidden=true;document.querySelector('.shell').inert=false;document.querySelector('.top').inert=false;renderStateSelect();render();route()}
+document.getElementById('gq').addEventListener('input',renderGate);
+document.getElementById('gq').addEventListener('keydown',e=>{if(e.key=='Enter'){const b=document.querySelector('#ggrid .gst');if(b)pickState(b.dataset.st)}});
+document.getElementById('ggrid').onclick=e=>{const b=e.target.closest('.gst');if(b)pickState(b.dataset.st)};
+// ---- Accounts (preview: kept in this browser only) and the public landing page ----
+let acct=null;try{acct=JSON.parse(localStorage.getItem('oddswise_acct')||'null')}catch(e){}
+const saveAcct=()=>{try{acct?localStorage.setItem('oddswise_acct',JSON.stringify(acct)):localStorage.removeItem('oddswise_acct')}catch(e){}};
+let authMode='signup';
+const LT=[['prices','Best Prices','Every licensed book in your state side by side, with the best price highlighted on every bet.'],['value','Value Finder','Bets where the best price beats our estimated chance, with a suggested stake for your bankroll.'],['sure-bets','Sure Bets','When two books disagree enough that backing both sides locks in a profit.',1],['radar','Smart Money Radar','Spot prices that haven’t caught up after the sharpest books moved.',1,1],['stale','Stale Lines','Prices that have sat out of line with the market, with a timer on each.',1,1],['bonus','Bonus Converter','Turn a free bet into guaranteed cash at the books you use.',0,1],['tracker','Bet Tracker','Log bets and see if you’re beating the closing line.',0,1],['calculators','Calculators','Odds converter, payout and fair-odds math.'],['learn','Learn','Plain-English guides to spreads, totals, the vig and more.']];
+document.querySelectorAll('[data-pro]').forEach(e=>e.hidden=!PAYWALL);
+document.getElementById('ltgrid').innerHTML=LT.map(([id,t,d,pro,soon])=>`<div class="tcard"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[id]}</svg></div><h3>${esc(t)}${pro&&PAYWALL?'<span class="pro">Pro</span>':''}${soon?'<span class="soon">Soon</span>':''}</h3><p>${esc(d)}</p></div>`).join('');
+function renderLandingStats(){
+ const lic=g=>Object.keys(g.odds).filter(t=>g.kind[t]=='sportsbook'&&BOOKSTATES[t]);
+ const gs=SPORTS.flatMap(s=>GAMES[s.id]||[]).filter(g=>g.live&&lic(g).length);
+ if(!gs.length)return;
+ let val=0,top=null;
+ for(const g of gs){const bk=lic(g);for(const mk of ['ml','sp','tot']){const n=mk=='ml'&&g.draw?3:2;for(let s=0;s<n;s++){let bd=0,who='',w=99;for(const b of bk){const o=g.odds[b][mk];if(!o||!o[s])continue;if(o[s]>bd){bd=o[s];who=b}w=Math.min(w,o[s])}
+  if(!bd)continue;if(g.hasModel&&s<2&&bd<=5&&g.model[mk][s]*bd-1>LEAN)val++;
+  if(mk=='ml'&&bd<=3&&(!top||bd-w>top.sv))top={g,s,bd,who,sv:bd-w,all:bk.map(b=>g.odds[b].ml&&g.odds[b].ml[s]).filter(Boolean).sort((a,b)=>b-a)}}}}
+ document.getElementById('lsGames').textContent=gs.length;document.getElementById('lsValue').textContent=val;
+ const t=Object.values(LIVE).sort().pop();document.getElementById('ltodaySub').textContent=t?`Live prices updated ${new Date(t).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})}, all licensed books`:'';
+ if(top){const g=top.g,team=top.s==2?'Draw':top.s?g.home:g.away;document.getElementById('lpeek').innerHTML=`<div class="r"><span>${esc(SP[g.lg].label)} · ${esc(full(g.lg,g.away))} at ${esc(full(g.lg,g.home))}</span></div><div class="r"><b>${esc(top.s==2?'Draw':full(g.lg,team))} to win</b><span style="color:var(--money);font-weight:700">+$${Math.round(top.sv*100)} per $100 by shopping</span></div><div class="bk">${top.all.slice(0,6).map((d,i)=>`<span class="${i==0?'best':''}">${fmt(d)}</span>`).join('')}${top.all.length>6?`<span>+${top.all.length-6} more</span>`:''}</div>`}
+}
+function showLanding(on){document.getElementById('landing').hidden=!on;document.querySelector('.top').hidden=on;document.querySelector('.shell').hidden=on;
+ document.querySelectorAll('.lout').forEach(e=>e.hidden=!!acct);['navCta','heroCta','finalCta'].forEach(id=>{const b=document.getElementById(id);b.textContent=acct?'Open PickVexa':id=='navCta'?'Sign up free':'Create your free account';b.dataset.auth=acct?'open':'signup'});
+ document.getElementById('llock').hidden=!!acct;if(on){renderLandingStats();setDrawer(false)}}
+function openAuth(mode){authMode=mode;const su=mode=='signup';
+ document.getElementById('aT').textContent=su?'Create your account':'Welcome back';document.getElementById('aSub').textContent=su?'Free, with every tool included.':'Log in to see today’s best prices.';
+ document.getElementById('nameRow').hidden=!su;document.getElementById('ageRow').hidden=!su;document.getElementById('aGo').textContent=su?'Create account':'Log in';
+ document.getElementById('aSwap').innerHTML=su?'Already have an account? <button type="button" data-auth="login">Log in</button>':'New to PickVexa? <button type="button" data-auth="signup">Create an account</button>';
+ document.getElementById('aErr').textContent='';document.getElementById('gInfo').hidden=true;sentView(false);document.getElementById('amodal').hidden=false;
+ setTimeout(()=>{try{document.getElementById(su?'aName':'aEmail').focus({preventScroll:true})}catch(e){}},30)}
+const closeAuth=()=>{document.getElementById('amodal').hidden=true};
+function afterSignIn(){closeAuth();showLanding(false);renderAcct();if(!location.hash||location.hash=='#home')history.replaceState(null,'','#prices');
+ if(STATES[st.state]){renderStateSelect();render();route()}else{route();openGate()}}
+// Real accounts (Supabase) when config.js has keys, else the preview behaviour (this browser only)
+const CFG=window.PV_CONFIG||{};
+const sb=(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase)?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{flowType:'pkce'}}):null;
+function cloudSave(data){if(sb&&acct)sb.auth.updateUser({data}).catch(()=>{})}
+function acctFrom(u){const m=u.user_metadata||{};return{email:u.email||'',name:m.name||m.full_name||'',via:(u.app_metadata||{}).provider||'email',created:u.created_at,age21:!!m.age21,state:m.state||''}}
+function useUser(u){acct=acctFrom(u);
+ if(!acct.age21&&localStorage.getItem('pv_age21')=='1'){acct.age21=true;cloudSave({age21:true})}
+ if(acct.state&&STATES[acct.state]&&acct.state!=st.state){st.state=acct.state;save()}
+ else if(!acct.state&&STATES[st.state])cloudSave({state:st.state});
+ if(!acct.age21){document.getElementById('ageGate').hidden=false;return false}
+ return true}
+document.getElementById('ageYes').onclick=()=>{document.getElementById('ageGate').hidden=true;acct.age21=true;cloudSave({age21:true});afterSignIn()};
+document.getElementById('ageNo').onclick=()=>{document.getElementById('ageGate').hidden=true;signOut()};
+function signOut(){if(sb)sb.auth.signOut().catch(()=>{});acct=null;saveAcct();location.hash='home';showLanding(true);window.scrollTo(0,0)}
+if(sb){document.getElementById('aNote').textContent='We email you a secure sign-in link, so there’s no password to remember. 21+ only.';
+ document.getElementById('gInfo').textContent=''}
+function sentView(on,em){document.getElementById('aSent').hidden=!on;document.getElementById('aForm').hidden=on;document.getElementById('gBtn').hidden=on;document.querySelector('#amodal .or').hidden=on;if(em)document.getElementById('aSentTo').textContent=em}
+document.getElementById('aResend').onclick=()=>sentView(false);
+document.getElementById('aForm').addEventListener('submit',async e=>{e.preventDefault();const em=document.getElementById('aEmail').value.trim(),err=document.getElementById('aErr');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent='Enter a valid email address.';return}
+ if(authMode=='signup'&&!document.getElementById('aAge').checked){err.textContent='You need to be 21 or older to use PickVexa.';return}
+ if(sb){const go=document.getElementById('aGo');go.disabled=true;err.textContent='';
+  if(authMode=='signup')localStorage.setItem('pv_age21','1');
+  const data={age21:authMode=='signup'};const nm=document.getElementById('aName').value.trim();if(nm)data.name=nm;if(STATES[st.state])data.state=st.state;
+  const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:authMode=='signup',data:authMode=='signup'?data:undefined}});
+  go.disabled=false;
+  if(error){err.innerHTML=/signups? not allowed|not found/i.test(error.message)?'No account with that email yet. <button type="button" class="chg" data-auth="signup">Create one</button>':esc(error.message);return}
+  sentView(true,em);return}
+ if(authMode=='signup'){acct={email:em,name:document.getElementById('aName').value.trim(),via:'email',created:new Date().toISOString()}}
+ else{let prev=null;try{prev=JSON.parse(localStorage.getItem('oddswise_known')||'null')}catch(e){}
+  if(!prev||prev.email.toLowerCase()!=em.toLowerCase()){err.innerHTML='No account with that email on this device yet. <button type="button" class="chg" data-auth="signup">Create one</button>';return}
+  acct=prev}
+ try{localStorage.setItem('oddswise_known',JSON.stringify(acct))}catch(e){}
+ saveAcct();afterSignIn()});
+document.getElementById('gBtn').onclick=async()=>{const err=document.getElementById('aErr');
+ if(!sb){document.getElementById('gInfo').hidden=false;return}
+ if(authMode=='signup'){if(!document.getElementById('aAge').checked){err.textContent='Tick the 21+ box first, then continue with Google.';return}localStorage.setItem('pv_age21','1')}
+ const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)err.textContent=error.message};
+document.getElementById('aClose').onclick=closeAuth;
+document.getElementById('amodal').addEventListener('click',e=>{if(e.target.id=='amodal')closeAuth()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-auth]');if(a){e.preventDefault();const m=a.dataset.auth;if(m=='open'){location.hash='prices';afterSignIn()}else openAuth(m)}
+ const s=e.target.closest('[data-scroll]');if(s){e.preventDefault();document.getElementById(s.dataset.scroll).scrollIntoView({behavior:'smooth'})}});
+// Account menu in the app's top bar
+function renderAcct(){const b=document.getElementById('av');if(!acct)return;b.textContent=(acct.name||acct.email)[0].toUpperCase();
+ document.getElementById('amWho').innerHTML=`${esc(acct.name||'Your account')}<small>${esc(acct.email)}</small>`}
+document.getElementById('av').onclick=e=>{e.stopPropagation();const m=document.getElementById('amenu');m.hidden=!m.hidden};
+document.addEventListener('click',e=>{if(!e.target.closest('.acct'))document.getElementById('amenu').hidden=true});
+document.getElementById('amHome').onclick=()=>{document.getElementById('amenu').hidden=true;location.hash='home'};
+document.getElementById('amState').onclick=()=>{document.getElementById('amenu').hidden=true;openGate()};
+document.getElementById('amOut').onclick=()=>{document.getElementById('amenu').hidden=true;signOut()};
+renderTabs();calc();renderStateSelect();
+function startApp(){if(!acct){route()}else{renderAcct();if(STATES[st.state]){render();route()}else{route();openGate()}}}
+if(sb){acct=null;route();
+ sb.auth.getSession().then(({data})=>{const u=data&&data.session&&data.session.user;if(u&&useUser(u))afterSignIn();else route()});
+ sb.auth.onAuthStateChange((ev,session)=>{if(ev=='SIGNED_IN'&&session&&!acct){if(useUser(session.user))afterSignIn()}if(ev=='SIGNED_OUT'&&acct){acct=null;showLanding(true)}});
+}else startApp();
+const getJ=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([getJ('predictions.json'),getJ('live.json')]).then(([pm,d])=>{if(pm)useModel(pm);if(!d)return;const sp=d.sports||(d.games?{NFL:d}:{});for(const k in sp)if(SP[k])useLive(k,sp[k]);render();if(!document.getElementById('landing').hidden)renderLandingStats()});
+}
+</script>
+</body>
+</html>

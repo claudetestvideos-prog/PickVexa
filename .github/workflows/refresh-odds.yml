@@ -1,0 +1,41 @@
+# Pulls fresh odds and model picks, rebuilds site/live.json and site/predictions.json,
+# and commits them. Cloudflare Pages then republishes the site automatically.
+# Needs one repository secret: ODDS_API_KEY (Settings > Secrets and variables > Actions).
+# Cost: about 60 Odds API credits per run (9 per in-season sport). 7 runs a day is about 13k credits a month.
+name: Refresh odds
+on:
+  schedule:
+    - cron: "0 12 * * *"            # morning pull, 7 AM Eastern (8 AM during daylight time)
+    - cron: "0 16,18,20,22,0,2 * * *"  # watch for moves through the afternoon and evening games
+  workflow_dispatch: {}              # "Run workflow" button for a manual refresh
+permissions:
+  contents: write
+concurrency:
+  group: refresh-odds
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Model predictions (morning run only)
+        if: github.event.schedule == '0 12 * * *' || github.event_name == 'workflow_dispatch'
+        run: |
+          pip install --quiet numpy pandas
+          python scripts/predict.py || echo "Model run failed; keeping yesterday's predictions"
+      - name: Odds from The Odds API
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          if [ -z "$ODDS_API_KEY" ]; then echo "::error::Add the ODDS_API_KEY repository secret"; exit 1; fi
+          python scripts/odds_compare.py --exclude offshore,sweeps
+          python scripts/build_live.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "pickvexa-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/live.json site/predictions.json
+          git diff --cached --quiet && echo "No changes" || (git commit -m "Refresh odds $(date -u +%Y-%m-%dT%H:%MZ)" && git push)

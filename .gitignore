@@ -1,0 +1,4 @@
+__pycache__/
+scripts/best_odds.json
+scripts/best_odds.html
+.env

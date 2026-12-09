@@ -1,0 +1,932 @@
+[
+ {
+  "id": "sample0",
+  "sport_key": "americanfootball_nfl",
+  "sport_title": "NFL",
+  "commence_time": "2026-12-06T18:00:00Z",
+  "home_team": "Kansas City Chiefs",
+  "away_team": "Denver Broncos",
+  "bookmakers": [
+   {
+    "key": "draftkings",
+    "title": "DraftKings",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "Kansas City Chiefs",
+        "price": 1.36
+       },
+       {
+        "name": "Denver Broncos",
+        "price": 3.09
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Kansas City Chiefs",
+        "price": 1.93,
+        "point": -6.5
+       },
+       {
+        "name": "Denver Broncos",
+        "price": 1.87,
+        "point": 6.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.91,
+        "point": 44.5
+       },
+       {
+        "name": "Under",
+        "price": 1.9,
+        "point": 44.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "fanduel",
+    "title": "FanDuel",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "Kansas City Chiefs",
+        "price": 1.34
+       },
+       {
+        "name": "Denver Broncos",
+        "price": 3.2
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Kansas City Chiefs",
+        "price": 1.86,
+        "point": -6.5
+       },
+       {
+        "name": "Denver Broncos",
+        "price": 1.9,
+        "point": 6.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.87,
+        "point": 44.5
+       },
+       {
+        "name": "Under",
+        "price": 1.87,
+        "point": 44.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "betmgm",
+    "title": "BetMGM",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "Kansas City Chiefs",
+        "price": 1.36
+       },
+       {
+        "name": "Denver Broncos",
+        "price": 3.3
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Kansas City Chiefs",
+        "price": 1.87,
+        "point": -6.5
+       },
+       {
+        "name": "Denver Broncos",
+        "price": 1.88,
+        "point": 6.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.92,
+        "point": 44.5
+       },
+       {
+        "name": "Under",
+        "price": 1.95,
+        "point": 44.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "caesars",
+    "title": "Caesars",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "Kansas City Chiefs",
+        "price": 1.38
+       },
+       {
+        "name": "Denver Broncos",
+        "price": 3.17
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Kansas City Chiefs",
+        "price": 1.96,
+        "point": -6.5
+       },
+       {
+        "name": "Denver Broncos",
+        "price": 1.86,
+        "point": 6.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.95,
+        "point": 44.0
+       },
+       {
+        "name": "Under",
+        "price": 1.89,
+        "point": 44.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "espnbet",
+    "title": "ESPN BET",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "Kansas City Chiefs",
+        "price": 1.35
+       },
+       {
+        "name": "Denver Broncos",
+        "price": 3.08
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Kansas City Chiefs",
+        "price": 1.89,
+        "point": -6.5
+       },
+       {
+        "name": "Denver Broncos",
+        "price": 1.94,
+        "point": 6.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.88,
+        "point": 44.5
+       },
+       {
+        "name": "Under",
+        "price": 1.92,
+        "point": 44.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "fanatics",
+    "title": "Fanatics",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "Kansas City Chiefs",
+        "price": 1.38
+       },
+       {
+        "name": "Denver Broncos",
+        "price": 3.16
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Kansas City Chiefs",
+        "price": 1.91,
+        "point": -6.5
+       },
+       {
+        "name": "Denver Broncos",
+        "price": 1.87,
+        "point": 6.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.87,
+        "point": 44.5
+       },
+       {
+        "name": "Under",
+        "price": 1.88,
+        "point": 44.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sample1",
+  "sport_key": "americanfootball_nfl",
+  "sport_title": "NFL",
+  "commence_time": "2026-12-06T21:25:00Z",
+  "home_team": "Philadelphia Eagles",
+  "away_team": "Dallas Cowboys",
+  "bookmakers": [
+   {
+    "key": "draftkings",
+    "title": "DraftKings",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "Philadelphia Eagles",
+        "price": 1.63
+       },
+       {
+        "name": "Dallas Cowboys",
+        "price": 2.38
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Philadelphia Eagles",
+        "price": 1.89,
+        "point": -3.0
+       },
+       {
+        "name": "Dallas Cowboys",
+        "price": 1.92,
+        "point": 3.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.91,
+        "point": 47.5
+       },
+       {
+        "name": "Under",
+        "price": 1.89,
+        "point": 47.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "fanduel",
+    "title": "FanDuel",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "Philadelphia Eagles",
+        "price": 1.64
+       },
+       {
+        "name": "Dallas Cowboys",
+        "price": 2.45
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Philadelphia Eagles",
+        "price": 1.88,
+        "point": -3.0
+       },
+       {
+        "name": "Dallas Cowboys",
+        "price": 1.92,
+        "point": 3.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.91,
+        "point": 47.5
+       },
+       {
+        "name": "Under",
+        "price": 1.95,
+        "point": 47.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "betmgm",
+    "title": "BetMGM",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "Philadelphia Eagles",
+        "price": 1.64
+       },
+       {
+        "name": "Dallas Cowboys",
+        "price": 2.35
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Philadelphia Eagles",
+        "price": 1.96,
+        "point": -2.5
+       },
+       {
+        "name": "Dallas Cowboys",
+        "price": 1.87,
+        "point": 2.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.9,
+        "point": 47.5
+       },
+       {
+        "name": "Under",
+        "price": 1.94,
+        "point": 47.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "caesars",
+    "title": "Caesars",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "Philadelphia Eagles",
+        "price": 1.59
+       },
+       {
+        "name": "Dallas Cowboys",
+        "price": 2.4
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Philadelphia Eagles",
+        "price": 1.86,
+        "point": -3.0
+       },
+       {
+        "name": "Dallas Cowboys",
+        "price": 1.93,
+        "point": 3.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.94,
+        "point": 47.5
+       },
+       {
+        "name": "Under",
+        "price": 1.92,
+        "point": 47.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "espnbet",
+    "title": "ESPN BET",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "Philadelphia Eagles",
+        "price": 1.65
+       },
+       {
+        "name": "Dallas Cowboys",
+        "price": 2.36
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Philadelphia Eagles",
+        "price": 1.93,
+        "point": -3.0
+       },
+       {
+        "name": "Dallas Cowboys",
+        "price": 1.92,
+        "point": 3.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.92,
+        "point": 47.5
+       },
+       {
+        "name": "Under",
+        "price": 1.91,
+        "point": 47.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "fanatics",
+    "title": "Fanatics",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "Philadelphia Eagles",
+        "price": 1.65
+       },
+       {
+        "name": "Dallas Cowboys",
+        "price": 2.51
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Philadelphia Eagles",
+        "price": 1.91,
+        "point": -3.0
+       },
+       {
+        "name": "Dallas Cowboys",
+        "price": 1.93,
+        "point": 3.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.87,
+        "point": 47.5
+       },
+       {
+        "name": "Under",
+        "price": 1.93,
+        "point": 47.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sample2",
+  "sport_key": "americanfootball_nfl",
+  "sport_title": "NFL",
+  "commence_time": "2026-12-07T01:20:00Z",
+  "home_team": "San Francisco 49ers",
+  "away_team": "Seattle Seahawks",
+  "bookmakers": [
+   {
+    "key": "draftkings",
+    "title": "DraftKings",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "San Francisco 49ers",
+        "price": 1.84
+       },
+       {
+        "name": "Seattle Seahawks",
+        "price": 2.12
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "San Francisco 49ers",
+        "price": 1.94,
+        "point": -1.5
+       },
+       {
+        "name": "Seattle Seahawks",
+        "price": 1.89,
+        "point": 1.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.9,
+        "point": 41.0
+       },
+       {
+        "name": "Under",
+        "price": 1.93,
+        "point": 41.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "fanduel",
+    "title": "FanDuel",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "San Francisco 49ers",
+        "price": 1.79
+       },
+       {
+        "name": "Seattle Seahawks",
+        "price": 2.01
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "San Francisco 49ers",
+        "price": 1.88,
+        "point": -1.5
+       },
+       {
+        "name": "Seattle Seahawks",
+        "price": 1.87,
+        "point": 1.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.87,
+        "point": 41.0
+       },
+       {
+        "name": "Under",
+        "price": 1.94,
+        "point": 41.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "betmgm",
+    "title": "BetMGM",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "San Francisco 49ers",
+        "price": 1.8
+       },
+       {
+        "name": "Seattle Seahawks",
+        "price": 1.97
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "San Francisco 49ers",
+        "price": 1.9,
+        "point": -1.5
+       },
+       {
+        "name": "Seattle Seahawks",
+        "price": 1.95,
+        "point": 1.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.87,
+        "point": 41.0
+       },
+       {
+        "name": "Under",
+        "price": 1.9,
+        "point": 41.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "caesars",
+    "title": "Caesars",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "San Francisco 49ers",
+        "price": 1.83
+       },
+       {
+        "name": "Seattle Seahawks",
+        "price": 2.1
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "San Francisco 49ers",
+        "price": 1.94,
+        "point": -1.5
+       },
+       {
+        "name": "Seattle Seahawks",
+        "price": 1.95,
+        "point": 1.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.89,
+        "point": 41.0
+       },
+       {
+        "name": "Under",
+        "price": 1.9,
+        "point": 41.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "espnbet",
+    "title": "ESPN BET",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "San Francisco 49ers",
+        "price": 1.82
+       },
+       {
+        "name": "Seattle Seahawks",
+        "price": 2.1
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "San Francisco 49ers",
+        "price": 1.96,
+        "point": -1.5
+       },
+       {
+        "name": "Seattle Seahawks",
+        "price": 1.88,
+        "point": 1.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.88,
+        "point": 41.0
+       },
+       {
+        "name": "Under",
+        "price": 1.88,
+        "point": 41.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "fanatics",
+    "title": "Fanatics",
+    "last_update": "2026-12-04T14:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "outcomes": [
+       {
+        "name": "San Francisco 49ers",
+        "price": 1.81
+       },
+       {
+        "name": "Seattle Seahawks",
+        "price": 2.02
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "San Francisco 49ers",
+        "price": 1.92,
+        "point": -1.5
+       },
+       {
+        "name": "Seattle Seahawks",
+        "price": 1.89,
+        "point": 1.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.86,
+        "point": 41.0
+       },
+       {
+        "name": "Under",
+        "price": 1.9,
+        "point": 41.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

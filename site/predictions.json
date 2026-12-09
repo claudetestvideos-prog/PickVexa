@@ -1,0 +1,8376 @@
+{
+ "generated": "2026-12-04T19:29+00:00",
+ "settings": {
+  "NFL": {
+   "name": "NFL",
+   "half_life_days": 120,
+   "last_season_weight": 0.5,
+   "ridge": 4.0,
+   "sigma": 13.0,
+   "dist": "normal",
+   "step": "label",
+   "days_ahead": 10
+  },
+  "NBA": {
+   "name": "NBA",
+   "half_life_days": 60,
+   "last_season_weight": 0.4,
+   "ridge": 2.0,
+   "sigma": 14.0,
+   "dist": "normal",
+   "step": "date",
+   "days_ahead": 4
+  },
+  "NHL": {
+   "name": "NHL",
+   "half_life_days": 180,
+   "last_season_weight": 0.5,
+   "ridge": 8.0,
+   "dist": "poisson_ot",
+   "step": "date",
+   "days_ahead": 3
+  },
+  "CFB": {
+   "name": "College football",
+   "half_life_days": 180,
+   "last_season_weight": 0.5,
+   "ridge": 1.0,
+   "sigma": 16.0,
+   "dist": "normal",
+   "step": "label",
+   "days_ahead": 10
+  },
+  "CBB": {
+   "name": "College basketball",
+   "half_life_days": 180,
+   "last_season_weight": 0.5,
+   "ridge": 1.0,
+   "sigma": 12.0,
+   "dist": "normal",
+   "step": "date",
+   "days_ahead": 2
+  },
+  "EPL": {
+   "name": "Premier League",
+   "half_life_days": 150,
+   "last_season_weight": 0.5,
+   "ridge": 3.0,
+   "xg_weight": 0.5,
+   "dist": "poisson_3way",
+   "step": "label",
+   "days_ahead": 10
+  }
+ },
+ "leagues": {
+  "NFL": {
+   "name": "NFL",
+   "season": 2026,
+   "dist": "normal",
+   "data_through": "2026-12-03",
+   "backtest": {
+    "games": 148,
+    "winner_pct": 0.655,
+    "brier": 0.2152,
+    "spread_mae": 9.08,
+    "total_mae": 11.18,
+    "margin_sd": 11.96,
+    "market_games": 148,
+    "market_spread_mae": 8.82,
+    "market_total_mae": 10.34,
+    "edge_bets": 85,
+    "edge_bet_win_pct": 0.471
+   },
+   "games": [
+    {
+     "when": "Sun Dec 6 13:00 ET",
+     "label": "Week 13",
+     "home": "ATL",
+     "away": "DET",
+     "neutral": false,
+     "home_pts": 21.9,
+     "away_pts": 29.1,
+     "spread": -7.2,
+     "total": 51.0,
+     "home_win": 0.289,
+     "away_win": 0.711,
+     "market_spread": -6.5,
+     "market_total": 53.5,
+     "home_qb": "Michael Penix Jr.",
+     "away_qb": "Jared Goff"
+    },
+    {
+     "when": "Sun Dec 6 13:00 ET",
+     "label": "Week 13",
+     "home": "CHI",
+     "away": "JAX",
+     "neutral": false,
+     "home_pts": 23.1,
+     "away_pts": 26.1,
+     "spread": -3.0,
+     "total": 49.3,
+     "home_win": 0.409,
+     "away_win": 0.591,
+     "market_spread": 3.0,
+     "market_total": 44.5,
+     "home_qb": "Caleb Williams",
+     "away_qb": "Trevor Lawrence"
+    },
+    {
+     "when": "Sun Dec 6 13:00 ET",
+     "label": "Week 13",
+     "home": "CLE",
+     "away": "CIN",
+     "neutral": false,
+     "home_pts": 18.5,
+     "away_pts": 25.6,
+     "spread": -7.1,
+     "total": 44.1,
+     "home_win": 0.294,
+     "away_win": 0.706,
+     "market_spread": -7.0,
+     "market_total": 41.5,
+     "home_qb": "Shedeur Sanders",
+     "away_qb": "Joe Burrow"
+    },
+    {
+     "when": "Sun Dec 6 13:00 ET",
+     "label": "Week 13",
+     "home": "NO",
+     "away": "GB",
+     "neutral": false,
+     "home_pts": 19.8,
+     "away_pts": 22.8,
+     "spread": -3.1,
+     "total": 42.6,
+     "home_win": 0.407,
+     "away_win": 0.593,
+     "market_spread": -5.5,
+     "market_total": 43.5,
+     "home_qb": "Spencer Rattler",
+     "away_qb": "Jordan Love"
+    },
+    {
+     "when": "Sun Dec 6 13:00 ET",
+     "label": "Week 13",
+     "home": "NYG",
+     "away": "SF",
+     "neutral": false,
+     "home_pts": 22.2,
+     "away_pts": 27.7,
+     "spread": -5.5,
+     "total": 49.9,
+     "home_win": 0.335,
+     "away_win": 0.665,
+     "market_spread": -7.0,
+     "market_total": 46.5,
+     "home_qb": "J.J. McCarthy",
+     "away_qb": "Brock Purdy"
+    },
+    {
+     "when": "Sun Dec 6 13:00 ET",
+     "label": "Week 13",
+     "home": "TB",
+     "away": "LAC",
+     "neutral": false,
+     "home_pts": 25.0,
+     "away_pts": 17.8,
+     "spread": 7.2,
+     "total": 42.8,
+     "home_win": 0.709,
+     "away_win": 0.291,
+     "market_spread": 6.0,
+     "market_total": 41.5,
+     "home_qb": "Baker Mayfield",
+     "away_qb": "DJ Uiagalelei"
+    },
+    {
+     "when": "Sun Dec 6 13:00 ET",
+     "label": "Week 13",
+     "home": "TEN",
+     "away": "WAS",
+     "neutral": false,
+     "home_pts": 21.2,
+     "away_pts": 26.9,
+     "spread": -5.7,
+     "total": 48.0,
+     "home_win": 0.331,
+     "away_win": 0.669,
+     "market_spread": -3.5,
+     "market_total": 43.5,
+     "home_qb": "Cam Ward",
+     "away_qb": "Jayden Daniels"
+    },
+    {
+     "when": "Sun Dec 6 16:05 ET",
+     "label": "Week 13",
+     "home": "ARI",
+     "away": "PHI",
+     "neutral": false,
+     "home_pts": 19.8,
+     "away_pts": 23.4,
+     "spread": -3.6,
+     "total": 43.3,
+     "home_win": 0.39,
+     "away_win": 0.61,
+     "market_spread": -4.5,
+     "market_total": 37.5,
+     "home_qb": "Kedon Slovis",
+     "away_qb": "Joe Milton III"
+    },
+    {
+     "when": "Sun Dec 6 16:05 ET",
+     "label": "Week 13",
+     "home": "DEN",
+     "away": "MIA",
+     "neutral": false,
+     "home_pts": 23.7,
+     "away_pts": 16.4,
+     "spread": 7.3,
+     "total": 40.1,
+     "home_win": 0.712,
+     "away_win": 0.288,
+     "market_spread": 16.5,
+     "market_total": 36.5,
+     "home_qb": "Bo Nix",
+     "away_qb": "Kyle McCord"
+    },
+    {
+     "when": "Sun Dec 6 16:25 ET",
+     "label": "Week 13",
+     "home": "MIN",
+     "away": "CAR",
+     "neutral": false,
+     "home_pts": 22.9,
+     "away_pts": 20.0,
+     "spread": 3.0,
+     "total": 42.9,
+     "home_win": 0.591,
+     "away_win": 0.409,
+     "market_spread": 7.0,
+     "market_total": 44.5,
+     "home_qb": "Kirk Cousins",
+     "away_qb": "Bryce Young"
+    },
+    {
+     "when": "Sun Dec 6 16:25 ET",
+     "label": "Week 13",
+     "home": "NE",
+     "away": "BUF",
+     "neutral": false,
+     "home_pts": 21.8,
+     "away_pts": 26.9,
+     "spread": -5.1,
+     "total": 48.6,
+     "home_win": 0.348,
+     "away_win": 0.652,
+     "market_spread": -8.5,
+     "market_total": 44.5,
+     "home_qb": "Tommy DeVito",
+     "away_qb": "Josh Allen"
+    },
+    {
+     "when": "Sun Dec 6 20:20 ET",
+     "label": "Week 13",
+     "home": "PIT",
+     "away": "HOU",
+     "neutral": false,
+     "home_pts": 21.5,
+     "away_pts": 21.8,
+     "spread": -0.3,
+     "total": 43.3,
+     "home_win": 0.489,
+     "away_win": 0.511,
+     "market_spread": -2.5,
+     "market_total": 37.5,
+     "home_qb": "Mason Rudolph",
+     "away_qb": "C.J. Stroud"
+    },
+    {
+     "when": "Mon Dec 7 20:15 ET",
+     "label": "Week 13",
+     "home": "SEA",
+     "away": "DAL",
+     "neutral": false,
+     "home_pts": 28.0,
+     "away_pts": 24.1,
+     "spread": 3.9,
+     "total": 52.2,
+     "home_win": 0.618,
+     "away_win": 0.382,
+     "market_spread": 6.5,
+     "market_total": 51.5,
+     "home_qb": "Sam Darnold",
+     "away_qb": "Dak Prescott"
+    },
+    {
+     "when": "Thu Dec 10 20:15 ET",
+     "label": "Week 14",
+     "home": "NE",
+     "away": "MIN",
+     "neutral": false,
+     "home_pts": 19.1,
+     "away_pts": 19.8,
+     "spread": -0.7,
+     "total": 39.0,
+     "home_win": 0.479,
+     "away_win": 0.521,
+     "market_spread": -6.0,
+     "market_total": 39.5,
+     "home_qb": "Tommy DeVito",
+     "away_qb": "Kirk Cousins"
+    },
+    {
+     "when": "Sun Dec 13 13:00 ET",
+     "label": "Week 14",
+     "home": "BAL",
+     "away": "TB",
+     "neutral": false,
+     "home_pts": 21.1,
+     "away_pts": 24.2,
+     "spread": -3.1,
+     "total": 45.3,
+     "home_win": 0.407,
+     "away_win": 0.593,
+     "market_spread": 1.5,
+     "market_total": 43.5,
+     "home_qb": "Jacoby Brissett",
+     "away_qb": "Baker Mayfield"
+    },
+    {
+     "when": "Sun Dec 13 13:00 ET",
+     "label": "Week 14",
+     "home": "CAR",
+     "away": "NO",
+     "neutral": false,
+     "home_pts": 25.8,
+     "away_pts": 22.7,
+     "spread": 3.1,
+     "total": 48.5,
+     "home_win": 0.595,
+     "away_win": 0.405,
+     "market_spread": 6.5,
+     "market_total": 44.5,
+     "home_qb": "Bryce Young",
+     "away_qb": "Spencer Rattler"
+    },
+    {
+     "when": "Sun Dec 13 13:00 ET",
+     "label": "Week 14",
+     "home": "CIN",
+     "away": "KC",
+     "neutral": false,
+     "home_pts": 22.1,
+     "away_pts": 22.5,
+     "spread": -0.4,
+     "total": 44.6,
+     "home_win": 0.488,
+     "away_win": 0.512,
+     "market_spread": -1.5,
+     "market_total": 48.5,
+     "home_qb": "Joe Burrow",
+     "away_qb": "Patrick Mahomes"
+    },
+    {
+     "when": "Sun Dec 13 13:00 ET",
+     "label": "Week 14",
+     "home": "CLE",
+     "away": "ATL",
+     "neutral": false,
+     "home_pts": 21.1,
+     "away_pts": 19.9,
+     "spread": 1.2,
+     "total": 41.1,
+     "home_win": 0.537,
+     "away_win": 0.463,
+     "market_spread": 1.5,
+     "market_total": 40.5,
+     "home_qb": "Shedeur Sanders",
+     "away_qb": "Michael Penix Jr."
+    },
+    {
+     "when": "Sun Dec 13 13:00 ET",
+     "label": "Week 14",
+     "home": "DET",
+     "away": "TEN",
+     "neutral": false,
+     "home_pts": 32.5,
+     "away_pts": 21.2,
+     "spread": 11.2,
+     "total": 53.7,
+     "home_win": 0.806,
+     "away_win": 0.194,
+     "market_spread": 12.5,
+     "market_total": 55.5,
+     "home_qb": "Jared Goff",
+     "away_qb": "Cam Ward"
+    },
+    {
+     "when": "Sun Dec 13 13:00 ET",
+     "label": "Week 14",
+     "home": "MIA",
+     "away": "CHI",
+     "neutral": false,
+     "home_pts": 17.6,
+     "away_pts": 26.6,
+     "spread": -9.0,
+     "total": 44.2,
+     "home_win": 0.244,
+     "away_win": 0.756,
+     "market_spread": -15.5,
+     "market_total": 44.5,
+     "home_qb": "Kyle McCord",
+     "away_qb": "Caleb Williams"
+    },
+    {
+     "when": "Sun Dec 13 13:00 ET",
+     "label": "Week 14",
+     "home": "NYJ",
+     "away": "DEN",
+     "neutral": false,
+     "home_pts": 19.6,
+     "away_pts": 24.6,
+     "spread": -5.0,
+     "total": 44.1,
+     "home_win": 0.35,
+     "away_win": 0.65,
+     "market_spread": -3.5,
+     "market_total": 42.5,
+     "home_qb": "Geno Smith",
+     "away_qb": "Bo Nix"
+    },
+    {
+     "when": "Sun Dec 13 13:00 ET",
+     "label": "Week 14",
+     "home": "PHI",
+     "away": "IND",
+     "neutral": false,
+     "home_pts": 23.1,
+     "away_pts": 21.1,
+     "spread": 2.0,
+     "total": 44.3,
+     "home_win": 0.56,
+     "away_win": 0.44,
+     "market_spread": 3.5,
+     "market_total": 42.5,
+     "home_qb": "Joe Milton III",
+     "away_qb": "Anthony Richardson"
+    },
+    {
+     "when": "Sun Dec 13 13:00 ET",
+     "label": "Week 14",
+     "home": "WAS",
+     "away": "HOU",
+     "neutral": false,
+     "home_pts": 21.4,
+     "away_pts": 24.1,
+     "spread": -2.8,
+     "total": 45.5,
+     "home_win": 0.415,
+     "away_win": 0.585,
+     "market_spread": -2.5,
+     "market_total": 46.5,
+     "home_qb": "Jayden Daniels",
+     "away_qb": "C.J. Stroud"
+    },
+    {
+     "when": "Sun Dec 13 16:05 ET",
+     "label": "Week 14",
+     "home": "LV",
+     "away": "LAC",
+     "neutral": false,
+     "home_pts": 26.6,
+     "away_pts": 22.8,
+     "spread": 3.8,
+     "total": 49.4,
+     "home_win": 0.616,
+     "away_win": 0.384,
+     "market_spread": 3.0,
+     "market_total": 42.5,
+     "home_qb": "Fernando Mendoza",
+     "away_qb": "DJ Uiagalelei"
+    },
+    {
+     "when": "Sun Dec 13 16:25 ET",
+     "label": "Week 14",
+     "home": "SEA",
+     "away": "NYG",
+     "neutral": false,
+     "home_pts": 22.3,
+     "away_pts": 18.7,
+     "spread": 3.7,
+     "total": 41.0,
+     "home_win": 0.612,
+     "away_win": 0.388,
+     "market_spread": 7.0,
+     "market_total": 41.5,
+     "home_qb": "Sam Darnold",
+     "away_qb": "J.J. McCarthy"
+    },
+    {
+     "when": "Sun Dec 13 16:25 ET",
+     "label": "Week 14",
+     "home": "SF",
+     "away": "LA",
+     "neutral": false,
+     "home_pts": 25.0,
+     "away_pts": 22.5,
+     "spread": 2.4,
+     "total": 47.5,
+     "home_win": 0.575,
+     "away_win": 0.425,
+     "market_spread": 3.5,
+     "market_total": 46.5,
+     "home_qb": "Brock Purdy",
+     "away_qb": "Matthew Stafford"
+    },
+    {
+     "when": "Sun Dec 13 20:20 ET",
+     "label": "Week 14",
+     "home": "GB",
+     "away": "BUF",
+     "neutral": false,
+     "home_pts": 20.4,
+     "away_pts": 26.3,
+     "spread": -5.9,
+     "total": 46.7,
+     "home_win": 0.324,
+     "away_win": 0.676,
+     "market_spread": -3.0,
+     "market_total": 46.5,
+     "home_qb": "Jordan Love",
+     "away_qb": "Josh Allen"
+    },
+    {
+     "when": "Mon Dec 14 20:15 ET",
+     "label": "Week 14",
+     "home": "JAX",
+     "away": "PIT",
+     "neutral": false,
+     "home_pts": 24.9,
+     "away_pts": 18.9,
+     "spread": 6.0,
+     "total": 43.7,
+     "home_win": 0.679,
+     "away_win": 0.321,
+     "market_spread": 7.0,
+     "market_total": 42.5,
+     "home_qb": "Trevor Lawrence",
+     "away_qb": "Mason Rudolph"
+    }
+   ],
+   "ratings": [
+    {
+     "team": "JAX",
+     "off": 4.0,
+     "def": 3.3,
+     "net": 7.3
+    },
+    {
+     "team": "BUF",
+     "off": 4.4,
+     "def": 2.3,
+     "net": 6.7
+    },
+    {
+     "team": "SF",
+     "off": 5.1,
+     "def": 1.1,
+     "net": 6.2
+    },
+    {
+     "team": "KC",
+     "off": 0.5,
+     "def": 4.9,
+     "net": 5.4
+    },
+    {
+     "team": "CIN",
+     "off": 3.8,
+     "def": 0.8,
+     "net": 4.6
+    },
+    {
+     "team": "LA",
+     "off": 0.8,
+     "def": 3.3,
+     "net": 4.1
+    },
+    {
+     "team": "CHI",
+     "off": 3.3,
+     "def": 0.7,
+     "net": 4.0
+    },
+    {
+     "team": "DET",
+     "off": 4.5,
+     "def": -0.5,
+     "net": 4.0
+    },
+    {
+     "team": "SEA",
+     "off": -0.7,
+     "def": 4.2,
+     "net": 3.6
+    },
+    {
+     "team": "HOU",
+     "off": 1.3,
+     "def": 1.1,
+     "net": 2.4
+    },
+    {
+     "team": "MIN",
+     "off": -2.6,
+     "def": 4.9,
+     "net": 2.3
+    },
+    {
+     "team": "PIT",
+     "off": -0.6,
+     "def": 2.3,
+     "net": 1.7
+    },
+    {
+     "team": "DEN",
+     "off": -0.0,
+     "def": 1.5,
+     "net": 1.4
+    },
+    {
+     "team": "NE",
+     "off": 0.9,
+     "def": 0.4,
+     "net": 1.2
+    },
+    {
+     "team": "GB",
+     "off": -0.5,
+     "def": 0.9,
+     "net": 0.4
+    },
+    {
+     "team": "NYG",
+     "off": 0.1,
+     "def": 0.2,
+     "net": 0.3
+    },
+    {
+     "team": "DAL",
+     "off": 5.5,
+     "def": -5.5,
+     "net": 0.0
+    },
+    {
+     "team": "TB",
+     "off": -0.9,
+     "def": 0.8,
+     "net": -0.0
+    },
+    {
+     "team": "CAR",
+     "off": 2.0,
+     "def": -2.4,
+     "net": -0.3
+    },
+    {
+     "team": "WAS",
+     "off": -0.8,
+     "def": -0.0,
+     "net": -0.8
+    },
+    {
+     "team": "CLE",
+     "off": -3.9,
+     "def": 1.1,
+     "net": -2.8
+    },
+    {
+     "team": "NO",
+     "off": -2.5,
+     "def": -0.6,
+     "net": -3.1
+    },
+    {
+     "team": "PHI",
+     "off": -3.2,
+     "def": -0.0,
+     "net": -3.2
+    },
+    {
+     "team": "LV",
+     "off": 0.7,
+     "def": -4.1,
+     "net": -3.3
+    },
+    {
+     "team": "BAL",
+     "off": -1.2,
+     "def": -2.2,
+     "net": -3.5
+    },
+    {
+     "team": "ATL",
+     "off": -1.8,
+     "def": -1.8,
+     "net": -3.6
+    },
+    {
+     "team": "NYJ",
+     "off": -2.2,
+     "def": -1.8,
+     "net": -4.0
+    },
+    {
+     "team": "IND",
+     "off": -1.7,
+     "def": -3.1,
+     "net": -4.8
+    },
+    {
+     "team": "MIA",
+     "off": -4.9,
+     "def": -0.5,
+     "net": -5.5
+    },
+    {
+     "team": "LAC",
+     "off": -4.1,
+     "def": -2.7,
+     "net": -6.8
+    },
+    {
+     "team": "TEN",
+     "off": -2.0,
+     "def": -4.8,
+     "net": -6.8
+    },
+    {
+     "team": "ARI",
+     "off": -3.4,
+     "def": -3.8,
+     "net": -7.2
+    }
+   ],
+   "league": {
+    "league_avg": 23.0,
+    "home_edge": 0.39
+   }
+  },
+  "CFB": {
+   "name": "College football",
+   "season": 2026,
+   "dist": "normal",
+   "data_through": "2026-11-28",
+   "backtest": {
+    "games": 792,
+    "winner_pct": 0.712,
+    "brier": 0.1796,
+    "spread_mae": 12.7,
+    "total_mae": 12.81,
+    "margin_sd": 16.13
+   },
+   "games": [
+    {
+     "when": "Fri Dec 4, 6:00 PM ET",
+     "label": "Week 14",
+     "home": "LIB",
+     "away": "JXST",
+     "neutral": false,
+     "home_pts": 28.7,
+     "away_pts": 17.6,
+     "spread": 11.1,
+     "total": 46.3,
+     "home_win": 0.756,
+     "away_win": 0.244,
+     "note": "Conference USA Championship",
+     "home_name": "Liberty Flames",
+     "away_name": "Jacksonville State Gamecocks"
+    },
+    {
+     "when": "Fri Dec 4, 7:00 PM ET",
+     "label": "Week 14",
+     "home": "GASO",
+     "away": "LT",
+     "neutral": false,
+     "home_pts": 28.7,
+     "away_pts": 24.1,
+     "spread": 4.6,
+     "total": 52.8,
+     "home_win": 0.613,
+     "away_win": 0.387,
+     "note": "Sun Belt Championship",
+     "home_name": "Georgia Southern Eagles",
+     "away_name": "Louisiana Tech Bulldogs"
+    },
+    {
+     "when": "Fri Dec 4, 8:00 PM ET",
+     "label": "Week 14",
+     "home": "UTAH",
+     "away": "TTU",
+     "neutral": true,
+     "home_pts": 33.5,
+     "away_pts": 29.9,
+     "spread": 3.6,
+     "total": 63.4,
+     "home_win": 0.59,
+     "away_win": 0.41,
+     "note": "Edward Jones Big 12 Championship",
+     "home_name": "Utah Utes",
+     "away_name": "Texas Tech Red Raiders"
+    },
+    {
+     "when": "Fri Dec 4, 8:00 PM ET",
+     "label": "Week 14",
+     "home": "BOIS",
+     "away": "SDSU",
+     "neutral": false,
+     "home_pts": 36.4,
+     "away_pts": 21.5,
+     "spread": 14.9,
+     "total": 57.9,
+     "home_win": 0.825,
+     "away_win": 0.175,
+     "note": "Pac-12 Championship",
+     "home_name": "Boise State Broncos",
+     "away_name": "San Diego State Aztecs"
+    },
+    {
+     "when": "Fri Dec 4, 9:00 PM ET",
+     "label": "Week 14",
+     "home": "UNM",
+     "away": "NDSU",
+     "neutral": false,
+     "home_pts": 27.2,
+     "away_pts": 17.3,
+     "spread": 9.9,
+     "total": 44.6,
+     "home_win": 0.732,
+     "away_win": 0.268,
+     "note": "Mountain West Championship",
+     "home_name": "New Mexico Lobos",
+     "away_name": "North Dakota State Bison"
+    },
+    {
+     "when": "Sat Dec 5, 12:00 PM ET",
+     "label": "Week 14",
+     "home": "MIA",
+     "away": "WAKE",
+     "neutral": true,
+     "home_pts": 30.7,
+     "away_pts": 32.2,
+     "spread": -1.6,
+     "total": 62.9,
+     "home_win": 0.461,
+     "away_win": 0.539,
+     "note": "ACC Championship",
+     "home_name": "Miami Hurricanes",
+     "away_name": "Wake Forest Demon Deacons"
+    },
+    {
+     "when": "Sat Dec 5, 12:00 PM ET",
+     "label": "Week 14",
+     "home": "BUFF",
+     "away": "TOL",
+     "neutral": true,
+     "home_pts": 20.9,
+     "away_pts": 29.5,
+     "spread": -8.7,
+     "total": 50.4,
+     "home_win": 0.294,
+     "away_win": 0.706,
+     "note": "MAC Championship",
+     "home_name": "Buffalo Bulls",
+     "away_name": "Toledo Rockets"
+    },
+    {
+     "when": "Sat Dec 5, 4:00 PM ET",
+     "label": "Week 14",
+     "home": "UGA",
+     "away": "TEX",
+     "neutral": true,
+     "home_pts": 28.1,
+     "away_pts": 20.0,
+     "spread": 8.2,
+     "total": 48.1,
+     "home_win": 0.695,
+     "away_win": 0.305,
+     "note": "SEC Championship",
+     "home_name": "Georgia Bulldogs",
+     "away_name": "Texas Longhorns"
+    },
+    {
+     "when": "Sat Dec 5, 8:00 PM ET",
+     "label": "Week 14",
+     "home": "UCLA",
+     "away": "IU",
+     "neutral": true,
+     "home_pts": 16.5,
+     "away_pts": 26.0,
+     "spread": -9.5,
+     "total": 42.5,
+     "home_win": 0.277,
+     "away_win": 0.723,
+     "note": "Big Ten Championship",
+     "home_name": "UCLA Bruins",
+     "away_name": "Indiana Hoosiers"
+    },
+    {
+     "when": "Sat Dec 5, 8:00 PM ET",
+     "label": "Week 14",
+     "home": "UTSA",
+     "away": "UNT",
+     "neutral": false,
+     "home_pts": 33.6,
+     "away_pts": 34.2,
+     "spread": -0.6,
+     "total": 67.8,
+     "home_win": 0.486,
+     "away_win": 0.514,
+     "note": "American Championship",
+     "home_name": "UTSA Roadrunners",
+     "away_name": "North Texas Mean Green"
+    },
+    {
+     "when": "Sat Dec 12, 12:00 PM ET",
+     "label": "Bowls & playoff",
+     "home": "TBD",
+     "away": "TBD",
+     "neutral": true,
+     "home_pts": 26.0,
+     "away_pts": 26.0,
+     "spread": 0.0,
+     "total": 52.1,
+     "home_win": 0.5,
+     "away_win": 0.5,
+     "note": "Cricket Celebration Bowl",
+     "home_name": "TBD",
+     "away_name": "TBD"
+    },
+    {
+     "when": "Sat Dec 12, 3:00 PM ET",
+     "label": "Week 15",
+     "home": "ARMY",
+     "away": "NAVY",
+     "neutral": true,
+     "home_pts": 28.3,
+     "away_pts": 25.5,
+     "spread": 2.7,
+     "total": 53.8,
+     "home_win": 0.568,
+     "away_win": 0.432,
+     "home_name": "Army Black Knights",
+     "away_name": "Navy Midshipmen"
+    }
+   ],
+   "ratings": [
+    {
+     "team": "UGA",
+     "off": 14.4,
+     "def": 13.4,
+     "net": 27.8
+    },
+    {
+     "team": "ND",
+     "off": 12.7,
+     "def": 12.3,
+     "net": 25.0
+    },
+    {
+     "team": "WAKE",
+     "off": 12.9,
+     "def": 9.7,
+     "net": 22.6
+    },
+    {
+     "team": "MIA",
+     "off": 14.3,
+     "def": 6.7,
+     "net": 21.1
+    },
+    {
+     "team": "OSU",
+     "off": 11.5,
+     "def": 9.4,
+     "net": 20.9
+    },
+    {
+     "team": "TEX",
+     "off": 7.3,
+     "def": 12.3,
+     "net": 19.6
+    },
+    {
+     "team": "UTAH",
+     "off": 12.6,
+     "def": 6.7,
+     "net": 19.2
+    },
+    {
+     "team": "IU",
+     "off": 6.5,
+     "def": 12.4,
+     "net": 18.9
+    },
+    {
+     "team": "ALA",
+     "off": 9.7,
+     "def": 8.3,
+     "net": 18.0
+    },
+    {
+     "team": "ORE",
+     "off": 9.7,
+     "def": 7.6,
+     "net": 17.3
+    },
+    {
+     "team": "TENN",
+     "off": 6.2,
+     "def": 10.5,
+     "net": 16.7
+    },
+    {
+     "team": "IOWA",
+     "off": 3.6,
+     "def": 12.4,
+     "net": 16.0
+    },
+    {
+     "team": "TTU",
+     "off": 10.5,
+     "def": 5.1,
+     "net": 15.6
+    },
+    {
+     "team": "LSU",
+     "off": 7.1,
+     "def": 8.4,
+     "net": 15.5
+    },
+    {
+     "team": "BYU",
+     "off": 4.8,
+     "def": 9.4,
+     "net": 14.2
+    },
+    {
+     "team": "MISS",
+     "off": 10.3,
+     "def": 3.9,
+     "net": 14.2
+    },
+    {
+     "team": "USC",
+     "off": 9.0,
+     "def": 5.1,
+     "net": 14.1
+    },
+    {
+     "team": "LOU",
+     "off": 8.4,
+     "def": 4.0,
+     "net": 12.5
+    },
+    {
+     "team": "ARIZ",
+     "off": 7.7,
+     "def": 4.5,
+     "net": 12.2
+    },
+    {
+     "team": "JMU",
+     "off": 10.2,
+     "def": 1.3,
+     "net": 11.6
+    },
+    {
+     "team": "OU",
+     "off": 1.8,
+     "def": 9.2,
+     "net": 11.0
+    },
+    {
+     "team": "HOU",
+     "off": 6.3,
+     "def": 4.6,
+     "net": 10.9
+    },
+    {
+     "team": "DUKE",
+     "off": 3.1,
+     "def": 7.0,
+     "net": 10.1
+    },
+    {
+     "team": "NEB",
+     "off": 2.6,
+     "def": 7.4,
+     "net": 10.0
+    },
+    {
+     "team": "FLA",
+     "off": 5.1,
+     "def": 4.5,
+     "net": 9.6
+    },
+    {
+     "team": "BAY",
+     "off": 2.7,
+     "def": 6.8,
+     "net": 9.5
+    },
+    {
+     "team": "AUB",
+     "off": 4.7,
+     "def": 4.7,
+     "net": 9.4
+    },
+    {
+     "team": "UCLA",
+     "off": 2.9,
+     "def": 6.5,
+     "net": 9.4
+    },
+    {
+     "team": "MIZ",
+     "off": 5.2,
+     "def": 4.1,
+     "net": 9.3
+    },
+    {
+     "team": "OKST",
+     "off": 11.9,
+     "def": -2.6,
+     "net": 9.2
+    },
+    {
+     "team": "WIS",
+     "off": -0.7,
+     "def": 9.9,
+     "net": 9.2
+    },
+    {
+     "team": "NU",
+     "off": 3.0,
+     "def": 5.8,
+     "net": 8.8
+    },
+    {
+     "team": "UNM",
+     "off": 2.9,
+     "def": 5.6,
+     "net": 8.5
+    },
+    {
+     "team": "PSU",
+     "off": 3.7,
+     "def": 4.7,
+     "net": 8.3
+    },
+    {
+     "team": "WASH",
+     "off": 3.6,
+     "def": 4.6,
+     "net": 8.2
+    },
+    {
+     "team": "UVA",
+     "off": 1.3,
+     "def": 5.6,
+     "net": 6.9
+    },
+    {
+     "team": "KU",
+     "off": 4.5,
+     "def": 2.0,
+     "net": 6.6
+    },
+    {
+     "team": "LIB",
+     "off": 2.4,
+     "def": 4.1,
+     "net": 6.5
+    },
+    {
+     "team": "BOIS",
+     "off": 6.6,
+     "def": -0.3,
+     "net": 6.3
+    },
+    {
+     "team": "GASO",
+     "off": 1.9,
+     "def": 4.4,
+     "net": 6.3
+    },
+    {
+     "team": "TA&M",
+     "off": -1.5,
+     "def": 7.7,
+     "net": 6.2
+    },
+    {
+     "team": "UNC",
+     "off": 1.6,
+     "def": 4.6,
+     "net": 6.2
+    },
+    {
+     "team": "TCU",
+     "off": -1.4,
+     "def": 7.1,
+     "net": 5.6
+    },
+    {
+     "team": "LT",
+     "off": 4.3,
+     "def": 1.0,
+     "net": 5.3
+    },
+    {
+     "team": "SC",
+     "off": 3.7,
+     "def": 1.5,
+     "net": 5.2
+    },
+    {
+     "team": "SMU",
+     "off": 3.9,
+     "def": 1.2,
+     "net": 5.2
+    },
+    {
+     "team": "UK",
+     "off": 2.1,
+     "def": 3.1,
+     "net": 5.2
+    },
+    {
+     "team": "UNT",
+     "off": 8.9,
+     "def": -4.0,
+     "net": 4.9
+    },
+    {
+     "team": "ILL",
+     "off": 1.7,
+     "def": 2.7,
+     "net": 4.3
+    },
+    {
+     "team": "ORST",
+     "off": 6.0,
+     "def": -1.8,
+     "net": 4.2
+    },
+    {
+     "team": "TXST",
+     "off": 8.5,
+     "def": -4.6,
+     "net": 3.9
+    },
+    {
+     "team": "ISU",
+     "off": 3.5,
+     "def": 0.4,
+     "net": 3.8
+    },
+    {
+     "team": "UCF",
+     "off": 3.0,
+     "def": 0.4,
+     "net": 3.4
+    },
+    {
+     "team": "TLSA",
+     "off": 1.8,
+     "def": 1.4,
+     "net": 3.2
+    },
+    {
+     "team": "CLEM",
+     "off": -4.5,
+     "def": 7.2,
+     "net": 2.7
+    },
+    {
+     "team": "ASU",
+     "off": 1.6,
+     "def": 0.9,
+     "net": 2.6
+    },
+    {
+     "team": "MEM",
+     "off": 7.3,
+     "def": -4.8,
+     "net": 2.6
+    },
+    {
+     "team": "MICH",
+     "off": -4.4,
+     "def": 6.6,
+     "net": 2.2
+    },
+    {
+     "team": "NDSU",
+     "off": -1.3,
+     "def": 3.5,
+     "net": 2.2
+    },
+    {
+     "team": "FSU",
+     "off": 0.7,
+     "def": 0.7,
+     "net": 1.4
+    },
+    {
+     "team": "PITT",
+     "off": -1.0,
+     "def": 2.0,
+     "net": 1.1
+    },
+    {
+     "team": "CONN",
+     "off": 2.7,
+     "def": -1.9,
+     "net": 0.7
+    },
+    {
+     "team": "UTSA",
+     "off": 1.7,
+     "def": -1.0,
+     "net": 0.7
+    },
+    {
+     "team": "ARMY",
+     "off": -0.7,
+     "def": 1.3,
+     "net": 0.5
+    },
+    {
+     "team": "ARK",
+     "off": -1.6,
+     "def": 1.9,
+     "net": 0.3
+    },
+    {
+     "team": "CIN",
+     "off": 2.9,
+     "def": -2.6,
+     "net": 0.3
+    },
+    {
+     "team": "KSU",
+     "off": 1.4,
+     "def": -1.0,
+     "net": 0.3
+    },
+    {
+     "team": "AFA",
+     "off": -0.0,
+     "def": 0.3,
+     "net": 0.2
+    },
+    {
+     "team": "FAU",
+     "off": 8.2,
+     "def": -8.0,
+     "net": 0.2
+    },
+    {
+     "team": "NCSU",
+     "off": 0.6,
+     "def": -0.6,
+     "net": -0.0
+    },
+    {
+     "team": "WVU",
+     "off": 6.4,
+     "def": -6.4,
+     "net": -0.0
+    },
+    {
+     "team": "VAN",
+     "off": -1.0,
+     "def": 0.7,
+     "net": -0.3
+    },
+    {
+     "team": "MINN",
+     "off": -2.2,
+     "def": 1.8,
+     "net": -0.4
+    },
+    {
+     "team": "TOL",
+     "off": 0.4,
+     "def": -0.8,
+     "net": -0.5
+    },
+    {
+     "team": "FRES",
+     "off": -1.6,
+     "def": 0.6,
+     "net": -1.0
+    },
+    {
+     "team": "JXST",
+     "off": -2.5,
+     "def": 1.6,
+     "net": -1.0
+    },
+    {
+     "team": "VT",
+     "off": 1.2,
+     "def": -2.3,
+     "net": -1.1
+    },
+    {
+     "team": "COLO",
+     "off": -1.1,
+     "def": -0.1,
+     "net": -1.2
+    },
+    {
+     "team": "USF",
+     "off": -1.7,
+     "def": 0.4,
+     "net": -1.3
+    },
+    {
+     "team": "MSST",
+     "off": 0.3,
+     "def": -1.6,
+     "net": -1.4
+    },
+    {
+     "team": "MSU",
+     "off": -3.2,
+     "def": 1.8,
+     "net": -1.4
+    },
+    {
+     "team": "SYR",
+     "off": 1.2,
+     "def": -2.6,
+     "net": -1.4
+    },
+    {
+     "team": "UL",
+     "off": 0.4,
+     "def": -1.9,
+     "net": -1.6
+    },
+    {
+     "team": "MD",
+     "off": 0.8,
+     "def": -2.5,
+     "net": -1.8
+    },
+    {
+     "team": "UNLV",
+     "off": -0.7,
+     "def": -1.4,
+     "net": -2.1
+    },
+    {
+     "team": "NAVY",
+     "off": 0.7,
+     "def": -3.0,
+     "net": -2.2
+    },
+    {
+     "team": "WMU",
+     "off": -2.6,
+     "def": -0.3,
+     "net": -2.9
+    },
+    {
+     "team": "PUR",
+     "off": 1.4,
+     "def": -4.8,
+     "net": -3.3
+    },
+    {
+     "team": "WSU",
+     "off": -5.2,
+     "def": 1.8,
+     "net": -3.4
+    },
+    {
+     "team": "SDSU",
+     "off": -3.0,
+     "def": -2.0,
+     "net": -5.0
+    },
+    {
+     "team": "USU",
+     "off": -7.9,
+     "def": 2.9,
+     "net": -5.0
+    },
+    {
+     "team": "KENN",
+     "off": -2.4,
+     "def": -2.8,
+     "net": -5.1
+    },
+    {
+     "team": "GAST",
+     "off": 1.4,
+     "def": -6.5,
+     "net": -5.2
+    },
+    {
+     "team": "STAN",
+     "off": -0.1,
+     "def": -5.2,
+     "net": -5.3
+    },
+    {
+     "team": "DEL",
+     "off": -0.2,
+     "def": -5.6,
+     "net": -5.8
+    },
+    {
+     "team": "ECU",
+     "off": -6.9,
+     "def": 1.0,
+     "net": -5.9
+    },
+    {
+     "team": "RUTG",
+     "off": -0.7,
+     "def": -5.3,
+     "net": -6.0
+    },
+    {
+     "team": "M-OH",
+     "off": -3.5,
+     "def": -2.7,
+     "net": -6.2
+    },
+    {
+     "team": "OHIO",
+     "off": -2.3,
+     "def": -3.9,
+     "net": -6.2
+    },
+    {
+     "team": "BC",
+     "off": -5.2,
+     "def": -1.2,
+     "net": -6.5
+    },
+    {
+     "team": "GT",
+     "off": -1.0,
+     "def": -5.5,
+     "net": -6.5
+    },
+    {
+     "team": "TULN",
+     "off": -5.5,
+     "def": -1.2,
+     "net": -6.6
+    },
+    {
+     "team": "USA",
+     "off": 0.3,
+     "def": -6.8,
+     "net": -6.6
+    },
+    {
+     "team": "UAB",
+     "off": -8.0,
+     "def": 0.7,
+     "net": -7.3
+    },
+    {
+     "team": "APP",
+     "off": -6.7,
+     "def": -1.0,
+     "net": -7.8
+    },
+    {
+     "team": "CAL",
+     "off": -2.9,
+     "def": -5.0,
+     "net": -7.9
+    },
+    {
+     "team": "WYO",
+     "off": -9.3,
+     "def": 1.0,
+     "net": -8.3
+    },
+    {
+     "team": "FIU",
+     "off": -8.9,
+     "def": -0.1,
+     "net": -9.0
+    },
+    {
+     "team": "BUFF",
+     "off": -6.0,
+     "def": -3.1,
+     "net": -9.1
+    },
+    {
+     "team": "NEV",
+     "off": -8.9,
+     "def": -0.3,
+     "net": -9.2
+    },
+    {
+     "team": "ARST",
+     "off": -6.4,
+     "def": -3.1,
+     "net": -9.5
+    },
+    {
+     "team": "HAW",
+     "off": -8.9,
+     "def": -0.8,
+     "net": -9.8
+    },
+    {
+     "team": "TEM",
+     "off": -4.1,
+     "def": -6.0,
+     "net": -10.1
+    },
+    {
+     "team": "MTSU",
+     "off": -1.1,
+     "def": -9.1,
+     "net": -10.2
+    },
+    {
+     "team": "CMU",
+     "off": -8.7,
+     "def": -1.6,
+     "net": -10.3
+    },
+    {
+     "team": "SJSU",
+     "off": -7.5,
+     "def": -3.1,
+     "net": -10.5
+    },
+    {
+     "team": "CCU",
+     "off": -5.3,
+     "def": -5.3,
+     "net": -10.6
+    },
+    {
+     "team": "WKU",
+     "off": -2.9,
+     "def": -7.7,
+     "net": -10.6
+    },
+    {
+     "team": "ODU",
+     "off": -10.3,
+     "def": -0.6,
+     "net": -10.9
+    },
+    {
+     "team": "USM",
+     "off": -1.4,
+     "def": -9.8,
+     "net": -11.2
+    },
+    {
+     "team": "MRSH",
+     "off": -6.2,
+     "def": -5.3,
+     "net": -11.4
+    },
+    {
+     "team": "MOST",
+     "off": -4.2,
+     "def": -7.7,
+     "net": -12.0
+    },
+    {
+     "team": "TROY",
+     "off": -9.5,
+     "def": -3.1,
+     "net": -12.6
+    },
+    {
+     "team": "RICE",
+     "off": -6.5,
+     "def": -6.2,
+     "net": -12.7
+    },
+    {
+     "team": "NMSU",
+     "off": -6.6,
+     "def": -6.6,
+     "net": -13.2
+    },
+    {
+     "team": "EMU",
+     "off": -8.6,
+     "def": -6.4,
+     "net": -14.9
+    },
+    {
+     "team": "MASS",
+     "off": -9.9,
+     "def": -5.1,
+     "net": -15.0
+    },
+    {
+     "team": "CSU",
+     "off": 3.7,
+     "def": -19.9,
+     "net": -16.2
+    },
+    {
+     "team": "BGSU",
+     "off": -11.4,
+     "def": -5.3,
+     "net": -16.8
+    },
+    {
+     "team": "SHSU",
+     "off": -11.5,
+     "def": -5.6,
+     "net": -17.0
+    },
+    {
+     "team": "BALL",
+     "off": -7.9,
+     "def": -10.1,
+     "net": -18.0
+    },
+    {
+     "team": "AKR",
+     "off": -9.2,
+     "def": -9.8,
+     "net": -19.0
+    },
+    {
+     "team": "CLT",
+     "off": -8.9,
+     "def": -10.1,
+     "net": -19.0
+    },
+    {
+     "team": "ULM",
+     "off": -10.7,
+     "def": -8.8,
+     "net": -19.5
+    },
+    {
+     "team": "NIU",
+     "off": -9.1,
+     "def": -10.5,
+     "net": -19.6
+    },
+    {
+     "team": "KENT",
+     "off": -13.9,
+     "def": -7.0,
+     "net": -20.9
+    },
+    {
+     "team": "SAC",
+     "off": -13.5,
+     "def": -8.2,
+     "net": -21.7
+    },
+    {
+     "team": "UTEP",
+     "off": -11.2,
+     "def": -11.7,
+     "net": -22.9
+    }
+   ],
+   "league": {
+    "league_avg": 26.0,
+    "home_edge": 3.64
+   }
+  },
+  "NBA": {
+   "name": "NBA",
+   "season": 2027,
+   "dist": "normal",
+   "data_through": "2026-12-01",
+   "backtest": {
+    "games": 283,
+    "winner_pct": 0.657,
+    "brier": 0.2174,
+    "spread_mae": 11.18,
+    "total_mae": 15.32,
+    "margin_sd": 14.24
+   },
+   "games": [
+    {
+     "when": "Fri Dec 4, 7:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "ATL",
+     "away": "PHI",
+     "neutral": false,
+     "home_pts": 114.7,
+     "away_pts": 111.0,
+     "spread": 3.7,
+     "total": 225.7,
+     "home_win": 0.603,
+     "away_win": 0.397,
+     "note": "NBA Cup - Quarterfinals",
+     "home_name": "Atlanta Hawks",
+     "away_name": "Philadelphia 76ers"
+    },
+    {
+     "when": "Fri Dec 4, 9:30 PM ET",
+     "label": "Fri Dec 4",
+     "home": "DAL",
+     "away": "SA",
+     "neutral": false,
+     "home_pts": 108.9,
+     "away_pts": 116.0,
+     "spread": -7.1,
+     "total": 224.9,
+     "home_win": 0.305,
+     "away_win": 0.695,
+     "note": "NBA Cup - Quarterfinals",
+     "home_name": "Dallas Mavericks",
+     "away_name": "San Antonio Spurs"
+    },
+    {
+     "when": "Sat Dec 5, 7:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "DET",
+     "away": "BOS",
+     "neutral": false,
+     "home_pts": 104.1,
+     "away_pts": 104.8,
+     "spread": -0.7,
+     "total": 208.9,
+     "home_win": 0.479,
+     "away_win": 0.521,
+     "note": "NBA Cup - Quarterfinals",
+     "home_name": "Detroit Pistons",
+     "away_name": "Boston Celtics"
+    },
+    {
+     "when": "Sat Dec 5, 10:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "POR",
+     "away": "MEM",
+     "neutral": false,
+     "home_pts": 115.3,
+     "away_pts": 112.1,
+     "spread": 3.1,
+     "total": 227.4,
+     "home_win": 0.589,
+     "away_win": 0.411,
+     "note": "NBA Cup - Quarterfinals",
+     "home_name": "Portland Trail Blazers",
+     "away_name": "Memphis Grizzlies"
+    },
+    {
+     "when": "Sun Dec 6, 3:30 PM ET",
+     "label": "Sun Dec 6",
+     "home": "HOU",
+     "away": "PHX",
+     "neutral": false,
+     "home_pts": 119.2,
+     "away_pts": 108.1,
+     "spread": 11.1,
+     "total": 227.3,
+     "home_win": 0.786,
+     "away_win": 0.214,
+     "home_name": "Houston Rockets",
+     "away_name": "Phoenix Suns"
+    },
+    {
+     "when": "Sun Dec 6, 5:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "UTAH",
+     "away": "MIL",
+     "neutral": false,
+     "home_pts": 115.8,
+     "away_pts": 111.7,
+     "spread": 4.1,
+     "total": 227.4,
+     "home_win": 0.615,
+     "away_win": 0.385,
+     "home_name": "Utah Jazz",
+     "away_name": "Milwaukee Bucks"
+    },
+    {
+     "when": "Sun Dec 6, 6:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "CLE",
+     "away": "ORL",
+     "neutral": false,
+     "home_pts": 115.3,
+     "away_pts": 113.2,
+     "spread": 2.2,
+     "total": 228.5,
+     "home_win": 0.562,
+     "away_win": 0.438,
+     "home_name": "Cleveland Cavaliers",
+     "away_name": "Orlando Magic"
+    },
+    {
+     "when": "Sun Dec 6, 6:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "NY",
+     "away": "WSH",
+     "neutral": false,
+     "home_pts": 114.7,
+     "away_pts": 102.7,
+     "spread": 12.0,
+     "total": 217.4,
+     "home_win": 0.805,
+     "away_win": 0.195,
+     "home_name": "New York Knicks",
+     "away_name": "Washington Wizards"
+    },
+    {
+     "when": "Sun Dec 6, 7:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "MIN",
+     "away": "LAC",
+     "neutral": false,
+     "home_pts": 116.7,
+     "away_pts": 102.5,
+     "spread": 14.2,
+     "total": 219.2,
+     "home_win": 0.845,
+     "away_win": 0.155,
+     "home_name": "Minnesota Timberwolves",
+     "away_name": "LA Clippers"
+    },
+    {
+     "when": "Sun Dec 6, 7:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "OKC",
+     "away": "LAL",
+     "neutral": false,
+     "home_pts": 111.6,
+     "away_pts": 112.1,
+     "spread": -0.5,
+     "total": 223.7,
+     "home_win": 0.484,
+     "away_win": 0.516,
+     "home_name": "Oklahoma City Thunder",
+     "away_name": "Los Angeles Lakers"
+    },
+    {
+     "when": "Sun Dec 6, 9:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "DEN",
+     "away": "SAC",
+     "neutral": false,
+     "home_pts": 120.4,
+     "away_pts": 109.1,
+     "spread": 11.4,
+     "total": 229.5,
+     "home_win": 0.791,
+     "away_win": 0.209,
+     "home_name": "Denver Nuggets",
+     "away_name": "Sacramento Kings"
+    },
+    {
+     "when": "Mon Dec 7, 7:00 PM ET",
+     "label": "Mon Dec 7",
+     "home": "IND",
+     "away": "MIA",
+     "neutral": false,
+     "home_pts": 115.4,
+     "away_pts": 119.2,
+     "spread": -3.9,
+     "total": 234.6,
+     "home_win": 0.391,
+     "away_win": 0.609,
+     "home_name": "Indiana Pacers",
+     "away_name": "Miami Heat"
+    },
+    {
+     "when": "Mon Dec 7, 7:30 PM ET",
+     "label": "Mon Dec 7",
+     "home": "TOR",
+     "away": "CHA",
+     "neutral": false,
+     "home_pts": 111.4,
+     "away_pts": 101.7,
+     "spread": 9.7,
+     "total": 213.1,
+     "home_win": 0.755,
+     "away_win": 0.245,
+     "home_name": "Toronto Raptors",
+     "away_name": "Charlotte Hornets"
+    },
+    {
+     "when": "Mon Dec 7, 8:00 PM ET",
+     "label": "Mon Dec 7",
+     "home": "CHI",
+     "away": "BKN",
+     "neutral": false,
+     "home_pts": 123.8,
+     "away_pts": 117.8,
+     "spread": 5.9,
+     "total": 241.6,
+     "home_win": 0.665,
+     "away_win": 0.335,
+     "home_name": "Chicago Bulls",
+     "away_name": "Brooklyn Nets"
+    },
+    {
+     "when": "Mon Dec 7, 8:00 PM ET",
+     "label": "Mon Dec 7",
+     "home": "NO",
+     "away": "GS",
+     "neutral": false,
+     "home_pts": 112.8,
+     "away_pts": 116.6,
+     "spread": -3.9,
+     "total": 229.4,
+     "home_win": 0.391,
+     "away_win": 0.609,
+     "home_name": "New Orleans Pelicans",
+     "away_name": "Golden State Warriors"
+    },
+    {
+     "when": "Tue Dec 8, time TBD",
+     "label": "Tue Dec 8",
+     "home": "TBD",
+     "away": "TBD",
+     "neutral": false,
+     "home_pts": 113.1,
+     "away_pts": 111.7,
+     "spread": 1.4,
+     "total": 224.7,
+     "home_win": 0.54,
+     "away_win": 0.46,
+     "note": "NBA Cup - Semifinals - May be played on Dec. 9",
+     "home_name": "TBD",
+     "away_name": "TBD"
+    },
+    {
+     "when": "Tue Dec 8, time TBD",
+     "label": "Tue Dec 8",
+     "home": "TBD",
+     "away": "TBD",
+     "neutral": false,
+     "home_pts": 113.1,
+     "away_pts": 111.7,
+     "spread": 1.4,
+     "total": 224.7,
+     "home_win": 0.54,
+     "away_win": 0.46,
+     "note": "NBA Cup - Semifinals - May be played on Dec. 9",
+     "home_name": "TBD",
+     "away_name": "TBD"
+    }
+   ],
+   "ratings": [
+    {
+     "team": "SA",
+     "off": 4.1,
+     "def": 4.7,
+     "net": 8.8
+    },
+    {
+     "team": "MIN",
+     "off": 2.2,
+     "def": 6.2,
+     "net": 8.4
+    },
+    {
+     "team": "HOU",
+     "off": 4.9,
+     "def": 3.2,
+     "net": 8.1
+    },
+    {
+     "team": "BOS",
+     "off": -1.8,
+     "def": 8.2,
+     "net": 6.4
+    },
+    {
+     "team": "POR",
+     "off": 3.4,
+     "def": 2.9,
+     "net": 6.3
+    },
+    {
+     "team": "MEM",
+     "off": 3.4,
+     "def": 1.2,
+     "net": 4.6
+    },
+    {
+     "team": "LAL",
+     "off": 3.0,
+     "def": 1.4,
+     "net": 4.3
+    },
+    {
+     "team": "DET",
+     "off": -0.8,
+     "def": 5.0,
+     "net": 4.2
+    },
+    {
+     "team": "NY",
+     "off": -3.2,
+     "def": 6.8,
+     "net": 3.7
+    },
+    {
+     "team": "ATL",
+     "off": 1.7,
+     "def": 1.2,
+     "net": 2.9
+    },
+    {
+     "team": "OKC",
+     "off": -0.2,
+     "def": 2.5,
+     "net": 2.4
+    },
+    {
+     "team": "MIA",
+     "off": 6.2,
+     "def": -4.2,
+     "net": 2.0
+    },
+    {
+     "team": "TOR",
+     "off": 0.0,
+     "def": 1.0,
+     "net": 1.0
+    },
+    {
+     "team": "DEN",
+     "off": 2.5,
+     "def": -1.9,
+     "net": 0.7
+    },
+    {
+     "team": "PHI",
+     "off": 0.6,
+     "def": 0.1,
+     "net": 0.7
+    },
+    {
+     "team": "DAL",
+     "off": 0.5,
+     "def": -0.3,
+     "net": 0.2
+    },
+    {
+     "team": "GS",
+     "off": -2.0,
+     "def": 1.1,
+     "net": -0.8
+    },
+    {
+     "team": "CLE",
+     "off": 3.4,
+     "def": -4.7,
+     "net": -1.3
+    },
+    {
+     "team": "PHX",
+     "off": -0.3,
+     "def": -1.2,
+     "net": -1.6
+    },
+    {
+     "team": "ORL",
+     "off": -3.2,
+     "def": 1.1,
+     "net": -2.0
+    },
+    {
+     "team": "IND",
+     "off": -1.9,
+     "def": -1.4,
+     "net": -3.3
+    },
+    {
+     "team": "CHI",
+     "off": 4.4,
+     "def": -7.9,
+     "net": -3.5
+    },
+    {
+     "team": "UTAH",
+     "off": -2.9,
+     "def": -0.9,
+     "net": -3.7
+    },
+    {
+     "team": "LAC",
+     "off": -3.0,
+     "def": -1.4,
+     "net": -4.4
+    },
+    {
+     "team": "NO",
+     "off": 0.9,
+     "def": -6.9,
+     "net": -6.1
+    },
+    {
+     "team": "MIL",
+     "off": -0.9,
+     "def": -5.5,
+     "net": -6.4
+    },
+    {
+     "team": "WSH",
+     "off": -2.1,
+     "def": -4.8,
+     "net": -7.0
+    },
+    {
+     "team": "CHA",
+     "off": -8.9,
+     "def": 1.7,
+     "net": -7.2
+    },
+    {
+     "team": "BKN",
+     "off": -1.8,
+     "def": -6.3,
+     "net": -8.1
+    },
+    {
+     "team": "SAC",
+     "off": -4.5,
+     "def": -4.8,
+     "net": -9.3
+    }
+   ],
+   "league": {
+    "league_avg": 112.4,
+    "home_edge": 1.41
+   }
+  },
+  "NHL": {
+   "name": "NHL",
+   "season": 2027,
+   "dist": "poisson_ot",
+   "data_through": "2026-12-03",
+   "backtest": {
+    "games": 438,
+    "winner_pct": 0.598,
+    "brier": 0.2398,
+    "spread_mae": 2.1,
+    "total_mae": 1.85,
+    "margin_sd": 2.5
+   },
+   "games": [
+    {
+     "when": "Fri Dec 4, 7:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "NYI",
+     "away": "SJS",
+     "neutral": false,
+     "home_pts": 3.63,
+     "away_pts": 2.66,
+     "spread": 0.97,
+     "total": 6.29,
+     "home_win": 0.649,
+     "away_win": 0.351,
+     "home_name": "New York",
+     "away_name": "San Jose"
+    },
+    {
+     "when": "Fri Dec 4, 8:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "STL",
+     "away": "CHI",
+     "neutral": false,
+     "home_pts": 3.61,
+     "away_pts": 2.66,
+     "spread": 0.95,
+     "total": 6.27,
+     "home_win": 0.646,
+     "away_win": 0.354,
+     "home_name": "St. Louis",
+     "away_name": "Chicago"
+    },
+    {
+     "when": "Fri Dec 4, 9:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "VAN",
+     "away": "BUF",
+     "neutral": false,
+     "home_pts": 2.82,
+     "away_pts": 4.05,
+     "spread": -1.23,
+     "total": 6.87,
+     "home_win": 0.321,
+     "away_win": 0.679,
+     "home_name": "Vancouver",
+     "away_name": "Buffalo"
+    },
+    {
+     "when": "Fri Dec 4, 10:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "ANA",
+     "away": "SEA",
+     "neutral": false,
+     "home_pts": 3.71,
+     "away_pts": 3.5,
+     "spread": 0.21,
+     "total": 7.21,
+     "home_win": 0.531,
+     "away_win": 0.469,
+     "home_name": "Anaheim",
+     "away_name": "Seattle"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "BOS",
+     "away": "DET",
+     "neutral": false,
+     "home_pts": 3.27,
+     "away_pts": 2.5,
+     "spread": 0.77,
+     "total": 5.77,
+     "home_win": 0.623,
+     "away_win": 0.377,
+     "home_name": "Boston",
+     "away_name": "Detroit"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "MTL",
+     "away": "FLA",
+     "neutral": false,
+     "home_pts": 2.96,
+     "away_pts": 2.95,
+     "spread": 0.01,
+     "total": 5.91,
+     "home_win": 0.501,
+     "away_win": 0.499,
+     "home_name": "Montr\u00e9al",
+     "away_name": "Florida"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "NSH",
+     "away": "CBJ",
+     "neutral": false,
+     "home_pts": 3.14,
+     "away_pts": 2.62,
+     "spread": 0.52,
+     "total": 5.75,
+     "home_win": 0.584,
+     "away_win": 0.416,
+     "home_name": "Nashville",
+     "away_name": "Columbus"
+    },
+    {
+     "when": "Sat Dec 5, 3:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "PIT",
+     "away": "NJD",
+     "neutral": false,
+     "home_pts": 3.13,
+     "away_pts": 3.68,
+     "spread": -0.55,
+     "total": 6.82,
+     "home_win": 0.418,
+     "away_win": 0.582,
+     "home_name": "Pittsburgh",
+     "away_name": "New Jersey"
+    },
+    {
+     "when": "Sat Dec 5, 3:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "CGY",
+     "away": "WSH",
+     "neutral": false,
+     "home_pts": 2.78,
+     "away_pts": 3.39,
+     "spread": -0.61,
+     "total": 6.18,
+     "home_win": 0.405,
+     "away_win": 0.595,
+     "home_name": "Calgary",
+     "away_name": "Washington"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "OTT",
+     "away": "TBL",
+     "neutral": false,
+     "home_pts": 3.1,
+     "away_pts": 3.16,
+     "spread": -0.06,
+     "total": 6.26,
+     "home_win": 0.491,
+     "away_win": 0.509,
+     "home_name": "Ottawa",
+     "away_name": "Tampa Bay"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "NYR",
+     "away": "COL",
+     "neutral": false,
+     "home_pts": 2.63,
+     "away_pts": 3.57,
+     "spread": -0.95,
+     "total": 6.2,
+     "home_win": 0.354,
+     "away_win": 0.646,
+     "home_name": "New York",
+     "away_name": "Colorado"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "CAR",
+     "away": "TOR",
+     "neutral": false,
+     "home_pts": 4.06,
+     "away_pts": 2.45,
+     "spread": 1.61,
+     "total": 6.52,
+     "home_win": 0.733,
+     "away_win": 0.267,
+     "home_name": "Carolina",
+     "away_name": "Toronto"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "VGK",
+     "away": "WPG",
+     "neutral": false,
+     "home_pts": 3.44,
+     "away_pts": 2.95,
+     "spread": 0.49,
+     "total": 6.38,
+     "home_win": 0.575,
+     "away_win": 0.425,
+     "home_name": "Vegas",
+     "away_name": "Winnipeg"
+    },
+    {
+     "when": "Sat Dec 5, 8:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "MIN",
+     "away": "PHI",
+     "neutral": false,
+     "home_pts": 3.55,
+     "away_pts": 2.36,
+     "spread": 1.18,
+     "total": 5.91,
+     "home_win": 0.684,
+     "away_win": 0.316,
+     "home_name": "Minnesota",
+     "away_name": "Philadelphia"
+    },
+    {
+     "when": "Sat Dec 5, 10:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "LAK",
+     "away": "UTA",
+     "neutral": false,
+     "home_pts": 3.18,
+     "away_pts": 3.27,
+     "spread": -0.09,
+     "total": 6.45,
+     "home_win": 0.486,
+     "away_win": 0.514,
+     "home_name": "Los Angeles",
+     "away_name": "Utah"
+    },
+    {
+     "when": "Sat Dec 5, 10:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "VAN",
+     "away": "DAL",
+     "neutral": false,
+     "home_pts": 2.4,
+     "away_pts": 3.9,
+     "spread": -1.5,
+     "total": 6.3,
+     "home_win": 0.278,
+     "away_win": 0.722,
+     "home_name": "Vancouver",
+     "away_name": "Dallas"
+    },
+    {
+     "when": "Sun Dec 6, 3:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "PIT",
+     "away": "SJS",
+     "neutral": false,
+     "home_pts": 3.88,
+     "away_pts": 3.1,
+     "spread": 0.78,
+     "total": 6.98,
+     "home_win": 0.614,
+     "away_win": 0.386,
+     "home_name": "Pittsburgh",
+     "away_name": "San Jose"
+    },
+    {
+     "when": "Sun Dec 6, 5:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "STL",
+     "away": "NSH",
+     "neutral": false,
+     "home_pts": 3.07,
+     "away_pts": 3.12,
+     "spread": -0.04,
+     "total": 6.19,
+     "home_win": 0.493,
+     "away_win": 0.507,
+     "home_name": "St. Louis",
+     "away_name": "Nashville"
+    },
+    {
+     "when": "Sun Dec 6, 7:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "MTL",
+     "away": "OTT",
+     "neutral": false,
+     "home_pts": 2.89,
+     "away_pts": 3.04,
+     "spread": -0.15,
+     "total": 5.93,
+     "home_win": 0.475,
+     "away_win": 0.525,
+     "home_name": "Montr\u00e9al",
+     "away_name": "Ottawa"
+    },
+    {
+     "when": "Sun Dec 6, 7:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "CHI",
+     "away": "EDM",
+     "neutral": false,
+     "home_pts": 2.71,
+     "away_pts": 3.79,
+     "spread": -1.08,
+     "total": 6.49,
+     "home_win": 0.338,
+     "away_win": 0.662,
+     "home_name": "Chicago",
+     "away_name": "Edmonton"
+    },
+    {
+     "when": "Sun Dec 6, 8:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "ANA",
+     "away": "WPG",
+     "neutral": false,
+     "home_pts": 3.57,
+     "away_pts": 3.56,
+     "spread": 0.01,
+     "total": 7.13,
+     "home_win": 0.501,
+     "away_win": 0.499,
+     "home_name": "Anaheim",
+     "away_name": "Winnipeg"
+    },
+    {
+     "when": "Sun Dec 6, 8:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "SEA",
+     "away": "BUF",
+     "neutral": false,
+     "home_pts": 3.11,
+     "away_pts": 3.39,
+     "spread": -0.27,
+     "total": 6.5,
+     "home_win": 0.458,
+     "away_win": 0.542,
+     "home_name": "Seattle",
+     "away_name": "Buffalo"
+    },
+    {
+     "when": "Mon Dec 7, 1:00 PM ET",
+     "label": "Mon Dec 7",
+     "home": "NYI",
+     "away": "COL",
+     "neutral": false,
+     "home_pts": 2.65,
+     "away_pts": 3.6,
+     "spread": -0.95,
+     "total": 6.26,
+     "home_win": 0.354,
+     "away_win": 0.646,
+     "home_name": "New York",
+     "away_name": "Colorado"
+    },
+    {
+     "when": "Mon Dec 7, 7:00 PM ET",
+     "label": "Mon Dec 7",
+     "home": "TBL",
+     "away": "CBJ",
+     "neutral": false,
+     "home_pts": 3.35,
+     "away_pts": 2.59,
+     "spread": 0.76,
+     "total": 5.94,
+     "home_win": 0.62,
+     "away_win": 0.38,
+     "home_name": "Tampa Bay",
+     "away_name": "Columbus"
+    },
+    {
+     "when": "Mon Dec 7, 7:00 PM ET",
+     "label": "Mon Dec 7",
+     "home": "NYR",
+     "away": "NJD",
+     "neutral": false,
+     "home_pts": 2.86,
+     "away_pts": 3.21,
+     "spread": -0.35,
+     "total": 6.07,
+     "home_win": 0.444,
+     "away_win": 0.556,
+     "home_name": "New York",
+     "away_name": "New Jersey"
+    },
+    {
+     "when": "Mon Dec 7, 9:00 PM ET",
+     "label": "Mon Dec 7",
+     "home": "VAN",
+     "away": "WSH",
+     "neutral": false,
+     "home_pts": 2.97,
+     "away_pts": 4.18,
+     "spread": -1.22,
+     "total": 7.15,
+     "home_win": 0.327,
+     "away_win": 0.673,
+     "home_name": "Vancouver",
+     "away_name": "Washington"
+    }
+   ],
+   "ratings": [
+    {
+     "team": "CAR",
+     "off": 0.61,
+     "def": 0.54,
+     "net": 1.15
+    },
+    {
+     "team": "COL",
+     "off": 0.67,
+     "def": 0.38,
+     "net": 1.05
+    },
+    {
+     "team": "MIN",
+     "off": 0.3,
+     "def": 0.43,
+     "net": 0.72
+    },
+    {
+     "team": "NJD",
+     "off": 0.31,
+     "def": 0.14,
+     "net": 0.45
+    },
+    {
+     "team": "TBL",
+     "off": 0.24,
+     "def": 0.2,
+     "net": 0.45
+    },
+    {
+     "team": "EDM",
+     "off": 0.32,
+     "def": 0.07,
+     "net": 0.39
+    },
+    {
+     "team": "BOS",
+     "off": 0.17,
+     "def": 0.16,
+     "net": 0.33
+    },
+    {
+     "team": "DAL",
+     "off": -0.05,
+     "def": 0.39,
+     "net": 0.33
+    },
+    {
+     "team": "VGK",
+     "off": 0.19,
+     "def": 0.1,
+     "net": 0.29
+    },
+    {
+     "team": "OTT",
+     "off": 0.1,
+     "def": 0.19,
+     "net": 0.28
+    },
+    {
+     "team": "NSH",
+     "off": 0.03,
+     "def": 0.18,
+     "net": 0.21
+    },
+    {
+     "team": "FLA",
+     "off": 0.01,
+     "def": 0.11,
+     "net": 0.12
+    },
+    {
+     "team": "BUF",
+     "off": 0.1,
+     "def": -0.03,
+     "net": 0.07
+    },
+    {
+     "team": "STL",
+     "off": 0.04,
+     "def": 0.02,
+     "net": 0.06
+    },
+    {
+     "team": "WSH",
+     "off": 0.23,
+     "def": -0.18,
+     "net": 0.05
+    },
+    {
+     "team": "MTL",
+     "off": -0.13,
+     "def": 0.16,
+     "net": 0.03
+    },
+    {
+     "team": "NYR",
+     "off": -0.2,
+     "def": 0.2,
+     "net": -0.0
+    },
+    {
+     "team": "NYI",
+     "off": -0.18,
+     "def": 0.17,
+     "net": -0.01
+    },
+    {
+     "team": "UTA",
+     "off": 0.15,
+     "def": -0.2,
+     "net": -0.05
+    },
+    {
+     "team": "WPG",
+     "off": -0.06,
+     "def": -0.04,
+     "net": -0.1
+    },
+    {
+     "team": "ANA",
+     "off": 0.32,
+     "def": -0.52,
+     "net": -0.2
+    },
+    {
+     "team": "PIT",
+     "off": 0.07,
+     "def": -0.27,
+     "net": -0.2
+    },
+    {
+     "team": "CBJ",
+     "off": -0.31,
+     "def": 0.1,
+     "net": -0.21
+    },
+    {
+     "team": "LAK",
+     "off": -0.22,
+     "def": -0.02,
+     "net": -0.24
+    },
+    {
+     "team": "SEA",
+     "off": -0.12,
+     "def": -0.18,
+     "net": -0.31
+    },
+    {
+     "team": "DET",
+     "off": -0.44,
+     "def": 0.11,
+     "net": -0.33
+    },
+    {
+     "team": "PHI",
+     "off": -0.31,
+     "def": -0.05,
+     "net": -0.36
+    },
+    {
+     "team": "TOR",
+     "off": -0.11,
+     "def": -0.25,
+     "net": -0.36
+    },
+    {
+     "team": "CGY",
+     "off": -0.6,
+     "def": -0.06,
+     "net": -0.66
+    },
+    {
+     "team": "CHI",
+     "off": -0.43,
+     "def": -0.36,
+     "net": -0.79
+    },
+    {
+     "team": "SJS",
+     "off": -0.28,
+     "def": -0.6,
+     "net": -0.88
+    },
+    {
+     "team": "VAN",
+     "off": -0.42,
+     "def": -0.85,
+     "net": -1.27
+    }
+   ],
+   "league": {
+    "league_avg": 3.15,
+    "home_edge": 0.1
+   }
+  },
+  "CBB": {
+   "name": "College basketball",
+   "season": 2027,
+   "dist": "normal",
+   "data_through": "2026-12-03",
+   "backtest": {
+    "games": 1626,
+    "winner_pct": 0.78,
+    "brier": 0.1389,
+    "spread_mae": 11.23,
+    "total_mae": 14.16,
+    "margin_sd": 14.36
+   },
+   "games": [
+    {
+     "when": "Fri Dec 4, 4:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "PV",
+     "away": "JVCU",
+     "neutral": false,
+     "home_pts": 92.7,
+     "away_pts": 58.8,
+     "spread": 33.9,
+     "total": 151.5,
+     "home_win": 0.998,
+     "away_win": 0.002,
+     "home_name": "Prairie View A&M Panthers",
+     "away_name": "Jarvis Christian Bulldogs"
+    },
+    {
+     "when": "Fri Dec 4, 6:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "NHVN",
+     "away": "COLU",
+     "neutral": false,
+     "home_pts": 63.0,
+     "away_pts": 68.6,
+     "spread": -5.6,
+     "total": 131.6,
+     "home_win": 0.321,
+     "away_win": 0.679,
+     "home_name": "New Haven Chargers",
+     "away_name": "Columbia Lions"
+    },
+    {
+     "when": "Fri Dec 4, 6:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "TNST",
+     "away": "GRAM",
+     "neutral": true,
+     "home_pts": 83.4,
+     "away_pts": 76.7,
+     "spread": 6.7,
+     "total": 160.1,
+     "home_win": 0.711,
+     "away_win": 0.289,
+     "note": "Chris Paul HBCU Classic",
+     "home_name": "Tennessee State Tigers",
+     "away_name": "Grambling Tigers"
+    },
+    {
+     "when": "Fri Dec 4, 6:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "BRY",
+     "away": "BRWN",
+     "neutral": false,
+     "home_pts": 67.4,
+     "away_pts": 65.9,
+     "spread": 1.6,
+     "total": 133.3,
+     "home_win": 0.552,
+     "away_win": 0.448,
+     "home_name": "Bryant Bulldogs",
+     "away_name": "Brown Bears"
+    },
+    {
+     "when": "Fri Dec 4, 6:30 PM ET",
+     "label": "Fri Dec 4",
+     "home": "NIA",
+     "away": "MSM",
+     "neutral": false,
+     "home_pts": 73.5,
+     "away_pts": 70.1,
+     "spread": 3.4,
+     "total": 143.5,
+     "home_win": 0.611,
+     "away_win": 0.389,
+     "home_name": "Niagara Purple Eagles",
+     "away_name": "Mount St. Mary's Mountaineers"
+    },
+    {
+     "when": "Fri Dec 4, 7:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "ILL",
+     "away": "CONN",
+     "neutral": true,
+     "home_pts": 85.2,
+     "away_pts": 76.7,
+     "spread": 8.5,
+     "total": 161.9,
+     "home_win": 0.761,
+     "away_win": 0.239,
+     "note": "Bad Boy Mowers Series",
+     "home_name": "Illinois Fighting Illini",
+     "away_name": "UConn Huskies"
+    },
+    {
+     "when": "Fri Dec 4, 7:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "DUKE",
+     "away": "HARV",
+     "neutral": false,
+     "home_pts": 83.1,
+     "away_pts": 49.6,
+     "spread": 33.5,
+     "total": 132.7,
+     "home_win": 0.997,
+     "away_win": 0.003,
+     "home_name": "Duke Blue Devils",
+     "away_name": "Harvard Crimson"
+    },
+    {
+     "when": "Fri Dec 4, 7:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "SIE",
+     "away": "MRMK",
+     "neutral": false,
+     "home_pts": 75.6,
+     "away_pts": 70.0,
+     "spread": 5.6,
+     "total": 145.6,
+     "home_win": 0.679,
+     "away_win": 0.321,
+     "home_name": "Siena Saints",
+     "away_name": "Merrimack Warriors"
+    },
+    {
+     "when": "Fri Dec 4, 7:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "MRST",
+     "away": "SHU",
+     "neutral": false,
+     "home_pts": 77.8,
+     "away_pts": 72.1,
+     "spread": 5.7,
+     "total": 149.9,
+     "home_win": 0.682,
+     "away_win": 0.318,
+     "home_name": "Marist Red Foxes",
+     "away_name": "Sacred Heart Pioneers"
+    },
+    {
+     "when": "Fri Dec 4, 7:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "FAIR",
+     "away": "MAN",
+     "neutral": false,
+     "home_pts": 76.9,
+     "away_pts": 67.7,
+     "spread": 9.3,
+     "total": 144.6,
+     "home_win": 0.78,
+     "away_win": 0.22,
+     "home_name": "Fairfield Stags",
+     "away_name": "Manhattan Jaspers"
+    },
+    {
+     "when": "Fri Dec 4, 7:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "IONA",
+     "away": "QUIN",
+     "neutral": false,
+     "home_pts": 70.5,
+     "away_pts": 66.9,
+     "spread": 3.6,
+     "total": 137.3,
+     "home_win": 0.618,
+     "away_win": 0.382,
+     "home_name": "Iona Gaels",
+     "away_name": "Quinnipiac Bobcats"
+    },
+    {
+     "when": "Fri Dec 4, 7:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "HPU",
+     "away": "WAG",
+     "neutral": false,
+     "home_pts": 80.3,
+     "away_pts": 60.2,
+     "spread": 20.0,
+     "total": 140.5,
+     "home_win": 0.952,
+     "away_win": 0.048,
+     "home_name": "High Point Panthers",
+     "away_name": "Wagner Seahawks"
+    },
+    {
+     "when": "Fri Dec 4, 7:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "CAN",
+     "away": "RID",
+     "neutral": false,
+     "home_pts": 73.7,
+     "away_pts": 66.3,
+     "spread": 7.3,
+     "total": 140.0,
+     "home_win": 0.73,
+     "away_win": 0.27,
+     "home_name": "Canisius Golden Griffins",
+     "away_name": "Rider Broncs"
+    },
+    {
+     "when": "Fri Dec 4, 7:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "FDU",
+     "away": "LAF",
+     "neutral": false,
+     "home_pts": 72.9,
+     "away_pts": 69.2,
+     "spread": 3.7,
+     "total": 142.1,
+     "home_win": 0.622,
+     "away_win": 0.378,
+     "home_name": "Fairleigh Dickinson Knights",
+     "away_name": "Lafayette Leopards"
+    },
+    {
+     "when": "Fri Dec 4, 7:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "HALL",
+     "away": "KSU",
+     "neutral": false,
+     "home_pts": 79.7,
+     "away_pts": 65.6,
+     "spread": 14.1,
+     "total": 145.3,
+     "home_win": 0.879,
+     "away_win": 0.121,
+     "home_name": "Seton Hall Pirates",
+     "away_name": "Kansas State Wildcats"
+    },
+    {
+     "when": "Fri Dec 4, 8:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "LUC",
+     "away": "AUGC",
+     "neutral": false,
+     "home_pts": 95.8,
+     "away_pts": 51.8,
+     "spread": 44.0,
+     "total": 147.6,
+     "home_win": 1.0,
+     "away_win": 0.0,
+     "home_name": "Loyola Chicago Ramblers",
+     "away_name": "Augustana (IL) Vikings"
+    },
+    {
+     "when": "Fri Dec 4, 8:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "UNI",
+     "away": "WTBG",
+     "neutral": false,
+     "home_pts": 98.0,
+     "away_pts": 55.3,
+     "spread": 42.7,
+     "total": 153.2,
+     "home_win": 1.0,
+     "away_win": 0.0,
+     "home_name": "Northern Iowa Panthers",
+     "away_name": "Wartburg Knights"
+    },
+    {
+     "when": "Fri Dec 4, 8:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "UNT",
+     "away": "BRAD",
+     "neutral": false,
+     "home_pts": 69.3,
+     "away_pts": 59.1,
+     "spread": 10.2,
+     "total": 128.4,
+     "home_win": 0.802,
+     "away_win": 0.198,
+     "home_name": "North Texas Mean Green",
+     "away_name": "Bradley Braves"
+    },
+    {
+     "when": "Fri Dec 4, 8:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "RICE",
+     "away": "SHSU",
+     "neutral": false,
+     "home_pts": 81.7,
+     "away_pts": 79.6,
+     "spread": 2.0,
+     "total": 161.3,
+     "home_win": 0.568,
+     "away_win": 0.432,
+     "home_name": "Rice Owls",
+     "away_name": "Sam Houston Bearkats"
+    },
+    {
+     "when": "Fri Dec 4, 8:30 PM ET",
+     "label": "Fri Dec 4",
+     "home": "NORF",
+     "away": "FAMU",
+     "neutral": true,
+     "home_pts": 72.6,
+     "away_pts": 67.0,
+     "spread": 5.5,
+     "total": 139.6,
+     "home_win": 0.677,
+     "away_win": 0.323,
+     "note": "Chris Paul HBCU Classic",
+     "home_name": "Norfolk State Spartans",
+     "away_name": "Florida A&M Rattlers"
+    },
+    {
+     "when": "Fri Dec 4, 10:00 PM ET",
+     "label": "Fri Dec 4",
+     "home": "LMU",
+     "away": "HAW",
+     "neutral": false,
+     "home_pts": 75.4,
+     "away_pts": 69.8,
+     "spread": 5.6,
+     "total": 145.2,
+     "home_win": 0.681,
+     "away_win": 0.319,
+     "home_name": "Loyola Marymount Lions",
+     "away_name": "Hawai'i Rainbow Warriors"
+    },
+    {
+     "when": "Sat Dec 5, 12:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "SJU",
+     "away": "ARIZ",
+     "neutral": false,
+     "home_pts": 84.6,
+     "away_pts": 80.3,
+     "spread": 4.2,
+     "total": 164.9,
+     "home_win": 0.638,
+     "away_win": 0.362,
+     "note": "Hall of Fame Series - New York City",
+     "home_name": "St. John's Red Storm",
+     "away_name": "Arizona Wildcats"
+    },
+    {
+     "when": "Sat Dec 5, 12:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "MICH",
+     "away": "LOU",
+     "neutral": true,
+     "home_pts": 82.9,
+     "away_pts": 83.0,
+     "spread": -0.1,
+     "total": 165.9,
+     "home_win": 0.495,
+     "away_win": 0.505,
+     "home_name": "Michigan Wolverines",
+     "away_name": "Louisville Cardinals"
+    },
+    {
+     "when": "Sat Dec 5, 12:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "BAY",
+     "away": "MEM",
+     "neutral": false,
+     "home_pts": 83.5,
+     "away_pts": 73.6,
+     "spread": 9.9,
+     "total": 157.2,
+     "home_win": 0.796,
+     "away_win": 0.204,
+     "home_name": "Baylor Bears",
+     "away_name": "Memphis Tigers"
+    },
+    {
+     "when": "Sat Dec 5, 12:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "FSU",
+     "away": "DAY",
+     "neutral": false,
+     "home_pts": 83.9,
+     "away_pts": 72.7,
+     "spread": 11.2,
+     "total": 156.7,
+     "home_win": 0.825,
+     "away_win": 0.175,
+     "home_name": "Florida State Seminoles",
+     "away_name": "Dayton Flyers"
+    },
+    {
+     "when": "Sat Dec 5, 12:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "URI",
+     "away": "PROV",
+     "neutral": false,
+     "home_pts": 71.3,
+     "away_pts": 74.3,
+     "spread": -3.0,
+     "total": 145.6,
+     "home_win": 0.401,
+     "away_win": 0.599,
+     "home_name": "Rhode Island Rams",
+     "away_name": "Providence Friars"
+    },
+    {
+     "when": "Sat Dec 5, 12:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "OU",
+     "away": "ASU",
+     "neutral": true,
+     "home_pts": 75.2,
+     "away_pts": 75.8,
+     "spread": -0.6,
+     "total": 151.0,
+     "home_win": 0.48,
+     "away_win": 0.52,
+     "home_name": "Oklahoma Sooners",
+     "away_name": "Arizona State Sun Devils"
+    },
+    {
+     "when": "Sat Dec 5, 12:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "SBU",
+     "away": "FAU",
+     "neutral": false,
+     "home_pts": 82.0,
+     "away_pts": 72.6,
+     "spread": 9.4,
+     "total": 154.6,
+     "home_win": 0.784,
+     "away_win": 0.216,
+     "home_name": "St. Bonaventure Bonnies",
+     "away_name": "Florida Atlantic Owls"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "CREI",
+     "away": "NEB",
+     "neutral": false,
+     "home_pts": 75.5,
+     "away_pts": 77.4,
+     "spread": -2.0,
+     "total": 152.9,
+     "home_win": 0.435,
+     "away_win": 0.565,
+     "home_name": "Creighton Bluejays",
+     "away_name": "Nebraska Cornhuskers"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "LIB",
+     "away": "CTDM",
+     "neutral": false,
+     "home_pts": 101.2,
+     "away_pts": 54.5,
+     "spread": 46.7,
+     "total": 155.7,
+     "home_win": 1.0,
+     "away_win": 0.0,
+     "home_name": "Liberty Flames",
+     "away_name": "Christendom Crusaders"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "ME",
+     "away": "STBK",
+     "neutral": false,
+     "home_pts": 65.8,
+     "away_pts": 69.9,
+     "spread": -4.1,
+     "total": 135.7,
+     "home_win": 0.366,
+     "away_win": 0.634,
+     "home_name": "Maine Black Bears",
+     "away_name": "Stony Brook Seawolves"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UK",
+     "away": "APP",
+     "neutral": false,
+     "home_pts": 76.2,
+     "away_pts": 66.0,
+     "spread": 10.2,
+     "total": 142.2,
+     "home_win": 0.803,
+     "away_win": 0.197,
+     "home_name": "Kentucky Wildcats",
+     "away_name": "App State Mountaineers"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "GASO",
+     "away": "JCSU",
+     "neutral": false,
+     "home_pts": 102.3,
+     "away_pts": 63.1,
+     "spread": 39.2,
+     "total": 165.4,
+     "home_win": 0.999,
+     "away_win": 0.001,
+     "home_name": "Georgia Southern Eagles",
+     "away_name": "Johnson C. Smith Golden Bulls"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "STO",
+     "away": "HC",
+     "neutral": false,
+     "home_pts": 74.1,
+     "away_pts": 63.7,
+     "spread": 10.4,
+     "total": 137.8,
+     "home_win": 0.806,
+     "away_win": 0.194,
+     "home_name": "Stonehill Skyhawks",
+     "away_name": "Holy Cross Crusaders"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "RMU",
+     "away": "YSU",
+     "neutral": false,
+     "home_pts": 73.8,
+     "away_pts": 69.8,
+     "spread": 4.1,
+     "total": 143.6,
+     "home_win": 0.633,
+     "away_win": 0.367,
+     "home_name": "Robert Morris Colonials",
+     "away_name": "Youngstown State Penguins"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "DETM",
+     "away": "NKU",
+     "neutral": false,
+     "home_pts": 77.5,
+     "away_pts": 78.7,
+     "spread": -1.3,
+     "total": 156.2,
+     "home_win": 0.458,
+     "away_win": 0.542,
+     "home_name": "Detroit Mercy Titans",
+     "away_name": "Northern Kentucky Norse"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "VMI",
+     "away": "ETSU",
+     "neutral": false,
+     "home_pts": 67.5,
+     "away_pts": 73.1,
+     "spread": -5.6,
+     "total": 140.6,
+     "home_win": 0.32,
+     "away_win": 0.68,
+     "home_name": "VMI Keydets",
+     "away_name": "East Tennessee State Buccaneers"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "WCU",
+     "away": "CIT",
+     "neutral": false,
+     "home_pts": 81.2,
+     "away_pts": 70.4,
+     "spread": 10.8,
+     "total": 151.6,
+     "home_win": 0.816,
+     "away_win": 0.184,
+     "home_name": "Western Carolina Catamounts",
+     "away_name": "The Citadel Bulldogs"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "GWEB",
+     "away": "QUC",
+     "neutral": false,
+     "home_pts": 80.3,
+     "away_pts": 87.8,
+     "spread": -7.4,
+     "total": 168.1,
+     "home_win": 0.267,
+     "away_win": 0.733,
+     "home_name": "Gardner-Webb Runnin' Bulldogs",
+     "away_name": "Queens University Royals"
+    },
+    {
+     "when": "Sat Dec 5, 1:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "BALL",
+     "away": "EMU",
+     "neutral": false,
+     "home_pts": 62.5,
+     "away_pts": 62.9,
+     "spread": -0.5,
+     "total": 125.4,
+     "home_win": 0.484,
+     "away_win": 0.516,
+     "home_name": "Ball State Cardinals",
+     "away_name": "Eastern Michigan Eagles"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "LSU",
+     "away": "HOF",
+     "neutral": false,
+     "home_pts": 83.7,
+     "away_pts": 64.7,
+     "spread": 19.0,
+     "total": 148.3,
+     "home_win": 0.943,
+     "away_win": 0.057,
+     "home_name": "LSU Tigers",
+     "away_name": "Hofstra Pride"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "DREX",
+     "away": "LAS",
+     "neutral": false,
+     "home_pts": 74.3,
+     "away_pts": 68.6,
+     "spread": 5.7,
+     "total": 142.9,
+     "home_win": 0.684,
+     "away_win": 0.316,
+     "note": "Big 5 Classic - Fifth Place Game",
+     "home_name": "Drexel Dragons",
+     "away_name": "La Salle Explorers"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "LIN",
+     "away": "OMA",
+     "neutral": false,
+     "home_pts": 79.9,
+     "away_pts": 65.6,
+     "spread": 14.3,
+     "total": 145.5,
+     "home_win": 0.884,
+     "away_win": 0.116,
+     "home_name": "Lindenwood Lions",
+     "away_name": "Omaha Mavericks"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "EVAN",
+     "away": "WKU",
+     "neutral": false,
+     "home_pts": 70.4,
+     "away_pts": 77.5,
+     "spread": -7.1,
+     "total": 147.9,
+     "home_win": 0.277,
+     "away_win": 0.723,
+     "home_name": "Evansville Purple Aces",
+     "away_name": "Western Kentucky Hilltoppers"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "LEH",
+     "away": "MONM",
+     "neutral": false,
+     "home_pts": 73.4,
+     "away_pts": 69.8,
+     "spread": 3.6,
+     "total": 143.2,
+     "home_win": 0.618,
+     "away_win": 0.382,
+     "home_name": "Lehigh Mountain Hawks",
+     "away_name": "Monmouth Hawks"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "NCCU",
+     "away": "UPST",
+     "neutral": false,
+     "home_pts": 75.0,
+     "away_pts": 67.4,
+     "spread": 7.7,
+     "total": 142.4,
+     "home_win": 0.738,
+     "away_win": 0.262,
+     "home_name": "North Carolina Central Eagles",
+     "away_name": "South Carolina Upstate Spartans"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UWF",
+     "away": "PCC",
+     "neutral": false,
+     "home_pts": 98.9,
+     "away_pts": 57.6,
+     "spread": 41.2,
+     "total": 156.5,
+     "home_win": 1.0,
+     "away_win": 0.0,
+     "home_name": "West Florida Argonauts",
+     "away_name": "Pensacola Christian PENSACOLA CHRISTIAN"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UNF",
+     "away": "FLO",
+     "neutral": false,
+     "home_pts": 99.4,
+     "away_pts": 65.2,
+     "spread": 34.2,
+     "total": 164.6,
+     "home_win": 0.998,
+     "away_win": 0.002,
+     "home_name": "North Florida Ospreys",
+     "away_name": "Florida Polytechnic Phoenix"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UMES",
+     "away": "NCAT",
+     "neutral": false,
+     "home_pts": 66.4,
+     "away_pts": 68.2,
+     "spread": -1.8,
+     "total": 134.7,
+     "home_win": 0.44,
+     "away_win": 0.56,
+     "home_name": "Maryland Eastern Shore Hawks",
+     "away_name": "North Carolina A&T Aggies"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "BELL",
+     "away": "EIU",
+     "neutral": false,
+     "home_pts": 74.9,
+     "away_pts": 64.3,
+     "spread": 10.6,
+     "total": 139.2,
+     "home_win": 0.812,
+     "away_win": 0.188,
+     "home_name": "Bellarmine Knights",
+     "away_name": "Eastern Illinois Panthers"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "DSU",
+     "away": "UMBC",
+     "neutral": false,
+     "home_pts": 70.2,
+     "away_pts": 72.1,
+     "spread": -1.8,
+     "total": 142.3,
+     "home_win": 0.439,
+     "away_win": 0.561,
+     "home_name": "Delaware State Hornets",
+     "away_name": "UMBC Retrievers"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UTC",
+     "away": "BRES",
+     "neutral": false,
+     "home_pts": 99.4,
+     "away_pts": 57.8,
+     "spread": 41.7,
+     "total": 157.2,
+     "home_win": 1.0,
+     "away_win": 0.0,
+     "home_name": "Chattanooga Mocs",
+     "away_name": "Brescia Bearcats"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "MORE",
+     "away": "PRES",
+     "neutral": false,
+     "home_pts": 74.0,
+     "away_pts": 76.2,
+     "spread": -2.1,
+     "total": 150.2,
+     "home_win": 0.43,
+     "away_win": 0.57,
+     "home_name": "Morehead State Eagles",
+     "away_name": "Presbyterian Blue Hose"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "DEL",
+     "away": "YALE",
+     "neutral": false,
+     "home_pts": 69.2,
+     "away_pts": 67.8,
+     "spread": 1.4,
+     "total": 137.1,
+     "home_win": 0.547,
+     "away_win": 0.453,
+     "home_name": "Delaware Blue Hens",
+     "away_name": "Yale Bulldogs"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "BUCK",
+     "away": "STMN",
+     "neutral": false,
+     "home_pts": 70.9,
+     "away_pts": 82.7,
+     "spread": -11.8,
+     "total": 153.5,
+     "home_win": 0.163,
+     "away_win": 0.837,
+     "home_name": "Bucknell Bison",
+     "away_name": "St. Thomas Tommies"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "SELA",
+     "away": "UIW",
+     "neutral": false,
+     "home_pts": 74.0,
+     "away_pts": 70.4,
+     "spread": 3.6,
+     "total": 144.4,
+     "home_win": 0.618,
+     "away_win": 0.382,
+     "home_name": "SE Louisiana Lions",
+     "away_name": "Incarnate Word Cardinals"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "COLG",
+     "away": "COR",
+     "neutral": false,
+     "home_pts": 80.5,
+     "away_pts": 76.0,
+     "spread": 4.6,
+     "total": 156.5,
+     "home_win": 0.648,
+     "away_win": 0.352,
+     "home_name": "Colgate Raiders",
+     "away_name": "Cornell Big Red"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "CAM",
+     "away": "NORF",
+     "neutral": false,
+     "home_pts": 83.1,
+     "away_pts": 64.7,
+     "spread": 18.4,
+     "total": 147.7,
+     "home_win": 0.937,
+     "away_win": 0.063,
+     "home_name": "Campbell Fighting Camels",
+     "away_name": "Norfolk State Spartans"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "MORG",
+     "away": "MERC",
+     "neutral": false,
+     "home_pts": 67.9,
+     "away_pts": 69.7,
+     "spread": -1.8,
+     "total": 137.6,
+     "home_win": 0.44,
+     "away_win": 0.56,
+     "home_name": "Morgan State Bears",
+     "away_name": "Mercyhurst Lakers"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "GW",
+     "away": "LIU",
+     "neutral": false,
+     "home_pts": 85.0,
+     "away_pts": 66.7,
+     "spread": 18.3,
+     "total": 151.7,
+     "home_win": 0.936,
+     "away_win": 0.064,
+     "home_name": "George Washington Revolutionaries",
+     "away_name": "Long Island University Sharks"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "CHST",
+     "away": "ILST",
+     "neutral": false,
+     "home_pts": 65.5,
+     "away_pts": 80.4,
+     "spread": -14.9,
+     "total": 146.0,
+     "home_win": 0.107,
+     "away_win": 0.893,
+     "home_name": "Chicago State Cougars",
+     "away_name": "Illinois State Redbirds"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "PFW",
+     "away": "CLE",
+     "neutral": false,
+     "home_pts": 84.2,
+     "away_pts": 73.0,
+     "spread": 11.2,
+     "total": 157.2,
+     "home_win": 0.825,
+     "away_win": 0.175,
+     "home_name": "Purdue Fort Wayne Mastodons",
+     "away_name": "Cleveland State Vikings"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "IUIN",
+     "away": "OAK",
+     "neutral": false,
+     "home_pts": 84.2,
+     "away_pts": 80.4,
+     "spread": 3.8,
+     "total": 164.6,
+     "home_win": 0.626,
+     "away_win": 0.374,
+     "home_name": "IU Indianapolis Jaguars",
+     "away_name": "Oakland Golden Grizzlies"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "GB",
+     "away": "WRST",
+     "neutral": false,
+     "home_pts": 68.4,
+     "away_pts": 75.4,
+     "spread": -7.1,
+     "total": 143.8,
+     "home_win": 0.278,
+     "away_win": 0.722,
+     "home_name": "Green Bay Phoenix",
+     "away_name": "Wright State Raiders"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "ND",
+     "away": "TCU",
+     "neutral": false,
+     "home_pts": 80.2,
+     "away_pts": 81.0,
+     "spread": -0.8,
+     "total": 161.2,
+     "home_win": 0.473,
+     "away_win": 0.527,
+     "home_name": "Notre Dame Fighting Irish",
+     "away_name": "TCU Horned Frogs"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "ECU",
+     "away": "RAD",
+     "neutral": false,
+     "home_pts": 73.7,
+     "away_pts": 74.2,
+     "spread": -0.6,
+     "total": 147.9,
+     "home_win": 0.481,
+     "away_win": 0.519,
+     "home_name": "East Carolina Pirates",
+     "away_name": "Radford Highlanders"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "CARK",
+     "away": "KCC",
+     "neutral": false,
+     "home_pts": 100.7,
+     "away_pts": 54.6,
+     "spread": 46.1,
+     "total": 155.2,
+     "home_win": 1.0,
+     "away_win": 0.0,
+     "home_name": "Central Arkansas Bears",
+     "away_name": "Kansas Christian Falcons"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "ULM",
+     "away": "GAST",
+     "neutral": false,
+     "home_pts": 78.0,
+     "away_pts": 81.5,
+     "spread": -3.5,
+     "total": 159.4,
+     "home_win": 0.386,
+     "away_win": 0.614,
+     "home_name": "UL Monroe Warhawks",
+     "away_name": "Georgia State Panthers"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UNCG",
+     "away": "FUR",
+     "neutral": false,
+     "home_pts": 75.4,
+     "away_pts": 82.0,
+     "spread": -6.6,
+     "total": 157.3,
+     "home_win": 0.292,
+     "away_win": 0.708,
+     "home_name": "UNC Greensboro Spartans",
+     "away_name": "Furman Paladins"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "ODU",
+     "away": "RICH",
+     "neutral": false,
+     "home_pts": 75.8,
+     "away_pts": 73.6,
+     "spread": 2.2,
+     "total": 149.4,
+     "home_win": 0.574,
+     "away_win": 0.426,
+     "home_name": "Old Dominion Monarchs",
+     "away_name": "Richmond Spiders"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "BGSU",
+     "away": "WMU",
+     "neutral": false,
+     "home_pts": 75.4,
+     "away_pts": 74.5,
+     "spread": 0.9,
+     "total": 149.9,
+     "home_win": 0.531,
+     "away_win": 0.469,
+     "home_name": "Bowling Green Falcons",
+     "away_name": "Western Michigan Broncos"
+    },
+    {
+     "when": "Sat Dec 5, 2:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "MARQ",
+     "away": "WIS",
+     "neutral": false,
+     "home_pts": 74.5,
+     "away_pts": 69.0,
+     "spread": 5.6,
+     "total": 143.5,
+     "home_win": 0.678,
+     "away_win": 0.322,
+     "home_name": "Marquette Golden Eagles",
+     "away_name": "Wisconsin Badgers"
+    },
+    {
+     "when": "Sat Dec 5, 2:15 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UNM",
+     "away": "NMSU",
+     "neutral": false,
+     "home_pts": 86.2,
+     "away_pts": 64.1,
+     "spread": 22.1,
+     "total": 150.2,
+     "home_win": 0.967,
+     "away_win": 0.033,
+     "home_name": "New Mexico Lobos",
+     "away_name": "New Mexico State Aggies"
+    },
+    {
+     "when": "Sat Dec 5, 2:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "MSU",
+     "away": "DRKE",
+     "neutral": false,
+     "home_pts": 85.5,
+     "away_pts": 60.5,
+     "spread": 25.0,
+     "total": 146.0,
+     "home_win": 0.981,
+     "away_win": 0.019,
+     "home_name": "Michigan State Spartans",
+     "away_name": "Drake Bulldogs"
+    },
+    {
+     "when": "Sat Dec 5, 2:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "FRES",
+     "away": "SOU",
+     "neutral": false,
+     "home_pts": 85.0,
+     "away_pts": 75.4,
+     "spread": 9.6,
+     "total": 160.5,
+     "home_win": 0.788,
+     "away_win": 0.212,
+     "home_name": "Fresno State Bulldogs",
+     "away_name": "Southern Jaguars"
+    },
+    {
+     "when": "Sat Dec 5, 3:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "PITT",
+     "away": "TAR",
+     "neutral": false,
+     "home_pts": 84.9,
+     "away_pts": 59.8,
+     "spread": 25.2,
+     "total": 144.7,
+     "home_win": 0.982,
+     "away_win": 0.018,
+     "home_name": "Pittsburgh Panthers",
+     "away_name": "Tarleton State Texans"
+    },
+    {
+     "when": "Sat Dec 5, 3:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "USA",
+     "away": "UTSA",
+     "neutral": false,
+     "home_pts": 80.5,
+     "away_pts": 70.2,
+     "spread": 10.3,
+     "total": 150.7,
+     "home_win": 0.805,
+     "away_win": 0.195,
+     "home_name": "South Alabama Jaguars",
+     "away_name": "UTSA Roadrunners"
+    },
+    {
+     "when": "Sat Dec 5, 3:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "CCU",
+     "away": "WIN",
+     "neutral": false,
+     "home_pts": 79.8,
+     "away_pts": 77.5,
+     "spread": 2.4,
+     "total": 157.3,
+     "home_win": 0.578,
+     "away_win": 0.422,
+     "home_name": "Coastal Carolina Chanticleers",
+     "away_name": "Winthrop Eagles"
+    },
+    {
+     "when": "Sat Dec 5, 3:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UTAH",
+     "away": "WASH",
+     "neutral": false,
+     "home_pts": 69.1,
+     "away_pts": 71.8,
+     "spread": -2.7,
+     "total": 140.9,
+     "home_win": 0.411,
+     "away_win": 0.589,
+     "home_name": "Utah Utes",
+     "away_name": "Washington Huskies"
+    },
+    {
+     "when": "Sat Dec 5, 3:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "JAX",
+     "away": "FIU",
+     "neutral": false,
+     "home_pts": 78.2,
+     "away_pts": 79.6,
+     "spread": -1.4,
+     "total": 157.8,
+     "home_win": 0.453,
+     "away_win": 0.547,
+     "home_name": "Jacksonville Dolphins",
+     "away_name": "Florida International Panthers"
+    },
+    {
+     "when": "Sat Dec 5, 3:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "NIU",
+     "away": "MILW",
+     "neutral": false,
+     "home_pts": 79.2,
+     "away_pts": 72.4,
+     "spread": 6.8,
+     "total": 151.5,
+     "home_win": 0.715,
+     "away_win": 0.285,
+     "home_name": "Northern Illinois Huskies",
+     "away_name": "Milwaukee Panthers"
+    },
+    {
+     "when": "Sat Dec 5, 3:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "CMU",
+     "away": "OHIO",
+     "neutral": false,
+     "home_pts": 81.4,
+     "away_pts": 78.2,
+     "spread": 3.1,
+     "total": 159.6,
+     "home_win": 0.603,
+     "away_win": 0.397,
+     "home_name": "Central Michigan Chippewas",
+     "away_name": "Ohio Bobcats"
+    },
+    {
+     "when": "Sat Dec 5, 3:15 PM ET",
+     "label": "Sat Dec 5",
+     "home": "OKST",
+     "away": "SMC",
+     "neutral": false,
+     "home_pts": 84.8,
+     "away_pts": 79.8,
+     "spread": 5.0,
+     "total": 164.7,
+     "home_win": 0.662,
+     "away_win": 0.338,
+     "home_name": "Oklahoma State Cowboys",
+     "away_name": "Saint Mary's Gaels"
+    },
+    {
+     "when": "Sat Dec 5, 3:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "BING",
+     "away": "AFST",
+     "neutral": false,
+     "home_pts": 91.8,
+     "away_pts": 56.5,
+     "spread": 35.3,
+     "total": 148.3,
+     "home_win": 0.998,
+     "away_win": 0.002,
+     "home_name": "Binghamton Bearcats",
+     "away_name": "Alfred State Pioneers"
+    },
+    {
+     "when": "Sat Dec 5, 4:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "BYU",
+     "away": "NU",
+     "neutral": true,
+     "home_pts": 81.2,
+     "away_pts": 69.9,
+     "spread": 11.3,
+     "total": 151.1,
+     "home_win": 0.827,
+     "away_win": 0.173,
+     "note": "Bad Boy Mowers Series",
+     "home_name": "BYU Cougars",
+     "away_name": "Northwestern Wildcats"
+    },
+    {
+     "when": "Sat Dec 5, 4:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "ORE",
+     "away": "USC",
+     "neutral": false,
+     "home_pts": 76.9,
+     "away_pts": 79.1,
+     "spread": -2.2,
+     "total": 156.1,
+     "home_win": 0.428,
+     "away_win": 0.572,
+     "home_name": "Oregon Ducks",
+     "away_name": "USC Trojans"
+    },
+    {
+     "when": "Sat Dec 5, 4:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "ARK",
+     "away": "ORU",
+     "neutral": true,
+     "home_pts": 85.9,
+     "away_pts": 67.5,
+     "spread": 18.3,
+     "total": 153.4,
+     "home_win": 0.937,
+     "away_win": 0.063,
+     "home_name": "Arkansas Razorbacks",
+     "away_name": "Oral Roberts Golden Eagles"
+    },
+    {
+     "when": "Sat Dec 5, 4:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "SIUE",
+     "away": "DEN",
+     "neutral": false,
+     "home_pts": 68.6,
+     "away_pts": 68.4,
+     "spread": 0.2,
+     "total": 137.1,
+     "home_win": 0.506,
+     "away_win": 0.494,
+     "home_name": "SIU Edwardsville Cougars",
+     "away_name": "Denver Pioneers"
+    },
+    {
+     "when": "Sat Dec 5, 4:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "NICH",
+     "away": "AMCC",
+     "neutral": false,
+     "home_pts": 69.1,
+     "away_pts": 69.0,
+     "spread": 0.1,
+     "total": 138.1,
+     "home_win": 0.504,
+     "away_win": 0.496,
+     "home_name": "Nicholls Colonels",
+     "away_name": "Texas A&M-Corpus Christi Islanders"
+    },
+    {
+     "when": "Sat Dec 5, 4:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "WYO",
+     "away": "USD",
+     "neutral": false,
+     "home_pts": 80.0,
+     "away_pts": 64.8,
+     "spread": 15.1,
+     "total": 144.8,
+     "home_win": 0.896,
+     "away_win": 0.104,
+     "home_name": "Wyoming Cowboys",
+     "away_name": "San Diego Toreros"
+    },
+    {
+     "when": "Sat Dec 5, 4:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UVU",
+     "away": "SAC",
+     "neutral": false,
+     "home_pts": 84.2,
+     "away_pts": 72.3,
+     "spread": 11.9,
+     "total": 156.5,
+     "home_win": 0.84,
+     "away_win": 0.16,
+     "home_name": "Utah Valley Wolverines",
+     "away_name": "Sacramento State Hornets"
+    },
+    {
+     "when": "Sat Dec 5, 4:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UNCO",
+     "away": "EWU",
+     "neutral": false,
+     "home_pts": 80.0,
+     "away_pts": 76.0,
+     "spread": 4.0,
+     "total": 156.0,
+     "home_win": 0.629,
+     "away_win": 0.371,
+     "home_name": "Northern Colorado Bears",
+     "away_name": "Eastern Washington Eagles"
+    },
+    {
+     "when": "Sat Dec 5, 4:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "MER",
+     "away": "WOF",
+     "neutral": false,
+     "home_pts": 87.2,
+     "away_pts": 79.2,
+     "spread": 8.0,
+     "total": 166.4,
+     "home_win": 0.748,
+     "away_win": 0.252,
+     "home_name": "Mercer Bears",
+     "away_name": "Wofford Terriers"
+    },
+    {
+     "when": "Sat Dec 5, 4:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UTEP",
+     "away": "UND",
+     "neutral": false,
+     "home_pts": 78.8,
+     "away_pts": 69.4,
+     "spread": 9.4,
+     "total": 148.1,
+     "home_win": 0.783,
+     "away_win": 0.217,
+     "note": "Cancun Challenge - Campus Game",
+     "home_name": "UTEP Miners",
+     "away_name": "North Dakota Fighting Hawks"
+    },
+    {
+     "when": "Sat Dec 5, 4:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "PENN",
+     "away": "TEM",
+     "neutral": true,
+     "home_pts": 76.2,
+     "away_pts": 77.5,
+     "spread": -1.3,
+     "total": 153.7,
+     "home_win": 0.458,
+     "away_win": 0.542,
+     "note": "Big 5 Classic - Third Place Game",
+     "home_name": "Pennsylvania Quakers",
+     "away_name": "Temple Owls"
+    },
+    {
+     "when": "Sat Dec 5, 4:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "SDSU",
+     "away": "UNLV",
+     "neutral": false,
+     "home_pts": 83.1,
+     "away_pts": 72.5,
+     "spread": 10.6,
+     "total": 155.7,
+     "home_win": 0.812,
+     "away_win": 0.188,
+     "home_name": "San Diego State Aztecs",
+     "away_name": "UNLV Rebels"
+    },
+    {
+     "when": "Sat Dec 5, 4:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "BU",
+     "away": "UNH",
+     "neutral": false,
+     "home_pts": 74.1,
+     "away_pts": 66.9,
+     "spread": 7.2,
+     "total": 141.0,
+     "home_win": 0.724,
+     "away_win": 0.276,
+     "home_name": "Boston University Terriers",
+     "away_name": "New Hampshire Wildcats"
+    },
+    {
+     "when": "Sat Dec 5, 4:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "WVU",
+     "away": "VT",
+     "neutral": false,
+     "home_pts": 78.1,
+     "away_pts": 69.1,
+     "spread": 8.9,
+     "total": 147.2,
+     "home_win": 0.772,
+     "away_win": 0.228,
+     "home_name": "West Virginia Mountaineers",
+     "away_name": "Virginia Tech Hokies"
+    },
+    {
+     "when": "Sat Dec 5, 5:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "MIA",
+     "away": "STET",
+     "neutral": false,
+     "home_pts": 89.8,
+     "away_pts": 58.4,
+     "spread": 31.4,
+     "total": 148.1,
+     "home_win": 0.996,
+     "away_win": 0.004,
+     "home_name": "Miami Hurricanes",
+     "away_name": "Stetson Hatters"
+    },
+    {
+     "when": "Sat Dec 5, 5:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "MCN",
+     "away": "HCU",
+     "neutral": false,
+     "home_pts": 79.9,
+     "away_pts": 69.8,
+     "spread": 10.1,
+     "total": 149.8,
+     "home_win": 0.8,
+     "away_win": 0.2,
+     "home_name": "McNeese Cowboys",
+     "away_name": "Houston Christian Huskies"
+    },
+    {
+     "when": "Sat Dec 5, 5:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "LIP",
+     "away": "RHDS",
+     "neutral": false,
+     "home_pts": 99.1,
+     "away_pts": 60.3,
+     "spread": 38.8,
+     "total": 159.4,
+     "home_win": 0.999,
+     "away_win": 0.001,
+     "home_name": "Lipscomb Bisons",
+     "away_name": "Rhodes Lynx"
+    },
+    {
+     "when": "Sat Dec 5, 5:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "CSUB",
+     "away": "CSUN",
+     "neutral": false,
+     "home_pts": 82.4,
+     "away_pts": 81.8,
+     "spread": 0.7,
+     "total": 164.2,
+     "home_win": 0.522,
+     "away_win": 0.478,
+     "home_name": "Cal State Bakersfield Roadrunners",
+     "away_name": "Cal State Northridge Matadors"
+    },
+    {
+     "when": "Sat Dec 5, 5:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "PRST",
+     "away": "IDHO",
+     "neutral": false,
+     "home_pts": 81.6,
+     "away_pts": 70.9,
+     "spread": 10.7,
+     "total": 152.6,
+     "home_win": 0.814,
+     "away_win": 0.186,
+     "home_name": "Portland State Vikings",
+     "away_name": "Idaho Vandals"
+    },
+    {
+     "when": "Sat Dec 5, 5:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "TNTC",
+     "away": "SAM",
+     "neutral": false,
+     "home_pts": 88.9,
+     "away_pts": 78.2,
+     "spread": 10.7,
+     "total": 167.1,
+     "home_win": 0.813,
+     "away_win": 0.187,
+     "home_name": "Tennessee Tech Golden Eagles",
+     "away_name": "Samford Bulldogs"
+    },
+    {
+     "when": "Sat Dec 5, 5:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "BUF",
+     "away": "M-OH",
+     "neutral": false,
+     "home_pts": 78.8,
+     "away_pts": 81.7,
+     "spread": -2.9,
+     "total": 160.6,
+     "home_win": 0.404,
+     "away_win": 0.596,
+     "home_name": "Buffalo Bulls",
+     "away_name": "Miami (OH) RedHawks"
+    },
+    {
+     "when": "Sat Dec 5, 5:15 PM ET",
+     "label": "Sat Dec 5",
+     "home": "TROY",
+     "away": "UAB",
+     "neutral": false,
+     "home_pts": 76.8,
+     "away_pts": 73.6,
+     "spread": 3.2,
+     "total": 150.4,
+     "home_win": 0.605,
+     "away_win": 0.395,
+     "home_name": "Troy Trojans",
+     "away_name": "UAB Blazers"
+    },
+    {
+     "when": "Sat Dec 5, 5:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "HOU",
+     "away": "TXST",
+     "neutral": false,
+     "home_pts": 81.0,
+     "away_pts": 61.2,
+     "spread": 19.9,
+     "total": 142.2,
+     "home_win": 0.951,
+     "away_win": 0.049,
+     "home_name": "Houston Cougars",
+     "away_name": "Texas State Bobcats"
+    },
+    {
+     "when": "Sat Dec 5, 5:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "APSU",
+     "away": "KENN",
+     "neutral": false,
+     "home_pts": 76.9,
+     "away_pts": 78.6,
+     "spread": -1.7,
+     "total": 155.5,
+     "home_win": 0.443,
+     "away_win": 0.557,
+     "home_name": "Austin Peay Governors",
+     "away_name": "Kennesaw State Owls"
+    },
+    {
+     "when": "Sat Dec 5, 5:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "DEP",
+     "away": "SMU",
+     "neutral": false,
+     "home_pts": 78.8,
+     "away_pts": 72.7,
+     "spread": 6.1,
+     "total": 151.4,
+     "home_win": 0.695,
+     "away_win": 0.305,
+     "home_name": "DePaul Blue Demons",
+     "away_name": "SMU Mustangs"
+    },
+    {
+     "when": "Sat Dec 5, 6:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "NOLA",
+     "away": "RGV",
+     "neutral": false,
+     "home_pts": 69.5,
+     "away_pts": 80.7,
+     "spread": -11.2,
+     "total": 150.1,
+     "home_win": 0.175,
+     "away_win": 0.825,
+     "home_name": "LSU New Orleans Privateers",
+     "away_name": "UT Rio Grande Valley Vaqueros"
+    },
+    {
+     "when": "Sat Dec 5, 6:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "FAMU",
+     "away": "TNST",
+     "neutral": true,
+     "home_pts": 66.6,
+     "away_pts": 88.3,
+     "spread": -21.7,
+     "total": 154.8,
+     "home_win": 0.035,
+     "away_win": 0.965,
+     "note": "Chris Paul HBCU Classic",
+     "home_name": "Florida A&M Rattlers",
+     "away_name": "Tennessee State Tigers"
+    },
+    {
+     "when": "Sat Dec 5, 6:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "TOL",
+     "away": "KENT",
+     "neutral": false,
+     "home_pts": 80.1,
+     "away_pts": 73.8,
+     "spread": 6.3,
+     "total": 153.9,
+     "home_win": 0.701,
+     "away_win": 0.299,
+     "home_name": "Toledo Rockets",
+     "away_name": "Kent State Golden Flashes"
+    },
+    {
+     "when": "Sat Dec 5, 6:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "USU",
+     "away": "MONT",
+     "neutral": false,
+     "home_pts": 87.1,
+     "away_pts": 61.1,
+     "spread": 26.0,
+     "total": 148.2,
+     "home_win": 0.985,
+     "away_win": 0.015,
+     "home_name": "Utah State Aggies",
+     "away_name": "Montana Grizzlies"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "VILL",
+     "away": "JOES",
+     "neutral": true,
+     "home_pts": 74.8,
+     "away_pts": 68.8,
+     "spread": 6.0,
+     "total": 143.7,
+     "home_win": 0.691,
+     "away_win": 0.309,
+     "note": "Big 5 Classic - Championship",
+     "home_name": "Villanova Wildcats",
+     "away_name": "Saint Joseph's Hawks"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UNCW",
+     "away": "VAL",
+     "neutral": false,
+     "home_pts": 81.9,
+     "away_pts": 76.4,
+     "spread": 5.5,
+     "total": 158.3,
+     "home_win": 0.676,
+     "away_win": 0.324,
+     "home_name": "UNC Wilmington Seahawks",
+     "away_name": "Valparaiso Beacons"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "LAM",
+     "away": "NWST",
+     "neutral": false,
+     "home_pts": 82.0,
+     "away_pts": 66.9,
+     "spread": 15.1,
+     "total": 148.9,
+     "home_win": 0.896,
+     "away_win": 0.104,
+     "home_name": "Lamar Cardinals",
+     "away_name": "Northwestern State Demons"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "SF",
+     "away": "SDAK",
+     "neutral": false,
+     "home_pts": 77.2,
+     "away_pts": 68.1,
+     "spread": 9.1,
+     "total": 145.3,
+     "home_win": 0.775,
+     "away_win": 0.225,
+     "home_name": "San Francisco Dons",
+     "away_name": "South Dakota Coyotes"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "DUQ",
+     "away": "KC",
+     "neutral": true,
+     "home_pts": 78.0,
+     "away_pts": 68.0,
+     "spread": 10.0,
+     "total": 146.0,
+     "home_win": 0.798,
+     "away_win": 0.202,
+     "home_name": "Duquesne Dukes",
+     "away_name": "Kansas City Roos"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "MRSH",
+     "away": "BCU",
+     "neutral": false,
+     "home_pts": 82.5,
+     "away_pts": 72.3,
+     "spread": 10.2,
+     "total": 154.8,
+     "home_win": 0.801,
+     "away_win": 0.199,
+     "home_name": "Marshall Thundering Herd",
+     "away_name": "Bethune-Cookman Wildcats"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "WICH",
+     "away": "BOIS",
+     "neutral": false,
+     "home_pts": 83.6,
+     "away_pts": 78.9,
+     "spread": 4.7,
+     "total": 162.6,
+     "home_win": 0.652,
+     "away_win": 0.348,
+     "home_name": "Wichita State Shockers",
+     "away_name": "Boise State Broncos"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "ACU",
+     "away": "SDST",
+     "neutral": false,
+     "home_pts": 75.5,
+     "away_pts": 72.6,
+     "spread": 2.8,
+     "total": 148.1,
+     "home_win": 0.593,
+     "away_win": 0.407,
+     "home_name": "Abilene Christian Wildcats",
+     "away_name": "South Dakota State Jackrabbits"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "CSUF",
+     "away": "LBSU",
+     "neutral": false,
+     "home_pts": 86.9,
+     "away_pts": 77.2,
+     "spread": 9.7,
+     "total": 164.1,
+     "home_win": 0.791,
+     "away_win": 0.209,
+     "home_name": "Cal State Fullerton Titans",
+     "away_name": "Long Beach State Beach"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UALB",
+     "away": "ARMY",
+     "neutral": false,
+     "home_pts": 71.5,
+     "away_pts": 70.3,
+     "spread": 1.3,
+     "total": 141.8,
+     "home_win": 0.542,
+     "away_win": 0.458,
+     "home_name": "UAlbany Great Danes",
+     "away_name": "Army Black Knights"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "SCST",
+     "away": "CHSO",
+     "neutral": false,
+     "home_pts": 71.6,
+     "away_pts": 77.0,
+     "spread": -5.5,
+     "total": 148.6,
+     "home_win": 0.323,
+     "away_win": 0.677,
+     "home_name": "South Carolina State Bulldogs",
+     "away_name": "Charleston Southern Buccaneers"
+    },
+    {
+     "when": "Sat Dec 5, 7:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "BC",
+     "away": "UML",
+     "neutral": false,
+     "home_pts": 74.3,
+     "away_pts": 63.9,
+     "spread": 10.3,
+     "total": 138.2,
+     "home_win": 0.806,
+     "away_win": 0.194,
+     "home_name": "Boston College Eagles",
+     "away_name": "UMass Lowell River Hawks"
+    },
+    {
+     "when": "Sat Dec 5, 8:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "SFA",
+     "away": "ETAM",
+     "neutral": false,
+     "home_pts": 82.2,
+     "away_pts": 64.8,
+     "spread": 17.5,
+     "total": 147.0,
+     "home_win": 0.927,
+     "away_win": 0.073,
+     "home_name": "Stephen F. Austin Lumberjacks",
+     "away_name": "East Texas A&M Lions"
+    },
+    {
+     "when": "Sat Dec 5, 8:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "BEL",
+     "away": "MTSU",
+     "neutral": false,
+     "home_pts": 75.5,
+     "away_pts": 68.8,
+     "spread": 6.6,
+     "total": 144.3,
+     "home_win": 0.71,
+     "away_win": 0.29,
+     "home_name": "Belmont Bruins",
+     "away_name": "Middle Tennessee Blue Raiders"
+    },
+    {
+     "when": "Sat Dec 5, 8:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "PEPP",
+     "away": "FGCU",
+     "neutral": false,
+     "home_pts": 81.6,
+     "away_pts": 74.7,
+     "spread": 6.9,
+     "total": 156.2,
+     "home_win": 0.717,
+     "away_win": 0.283,
+     "home_name": "Pepperdine Waves",
+     "away_name": "Florida Gulf Coast Eagles"
+    },
+    {
+     "when": "Sat Dec 5, 8:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "NAU",
+     "away": "MTST",
+     "neutral": false,
+     "home_pts": 66.7,
+     "away_pts": 76.7,
+     "spread": -10.0,
+     "total": 143.5,
+     "home_win": 0.203,
+     "away_win": 0.797,
+     "home_name": "Northern Arizona Lumberjacks",
+     "away_name": "Montana State Bobcats"
+    },
+    {
+     "when": "Sat Dec 5, 8:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "GCU",
+     "away": "SCU",
+     "neutral": false,
+     "home_pts": 82.6,
+     "away_pts": 77.9,
+     "spread": 4.7,
+     "total": 160.5,
+     "home_win": 0.651,
+     "away_win": 0.349,
+     "home_name": "Grand Canyon Lopes",
+     "away_name": "Santa Clara Broncos"
+    },
+    {
+     "when": "Sat Dec 5, 8:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "ISU",
+     "away": "PUR",
+     "neutral": false,
+     "home_pts": 73.4,
+     "away_pts": 66.1,
+     "spread": 7.3,
+     "total": 139.5,
+     "home_win": 0.728,
+     "away_win": 0.272,
+     "home_name": "Iowa State Cyclones",
+     "away_name": "Purdue Boilermakers"
+    },
+    {
+     "when": "Sat Dec 5, 8:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "CIN",
+     "away": "XAV",
+     "neutral": false,
+     "home_pts": 78.1,
+     "away_pts": 70.6,
+     "spread": 7.5,
+     "total": 148.7,
+     "home_win": 0.734,
+     "away_win": 0.266,
+     "note": "Crosstown Shootout",
+     "home_name": "Cincinnati Bearcats",
+     "away_name": "Xavier Musketeers"
+    },
+    {
+     "when": "Sat Dec 5, 8:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "HOW",
+     "away": "HAMP",
+     "neutral": true,
+     "home_pts": 72.3,
+     "away_pts": 64.0,
+     "spread": 8.3,
+     "total": 136.3,
+     "home_win": 0.755,
+     "away_win": 0.245,
+     "note": "Chris Paul HBCU Classic",
+     "home_name": "Howard Bison",
+     "away_name": "Hampton Pirates"
+    },
+    {
+     "when": "Sat Dec 5, 8:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "ORST",
+     "away": "USM",
+     "neutral": false,
+     "home_pts": 87.1,
+     "away_pts": 72.2,
+     "spread": 14.9,
+     "total": 159.4,
+     "home_win": 0.893,
+     "away_win": 0.107,
+     "home_name": "Oregon State Beavers",
+     "away_name": "Southern Miss Golden Eagles"
+    },
+    {
+     "when": "Sat Dec 5, 8:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "SUU",
+     "away": "WEB",
+     "neutral": false,
+     "home_pts": 87.6,
+     "away_pts": 78.7,
+     "spread": 9.0,
+     "total": 166.3,
+     "home_win": 0.773,
+     "away_win": 0.227,
+     "home_name": "Southern Utah Thunderbirds",
+     "away_name": "Weber State Wildcats"
+    },
+    {
+     "when": "Sat Dec 5, 9:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UCR",
+     "away": "CBU",
+     "neutral": false,
+     "home_pts": 74.1,
+     "away_pts": 65.4,
+     "spread": 8.8,
+     "total": 139.5,
+     "home_win": 0.767,
+     "away_win": 0.233,
+     "home_name": "UC Riverside Highlanders",
+     "away_name": "California Baptist Lancers"
+    },
+    {
+     "when": "Sat Dec 5, 9:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UCSB",
+     "away": "CP",
+     "neutral": false,
+     "home_pts": 86.0,
+     "away_pts": 71.0,
+     "spread": 15.0,
+     "total": 157.0,
+     "home_win": 0.894,
+     "away_win": 0.106,
+     "home_name": "UC Santa Barbara Gauchos",
+     "away_name": "Cal Poly Mustangs"
+    },
+    {
+     "when": "Sat Dec 5, 9:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UTU",
+     "away": "IDST",
+     "neutral": false,
+     "home_pts": 79.6,
+     "away_pts": 75.3,
+     "spread": 4.3,
+     "total": 154.8,
+     "home_win": 0.64,
+     "away_win": 0.36,
+     "home_name": "Utah Tech Trailblazers",
+     "away_name": "Idaho State Bengals"
+    },
+    {
+     "when": "Sat Dec 5, 9:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "SJSU",
+     "away": "SEA",
+     "neutral": false,
+     "home_pts": 71.8,
+     "away_pts": 75.4,
+     "spread": -3.5,
+     "total": 147.2,
+     "home_win": 0.384,
+     "away_win": 0.616,
+     "home_name": "San Jos\u00e9 State Spartans",
+     "away_name": "Seattle U Redhawks"
+    },
+    {
+     "when": "Sat Dec 5, 10:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UCI",
+     "away": "UCSD",
+     "neutral": false,
+     "home_pts": 83.4,
+     "away_pts": 71.5,
+     "spread": 11.9,
+     "total": 155.0,
+     "home_win": 0.839,
+     "away_win": 0.161,
+     "home_name": "UC Irvine Anteaters",
+     "away_name": "UC San Diego Tritons"
+    },
+    {
+     "when": "Sat Dec 5, 10:00 PM ET",
+     "label": "Sat Dec 5",
+     "home": "COLO",
+     "away": "CSU",
+     "neutral": false,
+     "home_pts": 78.5,
+     "away_pts": 73.2,
+     "spread": 5.3,
+     "total": 151.8,
+     "home_win": 0.671,
+     "away_win": 0.329,
+     "home_name": "Colorado Buffaloes",
+     "away_name": "Colorado State Rams"
+    },
+    {
+     "when": "Sat Dec 5, 11:30 PM ET",
+     "label": "Sat Dec 5",
+     "home": "UCLA",
+     "away": "GONZ",
+     "neutral": true,
+     "home_pts": 76.5,
+     "away_pts": 75.6,
+     "spread": 0.9,
+     "total": 152.1,
+     "home_win": 0.531,
+     "away_win": 0.469,
+     "home_name": "UCLA Bruins",
+     "away_name": "Gonzaga Bulldogs"
+    },
+    {
+     "when": "Sun Dec 6, 12:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "FLA",
+     "away": "UVM",
+     "neutral": false,
+     "home_pts": 90.6,
+     "away_pts": 62.4,
+     "spread": 28.2,
+     "total": 153.0,
+     "home_win": 0.991,
+     "away_win": 0.009,
+     "home_name": "Florida Gators",
+     "away_name": "Vermont Catamounts"
+    },
+    {
+     "when": "Sun Dec 6, 12:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "OSU",
+     "away": "MD",
+     "neutral": false,
+     "home_pts": 83.9,
+     "away_pts": 71.3,
+     "spread": 12.6,
+     "total": 155.2,
+     "home_win": 0.854,
+     "away_win": 0.146,
+     "home_name": "Ohio State Buckeyes",
+     "away_name": "Maryland Terrapins"
+    },
+    {
+     "when": "Sun Dec 6, 12:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "SC",
+     "away": "UTM",
+     "neutral": false,
+     "home_pts": 74.7,
+     "away_pts": 65.8,
+     "spread": 8.9,
+     "total": 140.5,
+     "home_win": 0.772,
+     "away_win": 0.228,
+     "home_name": "South Carolina Gamecocks",
+     "away_name": "UT Martin Skyhawks"
+    },
+    {
+     "when": "Sun Dec 6, 1:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "MRMK",
+     "away": "FAIR",
+     "neutral": false,
+     "home_pts": 67.0,
+     "away_pts": 58.9,
+     "spread": 8.1,
+     "total": 125.9,
+     "home_win": 0.749,
+     "away_win": 0.251,
+     "home_name": "Merrimack Warriors",
+     "away_name": "Fairfield Stags"
+    },
+    {
+     "when": "Sun Dec 6, 1:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "INST",
+     "away": "USI",
+     "neutral": false,
+     "home_pts": 78.9,
+     "away_pts": 65.4,
+     "spread": 13.6,
+     "total": 144.3,
+     "home_win": 0.871,
+     "away_win": 0.129,
+     "home_name": "Indiana State Sycamores",
+     "away_name": "Southern Indiana Screaming Eagles"
+    },
+    {
+     "when": "Sun Dec 6, 1:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "IONA",
+     "away": "MRST",
+     "neutral": false,
+     "home_pts": 65.4,
+     "away_pts": 62.7,
+     "spread": 2.7,
+     "total": 128.1,
+     "home_win": 0.59,
+     "away_win": 0.41,
+     "home_name": "Iona Gaels",
+     "away_name": "Marist Red Foxes"
+    },
+    {
+     "when": "Sun Dec 6, 1:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "NE",
+     "away": "PRIN",
+     "neutral": false,
+     "home_pts": 75.4,
+     "away_pts": 74.0,
+     "spread": 1.4,
+     "total": 149.4,
+     "home_win": 0.545,
+     "away_win": 0.455,
+     "home_name": "Northeastern Huskies",
+     "away_name": "Princeton Tigers"
+    },
+    {
+     "when": "Sun Dec 6, 1:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "CAN",
+     "away": "MSM",
+     "neutral": false,
+     "home_pts": 71.1,
+     "away_pts": 68.3,
+     "spread": 2.7,
+     "total": 139.4,
+     "home_win": 0.59,
+     "away_win": 0.41,
+     "home_name": "Canisius Golden Griffins",
+     "away_name": "Mount St. Mary's Mountaineers"
+    },
+    {
+     "when": "Sun Dec 6, 1:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "CLEM",
+     "away": "LEM",
+     "neutral": false,
+     "home_pts": 80.9,
+     "away_pts": 61.8,
+     "spread": 19.1,
+     "total": 142.7,
+     "home_win": 0.944,
+     "away_win": 0.056,
+     "home_name": "Clemson Tigers",
+     "away_name": "Le Moyne Dolphins"
+    },
+    {
+     "when": "Sun Dec 6, 1:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "UCF",
+     "away": "AMER",
+     "neutral": false,
+     "home_pts": 85.4,
+     "away_pts": 70.9,
+     "spread": 14.5,
+     "total": 156.3,
+     "home_win": 0.886,
+     "away_win": 0.114,
+     "home_name": "UCF Knights",
+     "away_name": "American University Eagles"
+    },
+    {
+     "when": "Sun Dec 6, 1:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "MASS",
+     "away": "WAKE",
+     "neutral": true,
+     "home_pts": 70.1,
+     "away_pts": 79.1,
+     "spread": -9.0,
+     "total": 149.3,
+     "home_win": 0.227,
+     "away_win": 0.773,
+     "note": "2026 MGM Springfield Basketball Hall of Fame Classic",
+     "home_name": "Massachusetts Minutemen",
+     "away_name": "Wake Forest Demon Deacons"
+    },
+    {
+     "when": "Sun Dec 6, 2:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "CLT",
+     "away": "UNA",
+     "neutral": false,
+     "home_pts": 82.6,
+     "away_pts": 61.6,
+     "spread": 21.0,
+     "total": 144.2,
+     "home_win": 0.96,
+     "away_win": 0.04,
+     "home_name": "Charlotte 49ers",
+     "away_name": "North Alabama Lions"
+    },
+    {
+     "when": "Sun Dec 6, 2:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "COFC",
+     "away": "DAV",
+     "neutral": false,
+     "home_pts": 70.6,
+     "away_pts": 73.0,
+     "spread": -2.4,
+     "total": 143.7,
+     "home_win": 0.421,
+     "away_win": 0.579,
+     "home_name": "Charleston Cougars",
+     "away_name": "Davidson Wildcats"
+    },
+    {
+     "when": "Sun Dec 6, 2:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "SPU",
+     "away": "SHU",
+     "neutral": false,
+     "home_pts": 72.8,
+     "away_pts": 70.9,
+     "spread": 1.8,
+     "total": 143.7,
+     "home_win": 0.561,
+     "away_win": 0.439,
+     "home_name": "Saint Peter's Peacocks",
+     "away_name": "Sacred Heart Pioneers"
+    },
+    {
+     "when": "Sun Dec 6, 2:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "QUIN",
+     "away": "SIE",
+     "neutral": false,
+     "home_pts": 78.7,
+     "away_pts": 80.2,
+     "spread": -1.5,
+     "total": 158.9,
+     "home_win": 0.45,
+     "away_win": 0.55,
+     "home_name": "Quinnipiac Bobcats",
+     "away_name": "Siena Saints"
+    },
+    {
+     "when": "Sun Dec 6, 2:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "NIA",
+     "away": "RID",
+     "neutral": false,
+     "home_pts": 76.1,
+     "away_pts": 68.1,
+     "spread": 8.0,
+     "total": 144.2,
+     "home_win": 0.748,
+     "away_win": 0.252,
+     "home_name": "Niagara Purple Eagles",
+     "away_name": "Rider Broncs"
+    },
+    {
+     "when": "Sun Dec 6, 2:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "UNCA",
+     "away": "AL",
+     "neutral": false,
+     "home_pts": 96.0,
+     "away_pts": 58.0,
+     "spread": 38.1,
+     "total": 154.0,
+     "home_win": 0.999,
+     "away_win": 0.001,
+     "home_name": "UNC Asheville Bulldogs",
+     "away_name": "Alice Lloyd Eagles"
+    },
+    {
+     "when": "Sun Dec 6, 2:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "ELON",
+     "away": "NCW",
+     "neutral": false,
+     "home_pts": 97.2,
+     "away_pts": 55.2,
+     "spread": 42.1,
+     "total": 152.4,
+     "home_win": 1.0,
+     "away_win": 0.0,
+     "home_name": "Elon Phoenix",
+     "away_name": "North Carolina Wesleyan Battling Bishops"
+    },
+    {
+     "when": "Sun Dec 6, 2:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "HPU",
+     "away": "WPEA",
+     "neutral": false,
+     "home_pts": 104.2,
+     "away_pts": 49.7,
+     "spread": 54.5,
+     "total": 154.0,
+     "home_win": 1.0,
+     "away_win": 0.0,
+     "home_name": "High Point Panthers",
+     "away_name": "William Peace Pacers"
+    },
+    {
+     "when": "Sun Dec 6, 2:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "DART",
+     "away": "UMMA",
+     "neutral": false,
+     "home_pts": 100.9,
+     "away_pts": 60.4,
+     "spread": 40.5,
+     "total": 161.3,
+     "home_win": 1.0,
+     "away_win": 0.0,
+     "home_name": "Dartmouth Big Green",
+     "away_name": "Maine Maritime Mariners"
+    },
+    {
+     "when": "Sun Dec 6, 2:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "TULN",
+     "away": "UL",
+     "neutral": false,
+     "home_pts": 69.5,
+     "away_pts": 60.5,
+     "spread": 9.0,
+     "total": 130.0,
+     "home_win": 0.773,
+     "away_win": 0.227,
+     "home_name": "Tulane Green Wave",
+     "away_name": "Louisiana Ragin' Cajuns"
+    },
+    {
+     "when": "Sun Dec 6, 2:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "AF",
+     "away": "NAVY",
+     "neutral": false,
+     "home_pts": 73.8,
+     "away_pts": 72.9,
+     "spread": 0.9,
+     "total": 146.7,
+     "home_win": 0.528,
+     "away_win": 0.472,
+     "home_name": "Air Force Falcons",
+     "away_name": "Navy Midshipmen"
+    },
+    {
+     "when": "Sun Dec 6, 2:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "SLU",
+     "away": "SEMO",
+     "neutral": false,
+     "home_pts": 93.9,
+     "away_pts": 69.7,
+     "spread": 24.2,
+     "total": 163.6,
+     "home_win": 0.978,
+     "away_win": 0.022,
+     "home_name": "Saint Louis Billikens",
+     "away_name": "Southeast Missouri State Redhawks"
+    },
+    {
+     "when": "Sun Dec 6, 3:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "ARST",
+     "away": "LR",
+     "neutral": false,
+     "home_pts": 90.6,
+     "away_pts": 77.5,
+     "spread": 13.1,
+     "total": 168.1,
+     "home_win": 0.863,
+     "away_win": 0.137,
+     "home_name": "Arkansas State Red Wolves",
+     "away_name": "Little Rock Trojans"
+    },
+    {
+     "when": "Sun Dec 6, 3:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "UIC",
+     "away": "CSJ",
+     "neutral": false,
+     "home_pts": 95.3,
+     "away_pts": 50.5,
+     "spread": 44.8,
+     "total": 145.9,
+     "home_win": 1.0,
+     "away_win": 0.0,
+     "home_name": "UIC Flames",
+     "away_name": "Calumet St. Joseph Crimson Wave"
+    },
+    {
+     "when": "Sun Dec 6, 3:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "UNC",
+     "away": "BTLR",
+     "neutral": false,
+     "home_pts": 80.6,
+     "away_pts": 73.1,
+     "spread": 7.5,
+     "total": 153.6,
+     "home_win": 0.734,
+     "away_win": 0.266,
+     "home_name": "North Carolina Tar Heels",
+     "away_name": "Butler Bulldogs"
+    },
+    {
+     "when": "Sun Dec 6, 3:30 PM ET",
+     "label": "Sun Dec 6",
+     "home": "CCSU",
+     "away": "BRWN",
+     "neutral": true,
+     "home_pts": 66.6,
+     "away_pts": 67.2,
+     "spread": -0.6,
+     "total": 133.9,
+     "home_win": 0.481,
+     "away_win": 0.519,
+     "note": "Basketball Hall of Fame Classic",
+     "home_name": "Central Connecticut Blue Devils",
+     "away_name": "Brown Bears"
+    },
+    {
+     "when": "Sun Dec 6, 4:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "WSU",
+     "away": "NDSU",
+     "neutral": false,
+     "home_pts": 83.7,
+     "away_pts": 72.5,
+     "spread": 11.2,
+     "total": 156.3,
+     "home_win": 0.824,
+     "away_win": 0.176,
+     "home_name": "Washington State Cougars",
+     "away_name": "North Dakota State Bison"
+    },
+    {
+     "when": "Sun Dec 6, 4:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "JXST",
+     "away": "LT",
+     "neutral": false,
+     "home_pts": 68.4,
+     "away_pts": 65.0,
+     "spread": 3.4,
+     "total": 133.4,
+     "home_win": 0.611,
+     "away_win": 0.389,
+     "home_name": "Jacksonville State Gamecocks",
+     "away_name": "Louisiana Tech Bulldogs"
+    },
+    {
+     "when": "Sun Dec 6, 4:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "UNT",
+     "away": "MVSU",
+     "neutral": false,
+     "home_pts": 81.4,
+     "away_pts": 57.3,
+     "spread": 24.1,
+     "total": 138.7,
+     "home_win": 0.978,
+     "away_win": 0.022,
+     "home_name": "North Texas Mean Green",
+     "away_name": "Mississippi Valley State Delta Devils"
+    },
+    {
+     "when": "Sun Dec 6, 4:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "JMU",
+     "away": "LONG",
+     "neutral": false,
+     "home_pts": 83.8,
+     "away_pts": 73.4,
+     "spread": 10.5,
+     "total": 157.2,
+     "home_win": 0.808,
+     "away_win": 0.192,
+     "home_name": "James Madison Dukes",
+     "away_name": "Longwood Lancers"
+    },
+    {
+     "when": "Sun Dec 6, 4:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "TA&M",
+     "away": "UAPB",
+     "neutral": false,
+     "home_pts": 105.0,
+     "away_pts": 62.4,
+     "spread": 42.5,
+     "total": 167.4,
+     "home_win": 1.0,
+     "away_win": 0.0,
+     "home_name": "Texas A&M Aggies",
+     "away_name": "Arkansas-Pine Bluff Golden Lions"
+    },
+    {
+     "when": "Sun Dec 6, 4:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "AUB",
+     "away": "EKU",
+     "neutral": false,
+     "home_pts": 90.8,
+     "away_pts": 66.8,
+     "spread": 24.1,
+     "total": 157.6,
+     "home_win": 0.978,
+     "away_win": 0.022,
+     "home_name": "Auburn Tigers",
+     "away_name": "Eastern Kentucky Colonels"
+    },
+    {
+     "when": "Sun Dec 6, 4:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "GT",
+     "away": "MUR",
+     "neutral": true,
+     "home_pts": 77.8,
+     "away_pts": 87.7,
+     "spread": -9.9,
+     "total": 165.5,
+     "home_win": 0.204,
+     "away_win": 0.796,
+     "note": "Bad Boy Mowers Series",
+     "home_name": "Georgia Tech Yellow Jackets",
+     "away_name": "Murray State Racers"
+    },
+    {
+     "when": "Sun Dec 6, 4:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "STAN",
+     "away": "PAC",
+     "neutral": false,
+     "home_pts": 69.7,
+     "away_pts": 60.1,
+     "spread": 9.6,
+     "total": 129.9,
+     "home_win": 0.789,
+     "away_win": 0.211,
+     "home_name": "Stanford Cardinal",
+     "away_name": "Pacific Tigers"
+    },
+    {
+     "when": "Sun Dec 6, 5:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "MIZ",
+     "away": "KU",
+     "neutral": true,
+     "home_pts": 73.4,
+     "away_pts": 79.4,
+     "spread": -6.0,
+     "total": 152.8,
+     "home_win": 0.309,
+     "away_win": 0.691,
+     "home_name": "Missouri Tigers",
+     "away_name": "Kansas Jayhawks"
+    },
+    {
+     "when": "Sun Dec 6, 5:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "NHVN",
+     "away": "MEC",
+     "neutral": false,
+     "home_pts": 86.7,
+     "away_pts": 50.5,
+     "spread": 36.2,
+     "total": 137.1,
+     "home_win": 0.999,
+     "away_win": 0.001,
+     "home_name": "New Haven Chargers",
+     "away_name": "Medgar Evers Cougars"
+    },
+    {
+     "when": "Sun Dec 6, 6:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "WGA",
+     "away": "LIFE",
+     "neutral": false,
+     "home_pts": 95.3,
+     "away_pts": 61.2,
+     "spread": 34.1,
+     "total": 156.5,
+     "home_win": 0.998,
+     "away_win": 0.002,
+     "home_name": "West Georgia Wolves",
+     "away_name": "Life University Running Eagles"
+    },
+    {
+     "when": "Sun Dec 6, 7:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "TENN",
+     "away": "NCSU",
+     "neutral": true,
+     "home_pts": 74.7,
+     "away_pts": 71.1,
+     "spread": 3.6,
+     "total": 145.7,
+     "home_win": 0.619,
+     "away_win": 0.381,
+     "note": "Bad Boy Mowers Series",
+     "home_name": "Tennessee Volunteers",
+     "away_name": "NC State Wolfpack"
+    },
+    {
+     "when": "Sun Dec 6, 7:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "MOST",
+     "away": "TLSA",
+     "neutral": false,
+     "home_pts": 65.9,
+     "away_pts": 80.0,
+     "spread": -14.0,
+     "total": 145.9,
+     "home_win": 0.121,
+     "away_win": 0.879,
+     "home_name": "Missouri State Bears",
+     "away_name": "Tulsa Golden Hurricane"
+    },
+    {
+     "when": "Sun Dec 6, 8:00 PM ET",
+     "label": "Sun Dec 6",
+     "home": "CAL",
+     "away": "VAN",
+     "neutral": false,
+     "home_pts": 72.3,
+     "away_pts": 82.8,
+     "spread": -10.5,
+     "total": 155.1,
+     "home_win": 0.191,
+     "away_win": 0.809,
+     "home_name": "California Golden Bears",
+     "away_name": "Vanderbilt Commodores"
+    }
+   ],
+   "ratings": [
+    {
+     "team": "ILL",
+     "off": 24.4,
+     "def": 6.5,
+     "net": 30.9
+    },
+    {
+     "team": "HOU",
+     "off": 8.6,
+     "def": 17.3,
+     "net": 25.9
+    },
+    {
+     "team": "DUKE",
+     "off": 10.9,
+     "def": 13.9,
+     "net": 24.7
+    },
+    {
+     "team": "VAN",
+     "off": 12.6,
+     "def": 10.5,
+     "net": 23.1
+    },
+    {
+     "team": "CONN",
+     "off": 8.0,
+     "def": 14.4,
+     "net": 22.4
+    },
+    {
+     "team": "ARIZ",
+     "off": 14.8,
+     "def": 7.0,
+     "net": 21.9
+    },
+    {
+     "team": "SJU",
+     "off": 14.4,
+     "def": 7.5,
+     "net": 21.9
+    },
+    {
+     "team": "MIA",
+     "off": 10.0,
+     "def": 11.3,
+     "net": 21.3
+    },
+    {
+     "team": "FLA",
+     "off": 12.0,
+     "def": 8.7,
+     "net": 20.8
+    },
+    {
+     "team": "KU",
+     "off": 10.6,
+     "def": 9.5,
+     "net": 20.1
+    },
+    {
+     "team": "USU",
+     "off": 12.9,
+     "def": 6.9,
+     "net": 19.9
+    },
+    {
+     "team": "MSU",
+     "off": 9.0,
+     "def": 10.3,
+     "net": 19.3
+    },
+    {
+     "team": "UCLA",
+     "off": 8.7,
+     "def": 10.6,
+     "net": 19.3
+    },
+    {
+     "team": "TEX",
+     "off": 11.6,
+     "def": 7.2,
+     "net": 18.9
+    },
+    {
+     "team": "NEB",
+     "off": 8.1,
+     "def": 10.5,
+     "net": 18.6
+    },
+    {
+     "team": "IOWA",
+     "off": 5.0,
+     "def": 13.5,
+     "net": 18.5
+    },
+    {
+     "team": "GONZ",
+     "off": 11.1,
+     "def": 7.3,
+     "net": 18.4
+    },
+    {
+     "team": "LOU",
+     "off": 12.1,
+     "def": 6.3,
+     "net": 18.4
+    },
+    {
+     "team": "UVA",
+     "off": 10.1,
+     "def": 8.3,
+     "net": 18.4
+    },
+    {
+     "team": "ISU",
+     "off": 5.4,
+     "def": 12.8,
+     "net": 18.2
+    },
+    {
+     "team": "MICH",
+     "off": 14.0,
+     "def": 4.2,
+     "net": 18.2
+    },
+    {
+     "team": "TTU",
+     "off": 3.8,
+     "def": 14.3,
+     "net": 18.1
+    },
+    {
+     "team": "TENN",
+     "off": 3.6,
+     "def": 13.6,
+     "net": 17.2
+    },
+    {
+     "team": "BYU",
+     "off": 13.5,
+     "def": 3.1,
+     "net": 16.5
+    },
+    {
+     "team": "MISS",
+     "off": 5.6,
+     "def": 10.9,
+     "net": 16.5
+    },
+    {
+     "team": "IU",
+     "off": 8.6,
+     "def": 7.7,
+     "net": 16.4
+    },
+    {
+     "team": "TA&M",
+     "off": 14.7,
+     "def": 1.3,
+     "net": 16.1
+    },
+    {
+     "team": "WVU",
+     "off": 3.7,
+     "def": 12.4,
+     "net": 16.1
+    },
+    {
+     "team": "USC",
+     "off": 9.9,
+     "def": 6.0,
+     "net": 15.9
+    },
+    {
+     "team": "AUB",
+     "off": 9.1,
+     "def": 6.8,
+     "net": 15.8
+    },
+    {
+     "team": "ARK",
+     "off": 11.8,
+     "def": 3.8,
+     "net": 15.6
+    },
+    {
+     "team": "TCU",
+     "off": 10.9,
+     "def": 4.7,
+     "net": 15.6
+    },
+    {
+     "team": "ALA",
+     "off": 17.3,
+     "def": -1.9,
+     "net": 15.4
+    },
+    {
+     "team": "OSU",
+     "off": 9.4,
+     "def": 5.9,
+     "net": 15.3
+    },
+    {
+     "team": "PUR",
+     "off": 5.8,
+     "def": 9.3,
+     "net": 15.1
+    },
+    {
+     "team": "OKST",
+     "off": 11.9,
+     "def": 3.0,
+     "net": 14.9
+    },
+    {
+     "team": "SLU",
+     "off": 12.5,
+     "def": 2.4,
+     "net": 14.9
+    },
+    {
+     "team": "BAY",
+     "off": 7.4,
+     "def": 7.2,
+     "net": 14.6
+    },
+    {
+     "team": "CIN",
+     "off": 4.2,
+     "def": 10.2,
+     "net": 14.4
+    },
+    {
+     "team": "LSU",
+     "off": 10.9,
+     "def": 3.4,
+     "net": 14.3
+    },
+    {
+     "team": "MARQ",
+     "off": 3.1,
+     "def": 11.2,
+     "net": 14.3
+    },
+    {
+     "team": "PITT",
+     "off": 5.5,
+     "def": 8.8,
+     "net": 14.3
+    },
+    {
+     "team": "MIZ",
+     "off": 7.8,
+     "def": 6.3,
+     "net": 14.1
+    },
+    {
+     "team": "SMC",
+     "off": 9.8,
+     "def": 4.3,
+     "net": 14.1
+    },
+    {
+     "team": "UNC",
+     "off": 6.8,
+     "def": 7.3,
+     "net": 14.1
+    },
+    {
+     "team": "USF",
+     "off": 11.3,
+     "def": 2.6,
+     "net": 13.9
+    },
+    {
+     "team": "NCSU",
+     "off": 9.5,
+     "def": 4.1,
+     "net": 13.6
+    },
+    {
+     "team": "FSU",
+     "off": 11.7,
+     "def": 1.5,
+     "net": 13.2
+    },
+    {
+     "team": "WIS",
+     "off": 7.2,
+     "def": 5.8,
+     "net": 13.0
+    },
+    {
+     "team": "HALL",
+     "off": 0.7,
+     "def": 12.0,
+     "net": 12.8
+    },
+    {
+     "team": "DEP",
+     "off": 1.5,
+     "def": 11.2,
+     "net": 12.7
+    },
+    {
+     "team": "CREI",
+     "off": 8.8,
+     "def": 3.7,
+     "net": 12.5
+    },
+    {
+     "team": "MINN",
+     "off": 1.2,
+     "def": 11.3,
+     "net": 12.5
+    },
+    {
+     "team": "SDSU",
+     "off": 5.7,
+     "def": 6.8,
+     "net": 12.5
+    },
+    {
+     "team": "UGA",
+     "off": 11.0,
+     "def": 1.5,
+     "net": 12.5
+    },
+    {
+     "team": "VCU",
+     "off": 7.9,
+     "def": 4.4,
+     "net": 12.3
+    },
+    {
+     "team": "UNM",
+     "off": 8.4,
+     "def": 3.8,
+     "net": 12.2
+    },
+    {
+     "team": "WICH",
+     "off": 6.6,
+     "def": 5.2,
+     "net": 11.8
+    },
+    {
+     "team": "HPU",
+     "off": 5.6,
+     "def": 6.0,
+     "net": 11.6
+    },
+    {
+     "team": "VILL",
+     "off": 3.7,
+     "def": 7.8,
+     "net": 11.4
+    },
+    {
+     "team": "VT",
+     "off": 8.5,
+     "def": 2.9,
+     "net": 11.4
+    },
+    {
+     "team": "BOIS",
+     "off": 11.1,
+     "def": 0.2,
+     "net": 11.3
+    },
+    {
+     "team": "UK",
+     "off": 7.0,
+     "def": 4.2,
+     "net": 11.2
+    },
+    {
+     "team": "XAV",
+     "off": 7.8,
+     "def": 3.3,
+     "net": 11.1
+    },
+    {
+     "team": "GCU",
+     "off": 5.7,
+     "def": 5.3,
+     "net": 11.0
+    },
+    {
+     "team": "BTLR",
+     "off": 7.3,
+     "def": 3.5,
+     "net": 10.8
+    },
+    {
+     "team": "SMU",
+     "off": 10.8,
+     "def": -0.0,
+     "net": 10.8
+    },
+    {
+     "team": "WYO",
+     "off": 3.0,
+     "def": 7.8,
+     "net": 10.7
+    },
+    {
+     "team": "ND",
+     "off": 7.7,
+     "def": 2.9,
+     "net": 10.6
+    },
+    {
+     "team": "SCU",
+     "off": 10.2,
+     "def": 0.4,
+     "net": 10.6
+    },
+    {
+     "team": "TLSA",
+     "off": 5.7,
+     "def": 4.7,
+     "net": 10.4
+    },
+    {
+     "team": "WAKE",
+     "off": 5.6,
+     "def": 4.8,
+     "net": 10.4
+    },
+    {
+     "team": "TXST",
+     "off": 5.4,
+     "def": 4.9,
+     "net": 10.2
+    },
+    {
+     "team": "PROV",
+     "off": 3.9,
+     "def": 5.9,
+     "net": 9.8
+    },
+    {
+     "team": "RUTG",
+     "off": 7.0,
+     "def": 2.6,
+     "net": 9.6
+    },
+    {
+     "team": "ORE",
+     "off": 5.7,
+     "def": 3.8,
+     "net": 9.5
+    },
+    {
+     "team": "MUR",
+     "off": 8.2,
+     "def": 1.2,
+     "net": 9.4
+    },
+    {
+     "team": "GW",
+     "off": 4.8,
+     "def": 4.5,
+     "net": 9.3
+    },
+    {
+     "team": "NEV",
+     "off": 3.4,
+     "def": 5.9,
+     "net": 9.3
+    },
+    {
+     "team": "SYR",
+     "off": 4.4,
+     "def": 4.8,
+     "net": 9.2
+    },
+    {
+     "team": "GTWN",
+     "off": 6.8,
+     "def": 2.2,
+     "net": 8.9
+    },
+    {
+     "team": "UCF",
+     "off": 9.2,
+     "def": -0.3,
+     "net": 8.9
+    },
+    {
+     "team": "MEM",
+     "off": 7.8,
+     "def": 1.1,
+     "net": 8.8
+    },
+    {
+     "team": "MSST",
+     "off": 5.1,
+     "def": 3.7,
+     "net": 8.8
+    },
+    {
+     "team": "SC",
+     "off": 1.7,
+     "def": 6.9,
+     "net": 8.6
+    },
+    {
+     "team": "DAV",
+     "off": -2.6,
+     "def": 11.1,
+     "net": 8.5
+    },
+    {
+     "team": "GMU",
+     "off": -1.9,
+     "def": 10.4,
+     "net": 8.5
+    },
+    {
+     "team": "ILST",
+     "off": 4.6,
+     "def": 3.9,
+     "net": 8.5
+    },
+    {
+     "team": "STAN",
+     "off": -0.7,
+     "def": 9.2,
+     "net": 8.5
+    },
+    {
+     "team": "CAL",
+     "off": 5.6,
+     "def": 2.9,
+     "net": 8.4
+    },
+    {
+     "team": "ASU",
+     "off": 4.8,
+     "def": 3.3,
+     "net": 8.1
+    },
+    {
+     "team": "ORST",
+     "off": 6.2,
+     "def": 1.8,
+     "net": 8.0
+    },
+    {
+     "team": "COLO",
+     "off": 4.5,
+     "def": 3.1,
+     "net": 7.6
+    },
+    {
+     "team": "OU",
+     "off": 3.4,
+     "def": 4.1,
+     "net": 7.5
+    },
+    {
+     "team": "CLEM",
+     "off": 0.9,
+     "def": 6.3,
+     "net": 7.2
+    },
+    {
+     "team": "SEA",
+     "off": -0.0,
+     "def": 7.3,
+     "net": 7.2
+    },
+    {
+     "team": "WASH",
+     "off": 2.5,
+     "def": 4.5,
+     "net": 7.0
+    },
+    {
+     "team": "MD",
+     "off": 4.1,
+     "def": 2.8,
+     "net": 6.9
+    },
+    {
+     "team": "MTST",
+     "off": 1.8,
+     "def": 5.0,
+     "net": 6.8
+    },
+    {
+     "team": "BC",
+     "off": -2.4,
+     "def": 8.9,
+     "net": 6.5
+    },
+    {
+     "team": "AKR",
+     "off": 4.3,
+     "def": 2.1,
+     "net": 6.4
+    },
+    {
+     "team": "CSU",
+     "off": 3.3,
+     "def": 3.2,
+     "net": 6.4
+    },
+    {
+     "team": "SFA",
+     "off": 2.9,
+     "def": 3.4,
+     "net": 6.3
+    },
+    {
+     "team": "DAY",
+     "off": 1.2,
+     "def": 5.0,
+     "net": 6.2
+    },
+    {
+     "team": "SBU",
+     "off": 2.1,
+     "def": 4.1,
+     "net": 6.2
+    },
+    {
+     "team": "PSU",
+     "off": 4.6,
+     "def": 1.5,
+     "net": 6.1
+    },
+    {
+     "team": "UNLV",
+     "off": 6.3,
+     "def": -0.2,
+     "net": 6.1
+    },
+    {
+     "team": "WRST",
+     "off": 2.4,
+     "def": 3.5,
+     "net": 6.0
+    },
+    {
+     "team": "TNTC",
+     "off": 9.2,
+     "def": -3.2,
+     "net": 5.9
+    },
+    {
+     "team": "UCSB",
+     "off": 0.0,
+     "def": 5.7,
+     "net": 5.8
+    },
+    {
+     "team": "MCN",
+     "off": 4.2,
+     "def": 1.4,
+     "net": 5.6
+    },
+    {
+     "team": "JOES",
+     "off": 1.5,
+     "def": 4.0,
+     "net": 5.4
+    },
+    {
+     "team": "LAM",
+     "off": 6.1,
+     "def": -0.7,
+     "net": 5.4
+    },
+    {
+     "team": "M-OH",
+     "off": 7.6,
+     "def": -2.2,
+     "net": 5.4
+    },
+    {
+     "team": "NU",
+     "off": -2.2,
+     "def": 7.4,
+     "net": 5.3
+    },
+    {
+     "team": "APP",
+     "off": -2.8,
+     "def": 8.0,
+     "net": 5.2
+    },
+    {
+     "team": "CLT",
+     "off": 0.2,
+     "def": 4.9,
+     "net": 5.1
+    },
+    {
+     "team": "PRST",
+     "off": 4.0,
+     "def": 0.9,
+     "net": 4.9
+    },
+    {
+     "team": "UNT",
+     "off": -2.1,
+     "def": 6.9,
+     "net": 4.8
+    },
+    {
+     "team": "JMU",
+     "off": 2.5,
+     "def": 2.2,
+     "net": 4.7
+    },
+    {
+     "team": "STMN",
+     "off": 4.8,
+     "def": -0.4,
+     "net": 4.3
+    },
+    {
+     "team": "UNCW",
+     "off": 5.7,
+     "def": -1.5,
+     "net": 4.2
+    },
+    {
+     "team": "FUR",
+     "off": 3.6,
+     "def": 0.3,
+     "net": 4.0
+    },
+    {
+     "team": "UTM",
+     "off": -0.3,
+     "def": 4.2,
+     "net": 3.9
+    },
+    {
+     "team": "LIB",
+     "off": 2.6,
+     "def": 1.2,
+     "net": 3.8
+    },
+    {
+     "team": "RICH",
+     "off": 5.1,
+     "def": -1.3,
+     "net": 3.7
+    },
+    {
+     "team": "SHSU",
+     "off": 4.0,
+     "def": -0.3,
+     "net": 3.7
+    },
+    {
+     "team": "WKU",
+     "off": 1.6,
+     "def": 2.0,
+     "net": 3.6
+    },
+    {
+     "team": "CARK",
+     "off": 2.1,
+     "def": 1.2,
+     "net": 3.3
+    },
+    {
+     "team": "COLU",
+     "off": 0.9,
+     "def": 2.3,
+     "net": 3.2
+    },
+    {
+     "team": "UCI",
+     "off": 0.1,
+     "def": 3.1,
+     "net": 3.2
+    },
+    {
+     "team": "PAC",
+     "off": -3.7,
+     "def": 6.8,
+     "net": 3.1
+    },
+    {
+     "team": "WSU",
+     "off": 2.8,
+     "def": 0.3,
+     "net": 3.1
+    },
+    {
+     "team": "KSU",
+     "off": 4.6,
+     "def": -1.7,
+     "net": 2.9
+    },
+    {
+     "team": "VAL",
+     "off": 1.9,
+     "def": 1.0,
+     "net": 2.9
+    },
+    {
+     "team": "FOR",
+     "off": -2.9,
+     "def": 5.5,
+     "net": 2.6
+    },
+    {
+     "team": "URI",
+     "off": -0.0,
+     "def": 2.7,
+     "net": 2.6
+    },
+    {
+     "team": "KENN",
+     "off": 3.4,
+     "def": -0.9,
+     "net": 2.5
+    },
+    {
+     "team": "WMU",
+     "off": -0.5,
+     "def": 2.9,
+     "net": 2.4
+    },
+    {
+     "team": "MRSH",
+     "off": 1.7,
+     "def": 0.6,
+     "net": 2.3
+    },
+    {
+     "team": "TNST",
+     "off": 6.1,
+     "def": -3.9,
+     "net": 2.2
+    },
+    {
+     "team": "ARST",
+     "off": 9.9,
+     "def": -7.8,
+     "net": 2.1
+    },
+    {
+     "team": "LMU",
+     "off": 0.9,
+     "def": 1.2,
+     "net": 2.1
+    },
+    {
+     "team": "SIU",
+     "off": 1.2,
+     "def": 0.9,
+     "net": 2.1
+    },
+    {
+     "team": "TOL",
+     "off": 2.1,
+     "def": -0.1,
+     "net": 2.0
+    },
+    {
+     "team": "WCU",
+     "off": 2.6,
+     "def": -0.7,
+     "net": 2.0
+    },
+    {
+     "team": "COFC",
+     "off": 4.5,
+     "def": -2.6,
+     "net": 1.9
+    },
+    {
+     "team": "CSUF",
+     "off": 8.5,
+     "def": -6.6,
+     "net": 1.9
+    },
+    {
+     "team": "UIC",
+     "off": -3.3,
+     "def": 5.2,
+     "net": 1.9
+    },
+    {
+     "team": "ODU",
+     "off": -2.8,
+     "def": 4.6,
+     "net": 1.8
+    },
+    {
+     "team": "YALE",
+     "off": -2.0,
+     "def": 3.7,
+     "net": 1.7
+    },
+    {
+     "team": "BEL",
+     "off": -2.4,
+     "def": 4.0,
+     "net": 1.6
+    },
+    {
+     "team": "RICE",
+     "off": 4.1,
+     "def": -2.6,
+     "net": 1.5
+    },
+    {
+     "team": "MASS",
+     "off": -0.2,
+     "def": 1.7,
+     "net": 1.4
+    },
+    {
+     "team": "PEPP",
+     "off": 3.2,
+     "def": -1.8,
+     "net": 1.4
+    },
+    {
+     "team": "RGV",
+     "off": -2.0,
+     "def": 3.4,
+     "net": 1.4
+    },
+    {
+     "team": "RAD",
+     "off": 0.4,
+     "def": 0.9,
+     "net": 1.3
+    },
+    {
+     "team": "COLG",
+     "off": -1.5,
+     "def": 2.5,
+     "net": 1.1
+    },
+    {
+     "team": "LUC",
+     "off": -2.8,
+     "def": 4.0,
+     "net": 1.1
+    },
+    {
+     "team": "FAU",
+     "off": 3.7,
+     "def": -2.7,
+     "net": 1.0
+    },
+    {
+     "team": "UAB",
+     "off": 2.6,
+     "def": -1.7,
+     "net": 0.9
+    },
+    {
+     "team": "COR",
+     "off": 5.5,
+     "def": -4.7,
+     "net": 0.7
+    },
+    {
+     "team": "HAW",
+     "off": -2.1,
+     "def": 2.7,
+     "net": 0.6
+    },
+    {
+     "team": "LIN",
+     "off": -0.7,
+     "def": 1.3,
+     "net": 0.6
+    },
+    {
+     "team": "SIE",
+     "off": 6.6,
+     "def": -6.0,
+     "net": 0.6
+    },
+    {
+     "team": "UVU",
+     "off": 1.3,
+     "def": -0.8,
+     "net": 0.5
+    },
+    {
+     "team": "EMU",
+     "off": -4.8,
+     "def": 5.1,
+     "net": 0.4
+    },
+    {
+     "team": "TOW",
+     "off": -6.0,
+     "def": 6.4,
+     "net": 0.4
+    },
+    {
+     "team": "TEM",
+     "off": -0.3,
+     "def": 0.6,
+     "net": 0.3
+    },
+    {
+     "team": "UML",
+     "off": -0.2,
+     "def": 0.5,
+     "net": 0.3
+    },
+    {
+     "team": "AMCC",
+     "off": -4.0,
+     "def": 4.2,
+     "net": 0.2
+    },
+    {
+     "team": "CAM",
+     "off": 1.5,
+     "def": -1.2,
+     "net": 0.2
+    },
+    {
+     "team": "STBK",
+     "off": -3.4,
+     "def": 3.7,
+     "net": 0.2
+    },
+    {
+     "team": "DUQ",
+     "off": -2.8,
+     "def": 2.9,
+     "net": 0.1
+    },
+    {
+     "team": "UTAH",
+     "off": -3.6,
+     "def": 3.7,
+     "net": 0.1
+    },
+    {
+     "team": "MER",
+     "off": 3.7,
+     "def": -3.6,
+     "net": 0.0
+    },
+    {
+     "team": "KENT",
+     "off": 0.6,
+     "def": -0.7,
+     "net": -0.1
+    },
+    {
+     "team": "SF",
+     "off": -3.0,
+     "def": 2.9,
+     "net": -0.1
+    },
+    {
+     "team": "TROY",
+     "off": -2.2,
+     "def": 2.0,
+     "net": -0.1
+    },
+    {
+     "team": "ETSU",
+     "off": -4.4,
+     "def": 4.2,
+     "net": -0.2
+    },
+    {
+     "team": "PRIN",
+     "off": -4.7,
+     "def": 4.5,
+     "net": -0.2
+    },
+    {
+     "team": "UNI",
+     "off": -0.6,
+     "def": 0.5,
+     "net": -0.2
+    },
+    {
+     "team": "USD",
+     "off": -0.4,
+     "def": 0.2,
+     "net": -0.2
+    },
+    {
+     "team": "HCU",
+     "off": -1.8,
+     "def": 1.5,
+     "net": -0.3
+    },
+    {
+     "team": "LT",
+     "off": -7.6,
+     "def": 7.3,
+     "net": -0.3
+    },
+    {
+     "team": "HOF",
+     "off": -5.0,
+     "def": 4.5,
+     "net": -0.5
+    },
+    {
+     "team": "SJSU",
+     "off": 1.8,
+     "def": -2.4,
+     "net": -0.5
+    },
+    {
+     "team": "GT",
+     "off": 3.8,
+     "def": -4.4,
+     "net": -0.6
+    },
+    {
+     "team": "SAM",
+     "off": 1.9,
+     "def": -2.5,
+     "net": -0.6
+    },
+    {
+     "team": "INST",
+     "off": -1.8,
+     "def": 1.2,
+     "net": -0.7
+    },
+    {
+     "team": "CSUN",
+     "off": 5.9,
+     "def": -6.7,
+     "net": -0.8
+    },
+    {
+     "team": "ELON",
+     "off": -1.4,
+     "def": 0.6,
+     "net": -0.8
+    },
+    {
+     "team": "MRMK",
+     "off": -9.0,
+     "def": 8.2,
+     "net": -0.8
+    },
+    {
+     "team": "MTSU",
+     "off": -0.3,
+     "def": -0.6,
+     "net": -0.8
+    },
+    {
+     "team": "BGSU",
+     "off": 1.1,
+     "def": -2.0,
+     "net": -0.9
+    },
+    {
+     "team": "NIU",
+     "off": -0.8,
+     "def": -0.2,
+     "net": -0.9
+    },
+    {
+     "team": "OHIO",
+     "off": 2.1,
+     "def": -3.0,
+     "net": -0.9
+    },
+    {
+     "team": "UCR",
+     "off": -2.1,
+     "def": 1.2,
+     "net": -0.9
+    },
+    {
+     "team": "USA",
+     "off": -1.6,
+     "def": 0.7,
+     "net": -0.9
+    },
+    {
+     "team": "UTEP",
+     "off": -4.6,
+     "def": 3.7,
+     "net": -0.9
+    },
+    {
+     "team": "PENN",
+     "off": 1.6,
+     "def": -2.6,
+     "net": -1.0
+    },
+    {
+     "team": "DEL",
+     "off": -4.3,
+     "def": 3.3,
+     "net": -1.1
+    },
+    {
+     "team": "BRAD",
+     "off": -7.1,
+     "def": 5.9,
+     "net": -1.2
+    },
+    {
+     "team": "FIU",
+     "off": 4.1,
+     "def": -5.2,
+     "net": -1.2
+    },
+    {
+     "team": "JXST",
+     "off": -1.6,
+     "def": 0.4,
+     "net": -1.2
+    },
+    {
+     "team": "UTC",
+     "off": 0.8,
+     "def": -2.0,
+     "net": -1.2
+    },
+    {
+     "team": "FGCU",
+     "off": -0.2,
+     "def": -1.1,
+     "net": -1.3
+    },
+    {
+     "team": "AMER",
+     "off": -2.4,
+     "def": 1.1,
+     "net": -1.4
+    },
+    {
+     "team": "HOW",
+     "off": -0.5,
+     "def": -0.9,
+     "net": -1.4
+    },
+    {
+     "team": "UTA",
+     "off": -1.4,
+     "def": -0.0,
+     "net": -1.4
+    },
+    {
+     "team": "DRKE",
+     "off": -2.3,
+     "def": 0.8,
+     "net": -1.5
+    },
+    {
+     "team": "LONG",
+     "off": 2.6,
+     "def": -4.1,
+     "net": -1.5
+    },
+    {
+     "team": "IDHO",
+     "off": -1.2,
+     "def": -0.4,
+     "net": -1.6
+    },
+    {
+     "team": "UWF",
+     "off": 0.2,
+     "def": -1.9,
+     "net": -1.6
+    },
+    {
+     "team": "BU",
+     "off": 0.2,
+     "def": -1.9,
+     "net": -1.7
+    },
+    {
+     "team": "BUF",
+     "off": -0.6,
+     "def": -1.1,
+     "net": -1.7
+    },
+    {
+     "team": "PORT",
+     "off": 3.4,
+     "def": -5.1,
+     "net": -1.7
+    },
+    {
+     "team": "PRES",
+     "off": -1.1,
+     "def": -0.7,
+     "net": -1.8
+    },
+    {
+     "team": "TULN",
+     "off": -0.2,
+     "def": -1.5,
+     "net": -1.8
+    },
+    {
+     "team": "W&M",
+     "off": 3.7,
+     "def": -5.5,
+     "net": -1.8
+    },
+    {
+     "team": "DEN",
+     "off": -1.0,
+     "def": -0.9,
+     "net": -1.9
+    },
+    {
+     "team": "CMU",
+     "off": 1.1,
+     "def": -3.1,
+     "net": -2.0
+    },
+    {
+     "team": "DREX",
+     "off": -5.7,
+     "def": 3.7,
+     "net": -2.0
+    },
+    {
+     "team": "MONT",
+     "off": -5.0,
+     "def": 3.1,
+     "net": -2.0
+    },
+    {
+     "team": "FRES",
+     "off": 1.3,
+     "def": -3.4,
+     "net": -2.1
+    },
+    {
+     "team": "CHSO",
+     "off": 0.3,
+     "def": -2.5,
+     "net": -2.2
+    },
+    {
+     "team": "GAST",
+     "off": -0.3,
+     "def": -1.9,
+     "net": -2.2
+    },
+    {
+     "team": "DART",
+     "off": 2.3,
+     "def": -4.6,
+     "net": -2.4
+    },
+    {
+     "team": "MONM",
+     "off": -3.6,
+     "def": 1.2,
+     "net": -2.4
+    },
+    {
+     "team": "QUC",
+     "off": 7.8,
+     "def": -10.4,
+     "net": -2.6
+    },
+    {
+     "team": "SDST",
+     "off": -1.8,
+     "def": -0.7,
+     "net": -2.6
+    },
+    {
+     "team": "UTU",
+     "off": -0.2,
+     "def": -2.5,
+     "net": -2.6
+    },
+    {
+     "team": "IDST",
+     "off": -0.2,
+     "def": -2.5,
+     "net": -2.7
+    },
+    {
+     "team": "ORU",
+     "off": -3.8,
+     "def": 1.1,
+     "net": -2.7
+    },
+    {
+     "team": "USM",
+     "off": 1.0,
+     "def": -3.7,
+     "net": -2.7
+    },
+    {
+     "team": "LEH",
+     "off": -2.7,
+     "def": -0.4,
+     "net": -3.0
+    },
+    {
+     "team": "NE",
+     "off": 2.7,
+     "def": -5.7,
+     "net": -3.0
+    },
+    {
+     "team": "UVM",
+     "off": -1.9,
+     "def": -1.4,
+     "net": -3.2
+    },
+    {
+     "team": "SUU",
+     "off": 1.3,
+     "def": -4.6,
+     "net": -3.3
+    },
+    {
+     "team": "APSU",
+     "off": -1.3,
+     "def": -2.1,
+     "net": -3.4
+    },
+    {
+     "team": "ECU",
+     "off": -2.6,
+     "def": -0.8,
+     "net": -3.5
+    },
+    {
+     "team": "LAS",
+     "off": -0.8,
+     "def": -2.8,
+     "net": -3.5
+    },
+    {
+     "team": "MILW",
+     "off": -0.8,
+     "def": -2.7,
+     "net": -3.5
+    },
+    {
+     "team": "LBSU",
+     "off": -2.4,
+     "def": -1.1,
+     "net": -3.6
+    },
+    {
+     "team": "BCU",
+     "off": -0.1,
+     "def": -3.5,
+     "net": -3.7
+    },
+    {
+     "team": "GASO",
+     "off": 3.7,
+     "def": -7.3,
+     "net": -3.7
+    },
+    {
+     "team": "WOF",
+     "off": 2.5,
+     "def": -6.3,
+     "net": -3.8
+    },
+    {
+     "team": "ACU",
+     "off": -2.5,
+     "def": -1.4,
+     "net": -3.9
+    },
+    {
+     "team": "NDSU",
+     "off": -0.2,
+     "def": -3.7,
+     "net": -3.9
+    },
+    {
+     "team": "NICH",
+     "off": -3.9,
+     "def": 0.0,
+     "net": -3.9
+    },
+    {
+     "team": "EKU",
+     "off": 0.5,
+     "def": -4.5,
+     "net": -4.0
+    },
+    {
+     "team": "LIP",
+     "off": 0.5,
+     "def": -4.5,
+     "net": -4.0
+    },
+    {
+     "team": "PFW",
+     "off": -0.5,
+     "def": -3.6,
+     "net": -4.0
+    },
+    {
+     "team": "EWU",
+     "off": -0.2,
+     "def": -3.9,
+     "net": -4.1
+    },
+    {
+     "team": "MRST",
+     "off": -8.7,
+     "def": 4.4,
+     "net": -4.2
+    },
+    {
+     "team": "WAG",
+     "off": -6.8,
+     "def": 2.6,
+     "net": -4.2
+    },
+    {
+     "team": "BALL",
+     "off": -9.6,
+     "def": 5.3,
+     "net": -4.3
+    },
+    {
+     "team": "CSUB",
+     "off": -1.5,
+     "def": -2.8,
+     "net": -4.3
+    },
+    {
+     "team": "GRAM",
+     "off": -2.3,
+     "def": -2.1,
+     "net": -4.4
+    },
+    {
+     "team": "UNCO",
+     "off": -1.2,
+     "def": -3.2,
+     "net": -4.4
+    },
+    {
+     "team": "UCSD",
+     "off": 1.6,
+     "def": -6.1,
+     "net": -4.5
+    },
+    {
+     "team": "CIT",
+     "off": -3.3,
+     "def": -1.3,
+     "net": -4.6
+    },
+    {
+     "team": "FAIR",
+     "off": -6.0,
+     "def": 1.3,
+     "net": -4.6
+    },
+    {
+     "team": "HARV",
+     "off": -9.6,
+     "def": 5.0,
+     "net": -4.6
+    },
+    {
+     "team": "UNH",
+     "off": -8.0,
+     "def": 3.4,
+     "net": -4.6
+    },
+    {
+     "team": "WIN",
+     "off": 5.2,
+     "def": -9.8,
+     "net": -4.6
+    },
+    {
+     "team": "BELL",
+     "off": -4.5,
+     "def": -0.2,
+     "net": -4.7
+    },
+    {
+     "team": "YSU",
+     "off": -2.3,
+     "def": -2.4,
+     "net": -4.7
+    },
+    {
+     "team": "LIU",
+     "off": -1.9,
+     "def": -3.0,
+     "net": -4.8
+    },
+    {
+     "team": "RMU",
+     "off": -5.8,
+     "def": 1.0,
+     "net": -4.8
+    },
+    {
+     "team": "UNCA",
+     "off": -2.6,
+     "def": -2.2,
+     "net": -4.8
+    },
+    {
+     "team": "CP",
+     "off": 3.7,
+     "def": -8.7,
+     "net": -5.0
+    },
+    {
+     "team": "SDAK",
+     "off": -2.0,
+     "def": -2.9,
+     "net": -5.0
+    },
+    {
+     "team": "QUIN",
+     "off": -4.5,
+     "def": -0.6,
+     "net": -5.1
+    },
+    {
+     "team": "UCD",
+     "off": -4.3,
+     "def": -0.8,
+     "net": -5.1
+    },
+    {
+     "team": "LAF",
+     "off": -4.0,
+     "def": -1.2,
+     "net": -5.2
+    },
+    {
+     "team": "SEMO",
+     "off": -1.0,
+     "def": -4.2,
+     "net": -5.2
+    },
+    {
+     "team": "GB",
+     "off": -5.3,
+     "def": 0.0,
+     "net": -5.3
+    },
+    {
+     "team": "CBU",
+     "off": -6.5,
+     "def": 1.0,
+     "net": -5.5
+    },
+    {
+     "team": "NWST",
+     "off": -6.9,
+     "def": 1.4,
+     "net": -5.5
+    },
+    {
+     "team": "BRWN",
+     "off": -6.2,
+     "def": 0.5,
+     "net": -5.7
+    },
+    {
+     "team": "FDU",
+     "off": -5.5,
+     "def": -0.2,
+     "net": -5.7
+    },
+    {
+     "team": "IONA",
+     "off": -7.4,
+     "def": 1.7,
+     "net": -5.7
+    },
+    {
+     "team": "NAVY",
+     "off": -9.2,
+     "def": 3.5,
+     "net": -5.7
+    },
+    {
+     "team": "NKU",
+     "off": -0.5,
+     "def": -5.2,
+     "net": -5.7
+    },
+    {
+     "team": "NMSU",
+     "off": -5.1,
+     "def": -0.5,
+     "net": -5.7
+    },
+    {
+     "team": "SHU",
+     "off": 3.5,
+     "def": -9.2,
+     "net": -5.7
+    },
+    {
+     "team": "OAK",
+     "off": -0.6,
+     "def": -5.2,
+     "net": -5.8
+    },
+    {
+     "team": "SIUE",
+     "off": -9.5,
+     "def": 3.6,
+     "net": -5.9
+    },
+    {
+     "team": "STET",
+     "off": -3.4,
+     "def": -2.5,
+     "net": -5.9
+    },
+    {
+     "team": "AAMU",
+     "off": -4.2,
+     "def": -1.8,
+     "net": -6.0
+    },
+    {
+     "team": "UND",
+     "off": 0.1,
+     "def": -6.1,
+     "net": -6.1
+    },
+    {
+     "team": "CCSU",
+     "off": -8.0,
+     "def": 1.8,
+     "net": -6.2
+    },
+    {
+     "team": "IUIN",
+     "off": 1.7,
+     "def": -7.9,
+     "net": -6.2
+    },
+    {
+     "team": "UMBC",
+     "off": -4.3,
+     "def": -1.9,
+     "net": -6.2
+    },
+    {
+     "team": "NCCU",
+     "off": -5.8,
+     "def": -0.5,
+     "net": -6.3
+    },
+    {
+     "team": "CCU",
+     "off": -7.2,
+     "def": 0.8,
+     "net": -6.4
+    },
+    {
+     "team": "NHVN",
+     "off": -11.9,
+     "def": 5.3,
+     "net": -6.6
+    },
+    {
+     "team": "UL",
+     "off": -14.1,
+     "def": 7.5,
+     "net": -6.6
+    },
+    {
+     "team": "NCAT",
+     "off": -3.9,
+     "def": -2.8,
+     "net": -6.7
+    },
+    {
+     "team": "TAR",
+     "off": -4.5,
+     "def": -2.2,
+     "net": -6.7
+    },
+    {
+     "team": "JAX",
+     "off": -4.3,
+     "def": -2.5,
+     "net": -6.8
+    },
+    {
+     "team": "LR",
+     "off": -3.3,
+     "def": -3.4,
+     "net": -6.8
+    },
+    {
+     "team": "UIW",
+     "off": -2.9,
+     "def": -3.9,
+     "net": -6.8
+    },
+    {
+     "team": "UNCG",
+     "off": -1.5,
+     "def": -5.3,
+     "net": -6.8
+    },
+    {
+     "team": "ETAM",
+     "off": -4.8,
+     "def": -2.1,
+     "net": -6.9
+    },
+    {
+     "team": "MERC",
+     "off": -8.5,
+     "def": 1.5,
+     "net": -7.0
+    },
+    {
+     "team": "UTSA",
+     "off": -2.2,
+     "def": -4.9,
+     "net": -7.1
+    },
+    {
+     "team": "SAC",
+     "off": -1.6,
+     "def": -5.6,
+     "net": -7.2
+    },
+    {
+     "team": "NAU",
+     "off": -5.5,
+     "def": -1.9,
+     "net": -7.4
+    },
+    {
+     "team": "SELA",
+     "off": -7.1,
+     "def": -0.3,
+     "net": -7.4
+    },
+    {
+     "team": "SOU",
+     "off": -1.0,
+     "def": -6.5,
+     "net": -7.5
+    },
+    {
+     "team": "BING",
+     "off": -6.8,
+     "def": -0.8,
+     "net": -7.6
+    },
+    {
+     "team": "EVAN",
+     "off": -4.9,
+     "def": -2.8,
+     "net": -7.7
+    },
+    {
+     "team": "LEM",
+     "off": -4.9,
+     "def": -2.8,
+     "net": -7.7
+    },
+    {
+     "team": "ARMY",
+     "off": -6.5,
+     "def": -1.3,
+     "net": -7.8
+    },
+    {
+     "team": "MOST",
+     "off": -6.6,
+     "def": -1.3,
+     "net": -7.8
+    },
+    {
+     "team": "COPP",
+     "off": -9.5,
+     "def": 1.7,
+     "net": -7.9
+    },
+    {
+     "team": "ME",
+     "off": -7.8,
+     "def": -0.3,
+     "net": -8.1
+    },
+    {
+     "team": "SPU",
+     "off": -13.7,
+     "def": 5.6,
+     "net": -8.1
+    },
+    {
+     "team": "WEB",
+     "off": 1.0,
+     "def": -9.1,
+     "net": -8.1
+    },
+    {
+     "team": "MORE",
+     "off": -4.0,
+     "def": -4.2,
+     "net": -8.2
+    },
+    {
+     "team": "STO",
+     "off": -7.6,
+     "def": -0.6,
+     "net": -8.2
+    },
+    {
+     "team": "BRY",
+     "off": -9.3,
+     "def": 1.0,
+     "net": -8.3
+    },
+    {
+     "team": "UNF",
+     "off": 0.8,
+     "def": -9.4,
+     "net": -8.7
+    },
+    {
+     "team": "WGA",
+     "off": -3.3,
+     "def": -5.4,
+     "net": -8.8
+    },
+    {
+     "team": "PV",
+     "off": -5.9,
+     "def": -3.1,
+     "net": -9.0
+    },
+    {
+     "team": "AF",
+     "off": 0.0,
+     "def": -9.1,
+     "net": -9.1
+    },
+    {
+     "team": "OMA",
+     "off": -6.2,
+     "def": -3.3,
+     "net": -9.5
+    },
+    {
+     "team": "HAMP",
+     "off": -12.0,
+     "def": 2.3,
+     "net": -9.7
+    },
+    {
+     "team": "MAN",
+     "off": -4.1,
+     "def": -5.6,
+     "net": -9.7
+    },
+    {
+     "team": "UPST",
+     "off": -6.1,
+     "def": -3.6,
+     "net": -9.7
+    },
+    {
+     "team": "KC",
+     "off": -4.2,
+     "def": -5.7,
+     "net": -9.9
+    },
+    {
+     "team": "ULM",
+     "off": -1.1,
+     "def": -8.8,
+     "net": -9.9
+    },
+    {
+     "team": "USI",
+     "off": -6.5,
+     "def": -3.5,
+     "net": -10.0
+    },
+    {
+     "team": "VMI",
+     "off": -5.5,
+     "def": -4.5,
+     "net": -10.0
+    },
+    {
+     "team": "CHST",
+     "off": -7.8,
+     "def": -2.8,
+     "net": -10.6
+    },
+    {
+     "team": "UALB",
+     "off": -7.0,
+     "def": -3.7,
+     "net": -10.7
+    },
+    {
+     "team": "CLE",
+     "off": -3.6,
+     "def": -7.4,
+     "net": -11.0
+    },
+    {
+     "team": "WIU",
+     "off": -9.3,
+     "def": -1.7,
+     "net": -11.0
+    },
+    {
+     "team": "EIU",
+     "off": -8.9,
+     "def": -2.2,
+     "net": -11.1
+    },
+    {
+     "team": "DETM",
+     "off": -4.9,
+     "def": -6.2,
+     "net": -11.2
+    },
+    {
+     "team": "MSM",
+     "off": -8.9,
+     "def": -2.4,
+     "net": -11.2
+    },
+    {
+     "team": "NJIT",
+     "off": -7.6,
+     "def": -4.0,
+     "net": -11.6
+    },
+    {
+     "team": "BUCK",
+     "off": -6.8,
+     "def": -4.9,
+     "net": -11.7
+    },
+    {
+     "team": "UNA",
+     "off": -6.5,
+     "def": -5.2,
+     "net": -11.7
+    },
+    {
+     "team": "SCST",
+     "off": -8.2,
+     "def": -3.8,
+     "net": -11.9
+    },
+    {
+     "team": "NIA",
+     "off": -6.1,
+     "def": -5.9,
+     "net": -12.1
+    },
+    {
+     "team": "DSU",
+     "off": -8.9,
+     "def": -3.3,
+     "net": -12.2
+    },
+    {
+     "team": "CAN",
+     "off": -8.5,
+     "def": -4.2,
+     "net": -12.7
+    },
+    {
+     "team": "UMES",
+     "off": -13.6,
+     "def": 0.9,
+     "net": -12.7
+    },
+    {
+     "team": "JKST",
+     "off": -6.6,
+     "def": -6.4,
+     "net": -12.9
+    },
+    {
+     "team": "MORG",
+     "off": -7.9,
+     "def": -5.2,
+     "net": -13.0
+    },
+    {
+     "team": "L-MD",
+     "off": -8.9,
+     "def": -4.6,
+     "net": -13.5
+    },
+    {
+     "team": "NORF",
+     "off": -9.6,
+     "def": -4.4,
+     "net": -13.9
+    },
+    {
+     "team": "TXSO",
+     "off": -5.2,
+     "def": -8.7,
+     "net": -13.9
+    },
+    {
+     "team": "NOLA",
+     "off": -4.4,
+     "def": -9.6,
+     "net": -14.0
+    },
+    {
+     "team": "GWEB",
+     "off": -7.3,
+     "def": -6.9,
+     "net": -14.3
+    },
+    {
+     "team": "HC",
+     "off": -9.9,
+     "def": -4.5,
+     "net": -14.4
+    },
+    {
+     "team": "MVSU",
+     "off": -8.9,
+     "def": -6.2,
+     "net": -15.1
+    },
+    {
+     "team": "JUS",
+     "off": -7.9,
+     "def": -7.3,
+     "net": -15.3
+    },
+    {
+     "team": "ALST",
+     "off": -10.8,
+     "def": -4.7,
+     "net": -15.5
+    },
+    {
+     "team": "RID",
+     "off": -10.9,
+     "def": -5.0,
+     "net": -15.9
+    },
+    {
+     "team": "FAMU",
+     "off": -12.5,
+     "def": -7.0,
+     "net": -19.5
+    },
+    {
+     "team": "ALCN",
+     "off": -9.1,
+     "def": -12.0,
+     "net": -21.1
+    },
+    {
+     "team": "UAPB",
+     "off": -9.3,
+     "def": -13.0,
+     "net": -22.2
+    },
+    {
+     "team": "KCU",
+     "off": -9.8,
+     "def": -19.6,
+     "net": -29.4
+    },
+    {
+     "team": "TOCC",
+     "off": -16.6,
+     "def": -12.9,
+     "net": -29.4
+    },
+    {
+     "team": "GRCU",
+     "off": -14.3,
+     "def": -16.9,
+     "net": -31.1
+    },
+    {
+     "team": "CHCC",
+     "off": -13.4,
+     "def": -17.8,
+     "net": -31.2
+    },
+    {
+     "team": "CHEY",
+     "off": -10.9,
+     "def": -20.9,
+     "net": -31.9
+    },
+    {
+     "team": "CBS",
+     "off": -4.7,
+     "def": -27.9,
+     "net": -32.5
+    },
+    {
+     "team": "LNCA",
+     "off": -16.1,
+     "def": -17.0,
+     "net": -33.0
+    },
+    {
+     "team": "EAWE",
+     "off": -14.2,
+     "def": -28.2,
+     "net": -42.5
+    },
+    {
+     "team": "VUL",
+     "off": -11.9,
+     "def": -43.1,
+     "net": -55.0
+    },
+    {
+     "team": "BTHS",
+     "off": -19.6,
+     "def": -38.0,
+     "net": -57.6
+    },
+    {
+     "team": "ECCL",
+     "off": -18.1,
+     "def": -39.6,
+     "net": -57.6
+    }
+   ],
+   "league": {
+    "league_avg": 75.1,
+    "home_edge": 4.21
+   }
+  },
+  "EPL": {
+   "name": "Premier League",
+   "season": 2027,
+   "dist": "poisson_3way",
+   "data_through": "2026-12-03",
+   "backtest": {
+    "games": 110,
+    "winner_pct": 0.473,
+    "brier": 0.2268,
+    "spread_mae": 1.26,
+    "total_mae": 1.31,
+    "margin_sd": 1.64
+   },
+   "games": [
+    {
+     "when": "Sat Dec 5, 7:30 AM ET",
+     "label": "Matchweek 14",
+     "home": "CHE",
+     "away": "LIV",
+     "neutral": false,
+     "home_pts": 1.47,
+     "away_pts": 1.7,
+     "spread": -0.23,
+     "total": 3.17,
+     "home_win": 0.333,
+     "away_win": 0.433,
+     "draw": 0.234,
+     "home_name": "Chelsea",
+     "away_name": "Liverpool"
+    },
+    {
+     "when": "Sat Dec 5, 10:00 AM ET",
+     "label": "Matchweek 14",
+     "home": "BOU",
+     "away": "HUL",
+     "neutral": false,
+     "home_pts": 1.68,
+     "away_pts": 0.9,
+     "spread": 0.78,
+     "total": 2.57,
+     "home_win": 0.558,
+     "away_win": 0.2,
+     "draw": 0.242,
+     "home_name": "Bournemouth",
+     "away_name": "Hull City"
+    },
+    {
+     "when": "Sat Dec 5, 10:00 AM ET",
+     "label": "Matchweek 14",
+     "home": "LEE",
+     "away": "IPS",
+     "neutral": false,
+     "home_pts": 2.06,
+     "away_pts": 0.81,
+     "spread": 1.25,
+     "total": 2.88,
+     "home_win": 0.664,
+     "away_win": 0.137,
+     "draw": 0.199,
+     "home_name": "Leeds",
+     "away_name": "Ipswich Town"
+    },
+    {
+     "when": "Sat Dec 5, 10:00 AM ET",
+     "label": "Matchweek 14",
+     "home": "AVL",
+     "away": "CRY",
+     "neutral": false,
+     "home_pts": 2.13,
+     "away_pts": 1.28,
+     "spread": 0.85,
+     "total": 3.41,
+     "home_win": 0.568,
+     "away_win": 0.225,
+     "draw": 0.207,
+     "home_name": "Aston Villa",
+     "away_name": "Crystal Palace"
+    },
+    {
+     "when": "Sat Dec 5, 10:00 AM ET",
+     "label": "Matchweek 14",
+     "home": "MUN",
+     "away": "COV",
+     "neutral": false,
+     "home_pts": 1.98,
+     "away_pts": 1.49,
+     "spread": 0.48,
+     "total": 3.47,
+     "home_win": 0.49,
+     "away_win": 0.293,
+     "draw": 0.218,
+     "home_name": "Man Utd",
+     "away_name": "Coventry City"
+    },
+    {
+     "when": "Sat Dec 5, 12:30 PM ET",
+     "label": "Matchweek 14",
+     "home": "NFO",
+     "away": "BHA",
+     "neutral": false,
+     "home_pts": 1.19,
+     "away_pts": 1.46,
+     "spread": -0.27,
+     "total": 2.65,
+     "home_win": 0.309,
+     "away_win": 0.433,
+     "draw": 0.258,
+     "home_name": "Nott'm Forest",
+     "away_name": "Brighton"
+    },
+    {
+     "when": "Sat Dec 5, 3:00 PM ET",
+     "label": "Matchweek 14",
+     "home": "BRE",
+     "away": "MCI",
+     "neutral": false,
+     "home_pts": 1.65,
+     "away_pts": 1.57,
+     "spread": 0.09,
+     "total": 3.22,
+     "home_win": 0.402,
+     "away_win": 0.365,
+     "draw": 0.233,
+     "home_name": "Brentford",
+     "away_name": "Man City"
+    },
+    {
+     "when": "Sun Dec 6, 9:00 AM ET",
+     "label": "Matchweek 14",
+     "home": "EVE",
+     "away": "FUL",
+     "neutral": false,
+     "home_pts": 1.25,
+     "away_pts": 1.05,
+     "spread": 0.21,
+     "total": 2.3,
+     "home_win": 0.41,
+     "away_win": 0.308,
+     "draw": 0.282,
+     "home_name": "Everton",
+     "away_name": "Fulham"
+    },
+    {
+     "when": "Sun Dec 6, 9:00 AM ET",
+     "label": "Matchweek 14",
+     "home": "NEW",
+     "away": "SUN",
+     "neutral": false,
+     "home_pts": 1.61,
+     "away_pts": 1.04,
+     "spread": 0.56,
+     "total": 2.65,
+     "home_win": 0.505,
+     "away_win": 0.246,
+     "draw": 0.249,
+     "home_name": "Newcastle",
+     "away_name": "Sunderland"
+    },
+    {
+     "when": "Sun Dec 6, 11:30 AM ET",
+     "label": "Matchweek 14",
+     "home": "TOT",
+     "away": "ARS",
+     "neutral": false,
+     "home_pts": 0.83,
+     "away_pts": 1.26,
+     "spread": -0.43,
+     "total": 2.09,
+     "home_win": 0.246,
+     "away_win": 0.463,
+     "draw": 0.291,
+     "home_name": "Spurs",
+     "away_name": "Arsenal"
+    },
+    {
+     "when": "Sat Dec 12, 10:00 AM ET",
+     "label": "Matchweek 15",
+     "home": "FUL",
+     "away": "BRE",
+     "neutral": false,
+     "home_pts": 1.25,
+     "away_pts": 1.42,
+     "spread": -0.16,
+     "total": 2.67,
+     "home_win": 0.332,
+     "away_win": 0.409,
+     "draw": 0.259,
+     "home_name": "Fulham",
+     "away_name": "Brentford"
+    },
+    {
+     "when": "Sat Dec 12, 10:00 AM ET",
+     "label": "Matchweek 15",
+     "home": "IPS",
+     "away": "NEW",
+     "neutral": false,
+     "home_pts": 1.48,
+     "away_pts": 1.73,
+     "spread": -0.25,
+     "total": 3.21,
+     "home_win": 0.331,
+     "away_win": 0.437,
+     "draw": 0.232,
+     "home_name": "Ipswich Town",
+     "away_name": "Newcastle"
+    },
+    {
+     "when": "Sat Dec 12, 10:00 AM ET",
+     "label": "Matchweek 15",
+     "home": "LIV",
+     "away": "LEE",
+     "neutral": false,
+     "home_pts": 1.53,
+     "away_pts": 1.01,
+     "spread": 0.52,
+     "total": 2.54,
+     "home_win": 0.493,
+     "away_win": 0.25,
+     "draw": 0.257,
+     "home_name": "Liverpool",
+     "away_name": "Leeds"
+    },
+    {
+     "when": "Sat Dec 12, 12:30 PM ET",
+     "label": "Matchweek 15",
+     "home": "MCI",
+     "away": "CHE",
+     "neutral": false,
+     "home_pts": 2.17,
+     "away_pts": 1.21,
+     "spread": 0.96,
+     "total": 3.38,
+     "home_win": 0.593,
+     "away_win": 0.205,
+     "draw": 0.202,
+     "home_name": "Man City",
+     "away_name": "Chelsea"
+    },
+    {
+     "when": "Sun Dec 13, 9:00 AM ET",
+     "label": "Matchweek 15",
+     "home": "ARS",
+     "away": "BOU",
+     "neutral": false,
+     "home_pts": 1.64,
+     "away_pts": 0.97,
+     "spread": 0.68,
+     "total": 2.61,
+     "home_win": 0.532,
+     "away_win": 0.222,
+     "draw": 0.246,
+     "home_name": "Arsenal",
+     "away_name": "Bournemouth"
+    },
+    {
+     "when": "Sun Dec 13, 9:00 AM ET",
+     "label": "Matchweek 15",
+     "home": "BHA",
+     "away": "EVE",
+     "neutral": false,
+     "home_pts": 1.85,
+     "away_pts": 0.75,
+     "spread": 1.1,
+     "total": 2.6,
+     "home_win": 0.635,
+     "away_win": 0.146,
+     "draw": 0.219,
+     "home_name": "Brighton",
+     "away_name": "Everton"
+    },
+    {
+     "when": "Sun Dec 13, 9:00 AM ET",
+     "label": "Matchweek 15",
+     "home": "SUN",
+     "away": "NFO",
+     "neutral": false,
+     "home_pts": 1.22,
+     "away_pts": 1.24,
+     "spread": -0.03,
+     "total": 2.46,
+     "home_win": 0.358,
+     "away_win": 0.37,
+     "draw": 0.272,
+     "home_name": "Sunderland",
+     "away_name": "Nott'm Forest"
+    },
+    {
+     "when": "Sun Dec 13, 11:30 AM ET",
+     "label": "Matchweek 15",
+     "home": "COV",
+     "away": "AVL",
+     "neutral": false,
+     "home_pts": 1.51,
+     "away_pts": 1.6,
+     "spread": -0.09,
+     "total": 3.1,
+     "home_win": 0.362,
+     "away_win": 0.4,
+     "draw": 0.238,
+     "home_name": "Coventry City",
+     "away_name": "Aston Villa"
+    },
+    {
+     "when": "Sun Dec 13, 2:00 PM ET",
+     "label": "Matchweek 15",
+     "home": "CRY",
+     "away": "MUN",
+     "neutral": false,
+     "home_pts": 1.89,
+     "away_pts": 1.88,
+     "spread": 0.01,
+     "total": 3.77,
+     "home_win": 0.395,
+     "away_win": 0.392,
+     "draw": 0.214,
+     "home_name": "Crystal Palace",
+     "away_name": "Man Utd"
+    },
+    {
+     "when": "Mon Dec 14, 3:00 PM ET",
+     "label": "Matchweek 15",
+     "home": "HUL",
+     "away": "TOT",
+     "neutral": false,
+     "home_pts": 1.14,
+     "away_pts": 0.92,
+     "spread": 0.22,
+     "total": 2.06,
+     "home_win": 0.406,
+     "away_win": 0.293,
+     "draw": 0.301,
+     "home_name": "Hull City",
+     "away_name": "Spurs"
+    }
+   ],
+   "ratings": [
+    {
+     "team": "ARS",
+     "off": 0.26,
+     "def": 0.53,
+     "net": 0.78
+    },
+    {
+     "team": "MCI",
+     "off": 0.42,
+     "def": 0.21,
+     "net": 0.63
+    },
+    {
+     "team": "BHA",
+     "off": 0.29,
+     "def": 0.32,
+     "net": 0.61
+    },
+    {
+     "team": "LIV",
+     "off": 0.26,
+     "def": 0.26,
+     "net": 0.53
+    },
+    {
+     "team": "BOU",
+     "off": 0.24,
+     "def": 0.19,
+     "net": 0.42
+    },
+    {
+     "team": "BRE",
+     "off": 0.29,
+     "def": 0.11,
+     "net": 0.4
+    },
+    {
+     "team": "LEE",
+     "off": 0.02,
+     "def": 0.3,
+     "net": 0.32
+    },
+    {
+     "team": "TOT",
+     "off": -0.21,
+     "def": 0.26,
+     "net": 0.04
+    },
+    {
+     "team": "NFO",
+     "off": -0.06,
+     "def": 0.08,
+     "net": 0.03
+    },
+    {
+     "team": "CHE",
+     "off": 0.16,
+     "def": -0.18,
+     "net": -0.02
+    },
+    {
+     "team": "AVL",
+     "off": 0.06,
+     "def": -0.1,
+     "net": -0.04
+    },
+    {
+     "team": "HUL",
+     "off": -0.18,
+     "def": 0.13,
+     "net": -0.05
+    },
+    {
+     "team": "NEW",
+     "off": -0.01,
+     "def": -0.05,
+     "net": -0.06
+    },
+    {
+     "team": "FUL",
+     "off": -0.21,
+     "def": 0.13,
+     "net": -0.07
+    },
+    {
+     "team": "EVE",
+     "off": -0.18,
+     "def": 0.0,
+     "net": -0.18
+    },
+    {
+     "team": "MUN",
+     "off": 0.13,
+     "def": -0.4,
+     "net": -0.27
+    },
+    {
+     "team": "SUN",
+     "off": -0.27,
+     "def": -0.05,
+     "net": -0.31
+    },
+    {
+     "team": "COV",
+     "off": -0.16,
+     "def": -0.28,
+     "net": -0.44
+    },
+    {
+     "team": "CRY",
+     "off": -0.07,
+     "def": -0.5,
+     "net": -0.57
+    },
+    {
+     "team": "IPS",
+     "off": -0.14,
+     "def": -0.48,
+     "net": -0.62
+    }
+   ],
+   "league": {
+    "league_avg": 1.41,
+    "home_edge": 0.31
+   }
+  }
+ }
+}
